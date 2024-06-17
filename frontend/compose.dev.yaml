@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      target: dev
+    command: npm run dev
+    environment:
+      - NODE_ENV=development
+      # If you are using Windows, you may need to uncomment the next line
+      #- WATCHPACK_POLLING=true
+    volumes:
+      - .:/app
+      - /app/build
+      - /app/node_modules
