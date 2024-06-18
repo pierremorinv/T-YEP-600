@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      target: dev
+    command: bun run dev
+    ports:
+      - 4983:4983
+    volumes:
+      - .:/app
+      - /app/node_modules
+  db:
+    ports:
+      - ${POSTGRES_PORT}:5432
+    
