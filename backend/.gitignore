@@ -31,9 +31,6 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-# vercel
-.vercel
-
 **/*.trace
 **/*.zip
 **/*.tar.gz
@@ -41,3 +38,6 @@ yarn-error.log*
 **/*.log
 package-lock.json
 **/*.bun
+
+# text editor / IDE files
+.ignore
