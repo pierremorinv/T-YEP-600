@@ -1,0 +1,128 @@
+.navigation {
+  // MOBILE ---------------------------------------------------------------------------------
+  &__mobile {
+    position: fixed;
+    bottom: 0;
+    padding: 1rem;
+    width: 100vw;
+
+    //desktop not visible
+    @include respond_two(desktop) {
+      display: none;
+    }
+
+    &__nav {
+      display: block;
+      background-color: $rich-black;
+      border-radius: 3rem;
+    }
+
+    &__link {
+      text-decoration: none;
+      color: $color-white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    &__list {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      justify-content: space-around;
+      padding: 2rem 0;
+    }
+
+    &__text {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    &__icon {
+      fill: $color-white;
+      width: 4rem;
+      height: 4rem;
+      margin-bottom: 0.5rem;
+
+      &--active {
+        fill: $dark-yellow;
+      }
+    }
+  }
+  // DESKTOP ---------------------------------------------------------------------------------
+  &__desktop {
+    display: none;
+
+    @include respond_two(desktop) {
+      display: flex;
+      width: 100vw;
+      background-color: $rich-black;
+      justify-content: space-around;
+      padding: 1rem;
+      align-items: center;
+
+      &__logo {
+        font-size: 5rem;
+        color: $dark-yellow;
+      }
+
+      &__list {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        gap: 4rem;
+      }
+
+      &__user {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4rem;
+      }
+
+      &__text {
+        //display: block;
+        font-size: 1.6rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      &__icon {
+        fill: $color-white;
+        width: 3rem;
+        height: 3rem;
+      }
+
+      &__link {
+        position: relative;
+        color: $color-white;
+        text-align: center;
+       
+        &--active {
+          color: $dark-yellow;
+        }
+
+        &::before {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 0;
+          height: 0.3rem;
+          bottom: -5px;
+          left: 0;
+          background-color: $dark-yellow;
+          transition: width 0.3s;
+        }
+
+        &:hover::before {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
