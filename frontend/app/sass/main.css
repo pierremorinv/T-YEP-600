@@ -15,9 +15,19 @@
 html {
   font-size: 50%;
 }
+@media (min-width: 112.5em) {
+  html {
+    font-size: 75%;
+  }
+}
 @media (min-width: 1200px) {
   html {
     font-size: 62.5%;
+  }
+}
+@media (min-width: 75em) {
+  html {
+    font-size: 56.25%;
   }
 }
 
@@ -56,7 +66,7 @@ body {
 .btn:hover {
   background-color: #ffd60a;
   transform: translateY(-0.2rem);
-  box-shadow: 0 1rem 2rem rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1rem 2rem rgba(255, 255, 255, 0.3);
 }
 .btn:active {
   transform: translateY(0);
