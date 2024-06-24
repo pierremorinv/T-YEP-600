@@ -6,7 +6,6 @@ import Profile from "@material-symbols/svg-400/outlined/account_circle.svg?react
 import Ticket from "@material-symbols/svg-400/outlined/local_activity.svg?react";
 import Star from "@material-symbols/svg-400/outlined/star.svg?react";
 
-
 import { act, useState } from "react";
 
 const NavigationBar = () => {
@@ -52,6 +51,7 @@ const NavigationBar = () => {
         </nav>
       </div>
 
+      {/* Desktop navigation ------------------------------------- */}
       <div className="navigation__desktop">
         <div className="navigation__desktop__logo-box">
           <h3 className="navigation__desktop__logo">DMA</h3>

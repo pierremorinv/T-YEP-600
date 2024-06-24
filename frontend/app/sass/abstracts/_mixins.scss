@@ -5,6 +5,12 @@
   transform: translate(-50%, -50%);
 }
 
+@mixin flexCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 // MEDIA QUERY MANAGER
 /*
   0 - 599px: Mobile
@@ -40,6 +46,11 @@ $breakpoints: (
   } @else if $breakpoint == tab-land {
     @media (min-width: 75em) {
       //1200px
+      @content;
+    }
+  } @else if $breakpoint == desktop {
+    @media (min-width: 90em) {
+      //1440px
       @content;
     }
   } @else if $breakpoint == big-desktop {
