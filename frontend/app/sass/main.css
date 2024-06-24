@@ -22,6 +22,11 @@ html {
     font-size: 62.5%;
   }
 }
+@media (min-width: 75em) {
+  html {
+    font-size: 56.25%;
+  }
+}
 
 *,
 *::before,
