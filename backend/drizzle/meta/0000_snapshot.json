@@ -405,8 +405,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "stock": {
-          "name": "stock",
+        "total_quantity": {
+          "name": "total_quantity",
           "type": "integer",
           "primaryKey": false,
           "notNull": false

@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS "ticket_option" (
 	"name" text NOT NULL,
 	"currency" "currency" NOT NULL,
 	"price" text NOT NULL,
-	"stock" integer,
+	"total_quantity" integer,
 	"event_id" integer NOT NULL
 );
 --> statement-breakpoint

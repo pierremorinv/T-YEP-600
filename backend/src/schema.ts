@@ -75,7 +75,7 @@ export const ticketOption = pgTable("ticket_option", {
   name: text("name").notNull(),
   currency: currency("currency").notNull(),
   price: text("price").notNull(),
-  stock: integer("stock"),
+  stock: integer("total_quantity"),
   eventId: integer("event_id")
     .notNull()
     .references(() => event.id),
