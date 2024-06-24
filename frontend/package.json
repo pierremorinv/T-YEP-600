@@ -29,11 +29,7 @@
     "axios": "^1.7.4",
     "classnames": "^2.5.1",
     "isbot": "^4.1.0",
-<<<<<<< HEAD
-    "lexical": "^0.16.1",
-=======
     "lexical": "^0.17.0",
->>>>>>> f56f805 (package json)
     "lucide-react": "^0.396.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
