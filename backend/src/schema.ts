@@ -7,8 +7,9 @@ import {
   serial,
   text,
   timestamp,
-  uniqueIndex,
+  primaryKey,
 } from "drizzle-orm/pg-core";
+import { cuid2 } from "drizzle-cuid2/postgres";
 
 export const currency = pgEnum("currency", ["EUR", "USD"]);
 
@@ -42,8 +43,11 @@ export const event = pgTable("event", {
   name: text("name").notNull(),
   description: text("description"),
   pictureUrl: text("picture_url").notNull(),
-  startDate: timestamp("start_date").notNull(),
-  endDate: timestamp("end_date"),
+  startDate: timestamp("start_date", {
+    withTimezone: true,
+    precision: 3,
+  }).notNull(),
+  endDate: timestamp("end_date", { withTimezone: true, precision: 3 }),
   address: text("address"),
   draft: boolean("draft").notNull().default(false),
   studentOfficeId: integer("student_office_id")
@@ -62,10 +66,7 @@ export const likedEvents = pgTable(
       .references(() => event.id),
   },
   (table) => ({
-    userPostUniqueIndex: uniqueIndex("user_event_unique_index").on(
-      table.userId,
-      table.eventId,
-    ),
+    pk: primaryKey({ columns: [table.userId, table.eventId] }),
   }),
 );
 
@@ -81,7 +82,7 @@ export const ticketOption = pgTable("ticket_option", {
 });
 
 export const ticket = pgTable("ticket", {
-  uid: text("uid").notNull().unique(),
+  uid: cuid2("uid").primaryKey().defaultRandom(),
   userId: integer("user_id")
     .notNull()
     .references(() => user.id),
@@ -91,7 +92,7 @@ export const ticket = pgTable("ticket", {
   used: boolean("used").notNull().default(false),
 });
 
-export const menuItem = pgTable("menuItem", {
+export const menuItem = pgTable("menu_item", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   currency: currency("currency").notNull(),
@@ -103,17 +104,17 @@ export const menuItem = pgTable("menuItem", {
 });
 
 export const post = pgTable("post", {
-  id: serial("id"),
+  id: serial("id").primaryKey(),
   title: text("title").notNull(),
   content: text("content").notNull(),
-  createdOn: timestamp("createdOn")
+  createdOn: timestamp("created_on", { withTimezone: true, precision: 3 })
     .notNull()
     .default(sql`now()`),
-  updatedOn: timestamp("updatedOn"),
+  updatedOn: timestamp("updated_on", { withTimezone: true, precision: 3 }),
   studentOfficeId: integer("student_office_id")
     .notNull()
     .references(() => studentOffice.id),
-  pollOptions: text("pollOptions").array(),
+  pollOptions: text("poll_options").array(),
 });
 
 export const vote = pgTable(
@@ -128,9 +129,6 @@ export const vote = pgTable(
     optionIndex: integer("option_index").notNull(),
   },
   (table) => ({
-    userPostUniqueIndex: uniqueIndex("user_post_unique_index").on(
-      table.userId,
-      table.postId,
-    ),
+    pk: primaryKey({ columns: [table.userId, table.postId] }),
   }),
 );
