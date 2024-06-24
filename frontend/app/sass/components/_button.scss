@@ -1,0 +1,20 @@
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: $dark-yellow;
+  color: $color-black;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0.5rem 1rem rgba($color-white, 0.5);
+  &:hover {
+    background-color: $light-yellow;
+    transform: translateY(-0.2rem);
+    box-shadow: 0 1rem 2rem rgba($color-white, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 0.5rem 1rem rgba($color-white, 0.5);
+  }
+}
