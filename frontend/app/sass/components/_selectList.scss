@@ -1,0 +1,25 @@
+.selectList {
+  font-family: "Space Mono", monospace;
+  font-size: 4rem;
+  width: 100%;
+  text-align: center;
+  color: $dark-yellow;
+  background-color: $rich-black;
+  border-radius: 0.8rem;
+  -webkit-border-radius: 0.8rem;
+  -moz-border-radius: 0.8rem;
+  -ms-border-radius: 0.8rem;
+  -o-border-radius: 0.8rem;
+  padding-right: 5%;
+  padding: 1rem;
+  cursor: pointer;
+  &__item {
+    display: flex;
+    &___icon {
+      fill: $dark-yellow;
+    }
+  }
+}
+.selectList__item__icon {
+  fill: $dark-yellow;
+}
