@@ -16,10 +16,10 @@ CREATE TABLE IF NOT EXISTS "event" (
 	"student_office_id" integer NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE IF NOT EXISTS "liked_events" (
+CREATE TABLE IF NOT EXISTS "liked_event" (
 	"user_id" integer NOT NULL,
 	"event_id" integer NOT NULL,
-	CONSTRAINT "liked_events_user_id_event_id_pk" PRIMARY KEY("user_id","event_id")
+	CONSTRAINT "liked_event_user_id_event_id_pk" PRIMARY KEY("user_id","event_id")
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "menu_item" (
@@ -97,13 +97,13 @@ EXCEPTION
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
- ALTER TABLE "liked_events" ADD CONSTRAINT "liked_events_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;
+ ALTER TABLE "liked_event" ADD CONSTRAINT "liked_event_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
- ALTER TABLE "liked_events" ADD CONSTRAINT "liked_events_event_id_event_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."event"("id") ON DELETE no action ON UPDATE no action;
+ ALTER TABLE "liked_event" ADD CONSTRAINT "liked_event_event_id_event_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."event"("id") ON DELETE no action ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;

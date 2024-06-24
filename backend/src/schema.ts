@@ -55,8 +55,8 @@ export const event = pgTable("event", {
     .references(() => studentOffice.id),
 });
 
-export const likedEvents = pgTable(
-  "liked_events",
+export const likedEvent = pgTable(
+  "liked_event",
   {
     userId: integer("user_id")
       .notNull()

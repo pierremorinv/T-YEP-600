@@ -83,8 +83,8 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {}
     },
-    "public.liked_events": {
-      "name": "liked_events",
+    "public.liked_event": {
+      "name": "liked_event",
       "schema": "",
       "columns": {
         "user_id": {
@@ -102,9 +102,9 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "liked_events_user_id_user_id_fk": {
-          "name": "liked_events_user_id_user_id_fk",
-          "tableFrom": "liked_events",
+        "liked_event_user_id_user_id_fk": {
+          "name": "liked_event_user_id_user_id_fk",
+          "tableFrom": "liked_event",
           "tableTo": "user",
           "columnsFrom": [
             "user_id"
@@ -115,9 +115,9 @@
           "onDelete": "no action",
           "onUpdate": "no action"
         },
-        "liked_events_event_id_event_id_fk": {
-          "name": "liked_events_event_id_event_id_fk",
-          "tableFrom": "liked_events",
+        "liked_event_event_id_event_id_fk": {
+          "name": "liked_event_event_id_event_id_fk",
+          "tableFrom": "liked_event",
           "tableTo": "event",
           "columnsFrom": [
             "event_id"
@@ -130,8 +130,8 @@
         }
       },
       "compositePrimaryKeys": {
-        "liked_events_user_id_event_id_pk": {
-          "name": "liked_events_user_id_event_id_pk",
+        "liked_event_user_id_event_id_pk": {
+          "name": "liked_event_user_id_event_id_pk",
           "columns": [
             "user_id",
             "event_id"
