@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 /*
@@ -72,6 +71,33 @@ body {
 .btn:active {
   transform: translateY(0);
   box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.5);
+}
+
+.selectList {
+  font-family: "Space Mono", monospace;
+  font-size: 4rem;
+  width: 100%;
+  text-align: center;
+  color: #ffc300;
+  background-color: #000814;
+  border-radius: 0.8rem;
+  -webkit-border-radius: 0.8rem;
+  -moz-border-radius: 0.8rem;
+  -ms-border-radius: 0.8rem;
+  -o-border-radius: 0.8rem;
+  padding-right: 5%;
+  padding: 1rem;
+  cursor: pointer;
+}
+.selectList__item {
+  display: flex;
+}
+.selectList__item___icon {
+  fill: #ffc300;
+}
+
+.selectList__item__icon {
+  fill: #ffc300;
 }
 
 .navigation__mobile {
@@ -187,23 +213,3 @@ body {
 }
 
 /*# sourceMappingURL=main.css.map */
-=======
-/* Error: Undefined variable.
- *   ,
- * 5 |   background-color: $dark-yellow;
- *   |                     ^^^^^^^^^^^^
- *   '
- *   app/sass/components/_button.scss 5:21  @import
- *   app/sass/main.scss 15:9                root stylesheet */
-
-body::before {
-  font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
-      "Droid Sans Mono", monospace, monospace;
-  white-space: pre;
-  display: block;
-  padding: 1em;
-  margin-bottom: 1em;
-  border-bottom: 2px solid black;
-  content: "Error: Undefined variable.\a   \2577 \a 5 \2502    background-color: $dark-yellow;\a   \2502                      ^^^^^^^^^^^^\a   \2575 \a   app/sass/components/_button.scss 5:21  @import\a   app/sass/main.scss 15:9                root stylesheet";
-}
->>>>>>> Stashed changes
