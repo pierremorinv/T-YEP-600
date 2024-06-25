@@ -1,7 +1,7 @@
 import type { MetaFunction } from "@remix-run/node";
-import "../sass/main.css"
-import Home from "@material-symbols/svg-400/outlined/home.svg?react";
-import NavigationBar from "~/layouts/Navigation";
+import "../sass/main.css";
+import NavigationBar from "../layouts/Navigation";
+import { SelectList } from "../components/SelectList";
 
 export const meta: MetaFunction = () => {
   return [
@@ -9,10 +9,16 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "Welcome to Remix!" },
   ];
 };
+// Component Select List
+// const items = ["React", "Vue", "Angular", "Svelte", "Ember"];
+// const listName = "Select Something";
 
+//
 export default function Index() {
   return (
-    <NavigationBar />
+    <>
+      {/* <SelectList items={items} listName={listName} /> */}
+      <NavigationBar />
+    </>
   );
-  
 }
