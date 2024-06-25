@@ -463,6 +463,17 @@ body {
   fill: #000814;
 }
 
+form {
+  margin: 5%;
+}
+
+.input {
+  border: 1px solid #ffc300;
+}
+.input__error {
+  border: 1px solid red;
+}
+
 .navigation__mobile {
   position: fixed;
   bottom: 0;
