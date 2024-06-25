@@ -7,9 +7,17 @@
 
 @mixin flexCenter {
   display: flex;
-  justify-content: center;
   align-items: center;
+  flex-direction: column;
 }
+
+@mixin flexCenterRow {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+
 
 // MEDIA QUERY MANAGER
 /*
