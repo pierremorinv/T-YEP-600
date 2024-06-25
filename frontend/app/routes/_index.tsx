@@ -14,6 +14,9 @@ export const meta: MetaFunction = () => {
     { name: "description", content: "Welcome to Remix!" },
   ];
 };
+// Component Select List
+// const items = ["React", "Vue", "Angular", "Svelte", "Ember"];
+// const listName = "Select Something";
 
 //
 export default function Index() {
