@@ -1,0 +1,9 @@
+form {
+  margin: 5%;
+}
+.input {
+  border: 1px solid $dark-yellow;
+  &__error {
+    border: 1px solid red;
+  }
+}
