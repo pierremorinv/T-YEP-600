@@ -19,7 +19,7 @@ export const meta: MetaFunction = () => {
 // const items = ["React", "Vue", "Angular", "Svelte", "Ember"];
 // const listName = "Select Something";
 
-
+//
 export default function Index() {
   return <NavigationBar />;
 }
