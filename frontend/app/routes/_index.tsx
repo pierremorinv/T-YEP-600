@@ -1,7 +1,7 @@
 import type { MetaFunction } from "@remix-run/node";
 import "../sass/main.css";
 import NavigationBar from "../layouts/Navigation";
-import { SelectList } from "../components/SelectList";
+// import { SelectList } from "../components/SelectList";
 
 export const meta: MetaFunction = () => {
   return [
