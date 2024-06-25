@@ -20,4 +20,27 @@ export const meta: MetaFunction = () => {
 //
 export default function Index() {
   return <NavigationBar />;
+  //input field for search state maangmeent
+  const [search, setSearch] = useState("");
+  //search function
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+  };
+
+  return (
+    <div>
+      <NavigationBar />
+
+      <div className="container">
+        <SearchBar
+          placeholder="Search"
+          value={search}
+          onChange={handleSearch}
+        />
+        <Label color="primary" icon={<Home />}>
+          rounded
+        </Label>
+      </div>
+    </div>
+  );
 }
