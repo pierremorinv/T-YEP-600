@@ -15,6 +15,8 @@
 
 @import "components/button";
 @import "components/card";
+@import "components/label";
+@import "components//searchBar";
 
 @import "layouts/navigation";
 
@@ -24,3 +26,11 @@
 @import "components/selectList";
 @import "layouts/navigation";
 
+.container 
+{
+    max-width: 120rem;
+    height: 20vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
