@@ -1,7 +1,6 @@
 //Label custom component
-import classnames from "classnames";
 import React from "react";
-
+import classnames from "classnames";
 // ------------------- Label component props ----------------------------------------------
 interface LabelProps {
   children: React.ReactNode;
