@@ -14,6 +14,7 @@ export const meta: MetaFunction = () => {
 // const items = ["React", "Vue", "Angular", "Svelte", "Ember"];
 // const listName = "Select Something";
 
+<<<<<<< HEAD
 //
 export default function Index() {
   return (
@@ -23,4 +24,8 @@ export default function Index() {
       {/* {<SignUp />} */}
     </>
   );
+=======
+export default function Index() {
+  return <NavigationBar />;
+>>>>>>> 0eb5444 (card componenet done)
 }
