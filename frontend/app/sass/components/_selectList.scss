@@ -1,25 +1,71 @@
-.selectList {
-  font-family: "Space Mono", monospace;
-  font-size: 4rem;
+.select {
+  margin-top: 2rem;
   width: 100%;
   text-align: center;
-  color: $dark-yellow;
-  background-color: $rich-black;
-  border-radius: 0.8rem;
-  -webkit-border-radius: 0.8rem;
-  -moz-border-radius: 0.8rem;
-  -ms-border-radius: 0.8rem;
-  -o-border-radius: 0.8rem;
-  padding-right: 5%;
-  padding: 1rem;
-  cursor: pointer;
-  &__item {
+
+  &__value {
+    border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    -moz-border-radius: 0.5rem;
+    -ms-border-radius: 0.5rem;
+    -o-border-radius: 0.5rem;
+    border: none;
+    font-family: "Space Mono", monospace;
+    font-size: 1rem;
+    color: $color-white;
+    background-color: $rich-black;
+    text-align: center;
+    margin: 1rem;
+    padding: 1rem;
+    cursor: pointer;
+  }
+  &__container {
     display: flex;
-    &___icon {
-      fill: $dark-yellow;
+    justify-content: center;
+    align-items: center;
+  }
+  &__clear {
+    border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    -moz-border-radius: 0.5rem;
+    -ms-border-radius: 0.5rem;
+    -o-border-radius: 0.5rem;
+    font-family: "Space Mono", monospace;
+    font-size: 1rem;
+    color: $color-white;
+    background-color: $rich-black;
+    border: none;
+    cursor: pointer;
+    padding: 1rem;
+    margin: 0;
+  }
+  &__list {
+    font-family: "Space Mono", monospace;
+    font-size: 1rem;
+    text-align: center;
+    color: $color-white;
+    border: 2px solid $rich-black;
+
+    cursor: pointer;
+    &__item {
+      align-items: center;
+      display: flex;
+      background-color: $rich-black;
+      padding: 1rem;
+      border-bottom: 1px solid $dark-yellow;
+      .select__list__item__icon {
+        fill: $color-white;
+        height: 1rem;
+        width: 1rem;
+      }
+      &:hover {
+        background-color: $dark-yellow;
+        color: $rich-black;
+
+        .select__list__item__icon {
+          fill: $rich-black;
+        }
+      }
     }
   }
-}
-.selectList__item__icon {
-  fill: $dark-yellow;
 }
