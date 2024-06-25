@@ -20,7 +20,6 @@ export const meta: MetaFunction = () => {
 // const listName = "Select Something";
 
 
-//
 export default function Index() {
   return <NavigationBar />;
 }
