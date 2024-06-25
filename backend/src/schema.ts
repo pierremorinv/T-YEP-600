@@ -29,6 +29,17 @@ export const user = pgTable("user", {
   ),
 });
 
+export const session = pgTable("session", {
+  id: cuid2("id").primaryKey(),
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+    precision: 3,
+  }).notNull(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => user.id),
+});
+
 export const studentOffice = pgTable("student_office", {
   id: serial("id").primaryKey(),
   schoolName: text("school_name").notNull(),

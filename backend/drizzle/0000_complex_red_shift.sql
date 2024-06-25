@@ -41,6 +41,12 @@ CREATE TABLE IF NOT EXISTS "post" (
 	"poll_options" text[]
 );
 --> statement-breakpoint
+CREATE TABLE IF NOT EXISTS "session" (
+	"id" varchar(32) PRIMARY KEY NOT NULL,
+	"expires_at" timestamp (3) with time zone NOT NULL,
+	"user_id" integer NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "student_office" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"school_name" text NOT NULL,
@@ -116,6 +122,12 @@ END $$;
 --> statement-breakpoint
 DO $$ BEGIN
  ALTER TABLE "post" ADD CONSTRAINT "post_student_office_id_student_office_id_fk" FOREIGN KEY ("student_office_id") REFERENCES "public"."student_office"("id") ON DELETE no action ON UPDATE no action;
+EXCEPTION
+ WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
+DO $$ BEGIN
+ ALTER TABLE "session" ADD CONSTRAINT "session_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
