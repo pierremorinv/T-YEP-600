@@ -21,7 +21,7 @@ html {
     font-size: 75%;
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 90em) {
   html {
     font-size: 62.5%;
   }
@@ -55,14 +55,20 @@ body {
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 0 22px;
   border: none;
-  border-radius: 5px;
+  border-radius: 20px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
   background-color: #ffc300;
   color: #000;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0rem 0.5rem 0.8rem rgba(255, 255, 255, 0.3);
+  line-height: 16px;
+  font-size: 1.2rem;
 }
 .btn:hover {
   background-color: #ffd60a;
