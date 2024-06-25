@@ -1,9 +1,25 @@
-form {
-  margin: 5%;
-}
-.input {
-  border: 1px solid $dark-yellow;
+.field {
+  margin: 1%;
+  width: 50%;
+  &__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  &__input {
+    display: block;
+
+    padding: 0.5rem;
+    border: 1px solid $dark-yellow;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+  }
   &__error {
-    border: 1px solid red;
+    color: red;
+    font-size: 1rem;
+  }
+  &__success {
+    font-size: 1rem;
+    color: green;
   }
 }
