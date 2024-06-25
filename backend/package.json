@@ -10,9 +10,13 @@
   },
   "dependencies": {
     "@elysiajs/swagger": "^1.0.5",
+    "@lucia-auth/adapter-drizzle": "^1.0.7",
+    "@sinclair/typebox": "^0.32.34",
     "drizzle-cuid2": "^1.0.5",
     "drizzle-orm": "^0.31.2",
+    "drizzle-typebox": "^0.1.1",
     "elysia": "latest",
+    "lucia": "^3.2.0",
     "postgres": "^3.4.4"
   },
   "devDependencies": {
