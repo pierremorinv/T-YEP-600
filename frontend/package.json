@@ -12,7 +12,8 @@
     "sass": "sass --watch app/:app/"
   },
   "dependencies": {
-    "@ark-ui/react": "^3.3.0",
+    "@ark-ui/anatomy": "file:local_modules/@ark-ui/anatomy",
+    "@ark-ui/react": "file:local_modules/@ark-ui/react",
     "@material-symbols/svg-400": "^0.20.0",
     "@remix-run/node": "^2.9.2",
     "@remix-run/react": "^2.9.2",

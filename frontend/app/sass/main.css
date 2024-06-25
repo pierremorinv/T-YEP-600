@@ -142,15 +142,29 @@ body {
   fill: #000814;
 }
 
-form {
-  margin: 5%;
+.field {
+  margin: 1%;
+  width: 50%;
 }
-
-.input {
+.field__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.field__input {
+  display: block;
+  padding: 0.5rem;
   border: 1px solid #ffc300;
+  border-radius: 0.25rem;
+  font-size: 1rem;
 }
-.input__error {
-  border: 1px solid red;
+.field__error {
+  color: red;
+  font-size: 1rem;
+}
+.field__success {
+  font-size: 1rem;
+  color: green;
 }
 
 .navigation__mobile {
