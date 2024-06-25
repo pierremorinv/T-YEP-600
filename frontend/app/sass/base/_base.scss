@@ -11,7 +11,7 @@ html {
     font-size: 75%; //1 rem = 12px
   }
 
-  @include respond_two(desktop) {
+  @include respond(desktop) {
     font-size: 62.5%; //1rem = 62.5% of 16px = 10px
   }
 
