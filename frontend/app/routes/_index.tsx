@@ -2,6 +2,7 @@ import type { MetaFunction } from "@remix-run/node";
 import "../sass/main.css";
 import NavigationBar from "../layouts/Navigation";
 // import { SelectList } from "../components/SelectList";
+import { Input } from "../components/Input";
 
 export const meta: MetaFunction = () => {
   return [
@@ -18,6 +19,7 @@ export default function Index() {
   return (
     <>
       {/* <SelectList items={items} listName={listName} /> */}
+      <Input />
       <NavigationBar />
     </>
   );
