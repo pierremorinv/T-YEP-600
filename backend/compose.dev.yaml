@@ -2,13 +2,20 @@ services:
   app:
     build:
       target: dev
-    command: bun run dev
+    command: sh -c "
+        bun install &&
+        bun run drizzle:studio --host=0.0.0.0 &
+        bun run dev
+      "
     ports:
       - 4983:4983
-    volumes:
-      - .:/app
-      - /app/node_modules
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules
   db:
     ports:
       - ${POSTGRES_PORT}:5432
-    
