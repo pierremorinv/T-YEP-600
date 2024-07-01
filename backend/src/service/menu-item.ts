@@ -27,15 +27,9 @@ export function menuItemService() {
       (app) =>
         app
           .get("", async ({ db, user }) => {
-            const menuItems = await db
-              .select()
-              .from(menuItemTable)
-              .leftJoin(
-                userTable,
-                eq(menuItemTable.studentOfficeId, user!.studentOfficeId)
-              )
-              .where(eq(userTable.id, user!.id));
-            return menuItems;
+            return await db.query.menuItem.findMany({
+              where: eq(menuItemTable.studentOfficeId, user!.studentOfficeId),
+            });
           })
           .post(
             "",
