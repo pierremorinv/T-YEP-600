@@ -23,8 +23,7 @@ export function studentOfficeService() {
       {
         beforeHandle({ set, user }) {
           if (!user) {
-            set.status = "Unauthorized";
-            return;
+            return (set.status = "Unauthorized");
           }
         },
       },
@@ -40,10 +39,7 @@ export function studentOfficeService() {
           .post(
             "",
             async ({ body, db }) => {
-              return await db
-                .insert(studentOfficeTable)
-                .values(body)
-                .returning();
+              await db.insert(studentOfficeTable).values(body);
             },
             {
               body: studentOfficeInsert,
@@ -52,7 +48,7 @@ export function studentOfficeService() {
           .put(
             "",
             async ({ body, db }) => {
-              return await db.update(studentOfficeTable).set(body);
+              await db.update(studentOfficeTable).set(body);
             },
             {
               body: studentOfficeInsert,
