@@ -1,26 +1,15 @@
-import { describe, it, expect, beforeAll, afterAll } from "bun:test";
+import { describe, it, expect } from "bun:test";
 import { Elysia } from "elysia";
 import { db } from "../src/db";
 import { auth } from "../src/auth";
 import { studentOfficeService } from "../src/services/student-office";
 
-// Mock Database and Auth setup
 const mockDb = db();
 const mockAuth = auth();
-// Create an instance of the service
+
 const app = new Elysia().use(mockDb).use(mockAuth).use(studentOfficeService());
 
 describe("studentOfficeService Tests", () => {
-  let server: any;
-
-  beforeAll(() => {
-    server = app.listen(3000);
-  });
-
-  afterAll(() => {
-    server.close();
-  });
-
   it("should return 401 Unauthorized if user is not authenticated", async () => {
     const response = await fetch("http://localhost:3000/student-offices", {
       method: "GET",
