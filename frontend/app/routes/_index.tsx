@@ -1,5 +1,4 @@
 import "../sass/main.css";
-
 import NavigationBar from "../layouts/Navigation";
 // import { Card } from "../components/card";
 // import BDE from "../assets/bde.jpg";
@@ -18,11 +17,11 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return <NavigationBar />;
   //input field for search state maangmeent
-  const [search, setSearch] = useState("");
+  // const [search, setSearch] = useState("");
   //search function
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearch(e.target.value);
-  };
+  // const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   setSearch(e.target.value);
+  // };
 
   //checkbox state management
   const [checked, setChecked] = useState(false);
