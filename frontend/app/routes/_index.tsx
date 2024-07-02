@@ -9,6 +9,7 @@ import NavigationBar from "../layouts/Navigation";
 // import { useState } from "react";
 // import Checkbox from "../components/checkbox";
 import SignUp from "./signUp";
+import { Star } from "../components/stars";
 
 // export const meta: MetaFunction = () => {
 //   return {
@@ -37,6 +38,7 @@ export default function Index() {
     <div>
       <SignUp />
       <NavigationBar />
+      <Star />
       {/* <img src={BDE} alt="BDE" />
       <SearchBar
         placeholder="Search for products"
