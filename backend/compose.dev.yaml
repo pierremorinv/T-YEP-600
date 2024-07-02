@@ -17,5 +17,6 @@ services:
           ignore:
             - node_modules
   db:
+    command: "postgres -c log_statement=all"
     ports:
       - ${POSTGRES_PORT}:5432
