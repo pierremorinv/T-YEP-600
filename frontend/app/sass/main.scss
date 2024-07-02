@@ -1,5 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+
 
 @import "abstracts/functions";
 @import "abstracts/mixins";
@@ -11,7 +14,27 @@
 @import "base/utilities";
 
 @import "components/button";
+@import "components/card";
+@import "components/label";
+@import "components//searchBar";
+@import "components/checkbox";
+
+@import "layouts/navigation";
+
+
+
+
 @import "components/selectList";
 @import "components/input";
 @import "layouts/navigation";
 @import "components/form";
+
+
+.container 
+{
+    max-width: 120rem;
+    height: 20vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
