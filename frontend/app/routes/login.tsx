@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Input } from "../components/Input";
-// Pas besoin d'importer SignUp ici, car nous allons utiliser un chemin pour la navigation
 
 export default function Login() {
   return (
@@ -11,6 +10,8 @@ export default function Login() {
           mode="email"
           label="Email Address"
           placeholder="Enter Your Email"
+          value=""
+          onValidationChange={() => {}}
         />
         <Input mode="text" label="Password" placeholder="Enter Your Password" />
         <div className="form__link">
