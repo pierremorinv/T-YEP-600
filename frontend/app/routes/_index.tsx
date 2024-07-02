@@ -20,8 +20,14 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return (
     <div>
+      <SignUp />
       <NavigationBar />
-
+      {/* <img src={BDE} alt="BDE" />
+      <SearchBar
+        placeholder="Search for products"
+        value={search}
+        onChange={handleSearch}
+      />
       <div className="container">
         <Card>
           <Card.Image src={BDE} alt="BDE Image" /> {/* Add alt prop here */}
