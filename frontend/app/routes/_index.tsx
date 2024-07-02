@@ -1,13 +1,13 @@
 import type { MetaFunction } from "@remix-run/node";
 import "../sass/main.css";
-import Home from "@material-symbols/svg-400/outlined/home.svg?react";
-import NavigationBar from "~/layouts/Navigation";
-import { Card } from "~/components/card";
-import BDE from "~/assets/bde.jpg";
-import Label from "~/components/label";
-import SearchBar from "~/components/searchBar";
+// import Home from "@material-symbols/svg-400/outlined/home.svg?react";
+import NavigationBar from "../layouts/Navigation";
+// import { Card } from "../components/card";
+// import BDE from "../assets/bde.jpg";
+// import Label from "../components/label";
+// import SearchBar from "../components/searchBar";
 import { useState } from "react";
-import Checkbox from "~/components/checkbox";
+import Checkbox from "../components/checkbox";
 export const meta: MetaFunction = () => {
   return [
     { title: "New Remix App" },
@@ -18,11 +18,11 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return <NavigationBar />;
   //input field for search state maangmeent
-  const [search, setSearch] = useState("");
+  // const [search, setSearch] = useState("");
   //search function
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearch(e.target.value);
-  };
+  // const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   setSearch(e.target.value);
+  // };
 
   //checkbox state management
   const [checked, setChecked] = useState(false);
