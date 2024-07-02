@@ -27,19 +27,24 @@ export default function Index() {
     setSearch(e.target.value);
   };
 
+  //checkbox state management
+  const [checked, setChecked] = useState(false);
+  //checkbox function
+  const handleCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
+    console.log(e.target.checked);
+    setChecked(e.target.checked);
+  };
+
   return (
     <div>
       <NavigationBar />
 
       <div className="container">
-        <SearchBar
-          placeholder="Search"
-          value={search}
-          onChange={handleSearch}
+        <Checkbox
+          label="Checkbox"
+          checked={checked}
+          onChange={handleCheckbox}
         />
-        <Label color="primary" icon={<Home />}>
-          rounded
-        </Label>
       </div>
     </div>
   );
