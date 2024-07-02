@@ -7,6 +7,7 @@ import BDE from "~/assets/bde.jpg";
 import Label from "~/components/label";
 import SearchBar from "~/components/searchBar";
 import { useState } from "react";
+import Checkbox from "~/components/checkbox";
 export const meta: MetaFunction = () => {
   return [
     { title: "New Remix App" },
