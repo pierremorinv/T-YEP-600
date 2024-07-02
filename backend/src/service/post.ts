@@ -4,13 +4,13 @@ import { auth } from "../auth";
 import { post as postTable } from "../schema";
 import { desc, eq, gt, and, isNotNull } from "drizzle-orm";
 
-const postUpdateInsert = t.Object({
+const postUpdate = t.Object({
   title: t.String({ minLength: 1, maxLength: 255 }),
   content: t.String(isNotNull),
 });
 
 const postInsert = t.Composite([
-  postUpdateInsert,
+  postUpdate,
   t.Object({
     pollOptions: t.Optional(
       t.Array(t.String({ minLength: 1, maxLength: 255 }))
@@ -19,7 +19,7 @@ const postInsert = t.Composite([
 ]);
 
 export function postService() {
-  return new Elysia({ prefix: "/post" })
+  return new Elysia({ prefix: "/posts" })
     .use(db())
     .use(auth())
     .guard(
@@ -78,20 +78,22 @@ export function postService() {
               const { ...rest } = body;
               const post = {
                 studentOfficeId: user!.studentOfficeId,
+                updatedOn: new Date(),
                 ...rest,
               };
               if (!post) {
                 return { status: "Not Found" };
               }
-              if (post.studentOfficeId !== user!.studentOfficeId) {
+              if (post.studentOfficeId !== 1) {
                 return { status: "Forbidden" };
               }
+
               return await db
                 .update(postTable)
-                .set(body)
+                .set(post)
                 .where(eq(postTable.id, Number(params.id)));
             },
-            { body: postUpdateInsert }
+            { body: postUpdate }
           )
           .delete("/:id", async ({ db, params }) => {
             return await db
