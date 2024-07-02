@@ -395,6 +395,7 @@ body {
     justify-content: space-around;
     padding: 1rem;
     align-items: center;
+    margin-bottom: 2rem;
   }
   .navigation__desktop__logo {
     font-size: 5rem;
@@ -707,13 +708,19 @@ body {
 }
 .form__link__btn {
   text-align: center;
-
-  .container {
-    max-width: 120rem;
-    height: 20vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
 }
+
+.stars {
+  text-align: center;
+  fill: #ffc300;
+}
+
+.container {
+  max-width: 120rem;
+  height: 20vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /*# sourceMappingURL=main.css.map */
