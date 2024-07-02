@@ -1,5 +1,9 @@
 import type { MetaFunction } from "@remix-run/node";
 import "../sass/main.css";
+
+import NavigationBar from "../layouts/Navigation";
+// import SignUp from "./signUp";
+// import { SelectList } from "../components/SelectList";
 import Home from "@material-symbols/svg-400/outlined/home.svg?react";
 import NavigationBar from "~/layouts/Navigation";
 import { Card } from "~/components/card";
@@ -34,6 +38,10 @@ export default function Index() {
   return (
     <div>
       <NavigationBar />
+
+      {/* {<SignUp />} */}
+    </>
+
 
       <div className="container">
         <Checkbox
