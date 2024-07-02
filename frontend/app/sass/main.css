@@ -71,6 +71,16 @@ body {
   line-height: 16px;
   font-size: 1.2rem;
 }
+.btn.__small {
+  margin: 1%;
+  padding: 3rem;
+  border-radius: 10px;
+}
+.btn.__big {
+  margin: 1%;
+  padding: 4.5rem 10rem 4.5rem 10rem;
+  border-radius: 10px;
+}
 .btn:hover {
   background-color: #ffd60a;
   transform: translateY(-0.2rem);
@@ -533,7 +543,7 @@ body {
   width: 100%;
   display: block;
   padding: 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid #ffc300;
   border-radius: 0.25rem;
   font-size: 1rem;
 }
@@ -713,6 +723,42 @@ body {
 .stars {
   text-align: center;
   fill: #ffc300;
+}
+
+.btn {
+  padding: 0 22px;
+  border: none;
+  border-radius: 20px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  background-color: #ffc300;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.3s;
+  line-height: 16px;
+  font-size: 1.2rem;
+}
+.btn.__small {
+  margin: 1%;
+  padding: 3rem;
+  border-radius: 10px;
+}
+.btn.__big {
+  margin: 1%;
+  padding: 4.5rem 10rem 4.5rem 10rem;
+  border-radius: 10px;
+}
+.btn:hover {
+  background-color: #ffd60a;
+  transform: translateY(-0.2rem);
+  box-shadow: 0 1rem 2rem rgba(255, 255, 255, 0.3);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.2);
 }
 
 .container {
