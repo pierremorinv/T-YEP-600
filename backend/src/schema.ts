@@ -19,9 +19,8 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   schoolEmail: text("school_email").unique(),
   passwordHash: text("password_hash").notNull(),
-  firstName: text("first_name").notNull(),
-  lastName: text("last_name").notNull(),
-  phone: text("phone").notNull(),
+  fullName: text("full_name").notNull(),
+  phone: text("phone").unique().notNull(),
   verified: boolean("verified").notNull().default(false),
   profilePictureUrl: text("profile_picture_url"),
   studentOfficeId: integer("student_office_id").references(
@@ -37,7 +36,7 @@ export const session = pgTable("session", {
   }).notNull(),
   userId: integer("user_id")
     .notNull()
-    .references(() => user.id),
+    .references(() => user.id, { onDelete: "cascade" }),
 });
 
 export const studentOffice = pgTable("student_office", {

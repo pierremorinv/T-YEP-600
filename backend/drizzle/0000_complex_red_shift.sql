@@ -78,15 +78,15 @@ CREATE TABLE IF NOT EXISTS "user" (
 	"email" text NOT NULL,
 	"school_email" text,
 	"password_hash" text NOT NULL,
-	"first_name" text NOT NULL,
-	"last_name" text NOT NULL,
+	"full_name" text NOT NULL,
 	"phone" text NOT NULL,
 	"verified" boolean DEFAULT false NOT NULL,
 	"profile_picture_url" text,
 	"student_office_id" integer,
 	CONSTRAINT "user_login_unique" UNIQUE("login"),
 	CONSTRAINT "user_email_unique" UNIQUE("email"),
-	CONSTRAINT "user_school_email_unique" UNIQUE("school_email")
+	CONSTRAINT "user_school_email_unique" UNIQUE("school_email"),
+	CONSTRAINT "user_phone_unique" UNIQUE("phone")
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "vote" (
@@ -127,7 +127,7 @@ EXCEPTION
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
- ALTER TABLE "session" ADD CONSTRAINT "session_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;
+ ALTER TABLE "session" ADD CONSTRAINT "session_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
