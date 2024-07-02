@@ -1,8 +1,8 @@
 import { Elysia, t } from "elysia";
 import { db } from "../db";
 import { auth } from "../auth";
-import { menuItem as menuItemTable, user as userTable } from "../schema";
-import { Name, eq } from "drizzle-orm";
+import { menuItem as menuItemTable } from "../schema";
+import { eq } from "drizzle-orm";
 import { Currency } from "../types/currency";
 
 const menuItemInsert = t.Object({

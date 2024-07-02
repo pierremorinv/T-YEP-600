@@ -1,12 +1,12 @@
 import { Elysia } from "elysia";
 import { swagger } from "@elysiajs/swagger";
 import { userService } from "./services/user";
-import { menuItemService } from "./service/menu-item";
+import { menuItemService } from "./services/menu-item";
 import { initFormats } from "./utils/formats";
 
 initFormats();
 
-const app = new Elysia()
+export const app = new Elysia()
   .use(swagger())
   .use(userService())
   .use(menuItemService())
