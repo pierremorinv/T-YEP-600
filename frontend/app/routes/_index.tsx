@@ -1,4 +1,4 @@
-import type { MetaFunction } from "@remix-run/node";
+// import type { MetaFunction } from "@remix-run/node";
 import "../sass/main.css";
 import NavigationBar from "../layouts/Navigation";
 // import SignUp from "./signUp";
