@@ -926,18 +926,13 @@ body {
 
 .field {
   width: 100%;
+  margin-bottom: 1rem;
   text-align: center;
 }
 .field__label {
   display: block;
   margin-bottom: 0.5rem;
   text-align: left;
-  color: white;
-}
-@media (min-width: 56.25em) {
-  .field__label {
-    color: black;
-  }
 }
 .field__input {
   width: 100%;
@@ -959,21 +954,20 @@ body {
   outline: none;
 }
 .field__input__error {
-  border-bottom: 3px solid #dc2f2f;
+  border-color: red;
 }
 .field__input__success {
-  border-bottom: 3px solid #42b883;
+  border-color: green;
 }
 .field__error {
   color: red;
-  font-size: 1.4rem;
+  font-size: 0.9rem;
   margin-top: 0.25rem;
 }
 .field__success {
-  font-size: 1.4rem;
+  font-size: 0.9rem;
   color: green;
   margin-top: 0.25rem;
-  font-weight: bold;
 }
 
 .navigation__mobile {
