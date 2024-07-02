@@ -1,6 +1,5 @@
 import "../sass/main.css";
 
-
 import NavigationBar from "../layouts/Navigation";
 // import { Card } from "../components/card";
 // import BDE from "../assets/bde.jpg";
