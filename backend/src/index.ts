@@ -3,8 +3,7 @@ import { swagger } from "@elysiajs/swagger";
 import { userController } from "./services/user";
 import { menuItemController } from "./services/menu-item";
 import { initFormats } from "./utils/formats";
-import { studentOfficeService } from "./services/student-office";
-import { studentOffice } from "./schema";
+import { studentOfficeService } from "./service/student-office";
 
 initFormats();
 export const app = new Elysia()

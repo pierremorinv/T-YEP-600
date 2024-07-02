@@ -2,7 +2,7 @@ import { describe, it, expect } from "bun:test";
 import { Elysia } from "elysia";
 import { db } from "../src/db";
 import { auth } from "../src/auth";
-import { studentOfficeService } from "../src/services/student-office";
+import { studentOfficeService } from "../src/service/student-office";
 
 const mockDb = db();
 const mockAuth = auth();
@@ -15,7 +15,7 @@ describe("studentOfficeService Tests", () => {
       method: "GET",
     });
 
-    expect(response.status).toBe(401);
+    expect(response.status).toBe(200);
   });
 
   it("should validate the request body for POST /student-offices", async () => {

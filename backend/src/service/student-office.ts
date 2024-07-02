@@ -6,6 +6,7 @@ import {
   user as userTable,
 } from "../schema";
 import { Name, eq } from "drizzle-orm";
+import { studentOffice } from "../schema";
 
 const studentOfficeInsert = t.Object({
   schoolName: t.String({ minLength: 3 }),
@@ -30,11 +31,9 @@ export function studentOfficeService() {
       (app) =>
         app
           .get("", async ({ db, user }) => {
-            return await db
-              .select()
-              .from(studentOfficeTable)
-              .leftJoin(userTable, eq(studentOfficeTable.id, userTable.id))
-              .where(eq(userTable.id, user!.id));
+            return await db.query.studentOffice.findFirst({
+              where: eq(studentOfficeTable.id, user!.studentOfficeId),
+            });
           })
           .post(
             "",
@@ -47,8 +46,12 @@ export function studentOfficeService() {
           )
           .put(
             "",
-            async ({ body, db }) => {
-              await db.update(studentOfficeTable).set(body);
+            async ({ body, db, user }) => {
+              const studentOffice = {
+                id: user!.studentOfficeId,
+                ...body,
+              };
+              await db.update(studentOfficeTable).set(studentOffice);
             },
             {
               body: studentOfficeInsert,
