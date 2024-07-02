@@ -1,0 +1,55 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  &__label {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: $color-gray-dark-1;
+  }
+
+  &__input-container {
+  }
+
+  &__input {
+    display: none;
+
+    &:checked + .checkbox__checkmark::before {
+      opacity: 1;
+      display: block;
+    }
+
+    &:checked + .checkbox__checkmark {
+      background-color: $dark-blue;
+      border: 1px solid $dark-blue;
+    }
+  }
+
+  &__checkmark {
+    position: relative;
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid $color-gray-dark-3;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      display: none;
+      opacity: 0;
+      top: 2px;
+      left: 8px;
+      transition: all 0.3s;
+
+      width: 7px;
+      height: 15px;
+      border: solid $dark-yellow;
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
