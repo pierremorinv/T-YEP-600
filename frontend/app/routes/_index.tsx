@@ -38,6 +38,7 @@ export default function Index() {
     <div>
       <SignUp />
       <NavigationBar />
+      <Star />
       {/* <img src={BDE} alt="BDE" />
       <SearchBar
         placeholder="Search for products"
