@@ -56,7 +56,7 @@ abstract class UserService {
     db: Db,
     auth: Lucia,
     session: Session | null,
-    user: Static<typeof userCreate>
+    user: Static<typeof userCreate>,
   ) {
     if (session) {
       auth.invalidateSession(session.id);
@@ -68,7 +68,7 @@ abstract class UserService {
     if (user.schoolEmail) {
       const studentOffice = await this.getStudentOfficeByEmail(
         db,
-        user.schoolEmail
+        user.schoolEmail,
       );
       if (!studentOffice) {
         const error: NoMatchError = { paths: ["/schoolEmail"] };
@@ -98,7 +98,7 @@ abstract class UserService {
     db: Db,
     auth: Lucia,
     session: Session | null,
-    credentials: Static<typeof userLogin>
+    credentials: Static<typeof userLogin>,
   ): Promise<Session> {
     if (session) {
       auth.invalidateSession(session.id);
@@ -108,7 +108,7 @@ abstract class UserService {
       where: or(
         eq(userTable.login, credentials.login),
         eq(userTable.email, credentials.login),
-        eq(userTable.phone, credentials.login)
+        eq(userTable.phone, credentials.login),
       ),
     });
     if (!user) {
@@ -118,7 +118,7 @@ abstract class UserService {
 
     const validPassword = Bun.password.verify(
       credentials.password,
-      user?.passwordHash
+      user?.passwordHash,
     );
     if (!validPassword) {
       const error: IncorrectError = { paths: ["/password"] };
@@ -134,7 +134,7 @@ abstract class UserService {
 
   static async get(
     db: Db,
-    userId: number
+    userId: number,
   ): Promise<Static<typeof userGet> | undefined> {
     let a: Static<typeof userGet>;
     return await db.query.user.findFirst({
@@ -148,7 +148,7 @@ abstract class UserService {
 
   static async update(
     db: Db,
-    user: Static<typeof userCreate> & { id: number }
+    user: Static<typeof userCreate> & { id: number },
   ) {
     await this.checkUserUniqueFields(db, user);
 
@@ -158,7 +158,7 @@ abstract class UserService {
     if (user.schoolEmail) {
       const studentOffice = await this.getStudentOfficeByEmail(
         db,
-        user.schoolEmail
+        user.schoolEmail,
       );
       if (!studentOffice) {
         const error: NoMatchError = { paths: ["/schoolEmail"] };
@@ -185,7 +185,7 @@ abstract class UserService {
 
   private static async checkUserUniqueFields(
     db: Db,
-    user: Static<typeof userCreate> & { id?: number }
+    user: Static<typeof userCreate> & { id?: number },
   ): Promise<AlreadyTakenError[] | undefined> {
     const orClauses = [
       eq(userTable.login, user.login),
@@ -245,7 +245,7 @@ export function userController() {
       },
       {
         body: userCreate,
-      }
+      },
     )
     .post(
       "/login",
@@ -255,7 +255,7 @@ export function userController() {
           .createSessionCookie(session.id)
           .serialize();
       },
-      { body: userLogin }
+      { body: userLogin },
     )
     .guard(
       {
@@ -282,10 +282,10 @@ export function userController() {
               const updatedUser = { id: user!.id, ...body };
               await UserService.update(db, updatedUser);
             },
-            { body: userCreate }
+            { body: userCreate },
           )
           .delete("", async ({ db, user }) => {
             await UserService.delete(db, user!.id);
-          })
+          }),
     );
 }
