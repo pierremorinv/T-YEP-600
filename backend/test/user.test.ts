@@ -7,13 +7,11 @@ const api = treaty(app);
 describe("Elysia", () => {
   let user: any = {
     login: "testastos",
-    email: "testos@bde.com",
+    email: "testos@mail.com",
     password: "super_secret",
     fullName: "Tes O'Tastos Jr.",
     phone: "+33670661299",
   };
-
-  // FIXME: create student office
 
   let sessionHeaders: Record<string, string> = {};
   const setCookies = (headers?: HeadersInit) => {
@@ -46,9 +44,12 @@ describe("Elysia", () => {
     expect(data).toEqual(expect.objectContaining(userSafe));
   });
 
+  // FIXME: create student office
+
   it("update current user", async () => {
     user.phone = "+338879056322";
     user.password = "duper_secret";
+    user.schoolEmail = "testos@bde.com"
     const { data, error } = await api.users.put(user, {
       headers: sessionHeaders,
     });

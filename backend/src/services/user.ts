@@ -62,17 +62,21 @@ abstract class UserService {
       auth.invalidateSession(session.id);
     }
 
-    const studentOffice = await this.getStudentOfficeByEmail(db, user.email);
-    if (!studentOffice) {
-      const error: NoMatchError = { paths: ["/email"] };
-      throw error;
+    let studentOfficeId: number | undefined;
+    if (user.schoolEmail) {
+      const studentOffice = await this.getStudentOfficeByEmail(db, user.schoolEmail);
+      if (!studentOffice) {
+        const error: NoMatchError = { paths: ["/schoolEmail"] };
+        throw error;
+      }
+      studentOfficeId = studentOffice.id
     }
 
     const passwordHash = await Bun.password.hash(user.password);
     const newUser = {
       ...user,
       passwordHash,
-      studentOfficeId: studentOffice.id,
+      studentOfficeId: studentOfficeId,
     };
 
     const errors = await this.checkUserUniqueFields(db, user);

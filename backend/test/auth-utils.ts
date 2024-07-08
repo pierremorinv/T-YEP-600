@@ -10,11 +10,12 @@ export async function newUserSession(): Promise<
 > {
   const api = treaty(app);
 
-  // FIXME: create student office
+  // FIXME: add student office
 
   let user: any = {
     login: "testuser",
-    email: "test@bde.com",
+    email: "test@mail.com",
+    schoolEmail: "test@bde.com",
     password: "test_pass",
     fullName: "John Tester",
     phone: "+33606060606",
