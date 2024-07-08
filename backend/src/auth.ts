@@ -1,7 +1,7 @@
 import { Lucia } from "lucia";
 import { DrizzlePostgreSQLAdapter } from "@lucia-auth/adapter-drizzle";
 import { db } from "./db";
-import { session, user } from "./schema";
+import { session, user } from './schema';
 import Elysia from "elysia";
 
 export function auth() {
@@ -16,6 +16,9 @@ export function auth() {
               secure: !app.server?.development,
             },
           },
+          getUserAttributes: (attributes) => ({
+            studentOfficeId: attributes.studentOfficeId,
+          })
         });
         return { auth };
       })
@@ -45,6 +48,12 @@ export function auth() {
 
 declare module "lucia" {
   interface Register {
+    Lucia: Lucia<Record<never, never>, DatabaseUserAttributes>;
     UserId: number;
+    DatabaseUserAttributes: DatabaseUserAttributes;
   }
+}
+
+interface DatabaseUserAttributes {
+  studentOfficeId: number
 }

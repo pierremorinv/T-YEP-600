@@ -10,8 +10,9 @@ import {
   primaryKey,
 } from "drizzle-orm/pg-core";
 import { cuid2 } from "drizzle-cuid2/postgres";
+import { currencies } from "./types/currency";
 
-export const currency = pgEnum("currency", ["EUR", "USD"]);
+export const currency = pgEnum("currency", currencies);
 
 export const user = pgTable("user", {
   id: serial("id").primaryKey(),

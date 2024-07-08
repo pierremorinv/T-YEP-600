@@ -61,7 +61,7 @@ describe("Elysia", () => {
       {},
       {
         headers: sessionHeaders,
-      },
+      }
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -89,7 +89,7 @@ describe("Elysia", () => {
   it("delete current user", async () => {
     const { data, error } = await api.users.delete(
       {},
-      { headers: sessionHeaders },
+      { headers: sessionHeaders }
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();

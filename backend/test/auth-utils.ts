@@ -1,10 +1,16 @@
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 
-// can be used in tests to register a new user, login
-// and get the corresponding session headers
-export async function newUserSession(): Promise<Record<string, string>> {
+// Can be used in tests to register a new user, login
+// and get the corresponding session headers.
+// The returned function must be called at the end of
+// the test to clean up the created user.
+export async function newUserSession(): Promise<
+  [Record<string, string>, () => void]
+> {
   const api = treaty(app);
+
+  // FIXME: create student office
 
   let user: any = {
     login: "testuser",
@@ -21,5 +27,10 @@ export async function newUserSession(): Promise<Record<string, string>> {
   };
   const { headers } = await api.users.login.post(credentials);
 
-  return { cookies: new Headers(headers).get("set-cookie")! };
+  const sessionHeaders = { cookie: new Headers(headers).get("set-cookie")! };
+  const removeUser = async () => {
+    await api.users.delete({}, { headers: sessionHeaders });
+  };
+
+  return [sessionHeaders, removeUser];
 }

@@ -1,4 +1,5 @@
 import { FormatRegistry } from "@sinclair/typebox";
+import { currencies } from "../types/currency";
 
 export function initFormats() {
   FormatRegistry.Set("e.164", (value: string) => {
@@ -13,5 +14,13 @@ export function initFormats() {
   FormatRegistry.Set("username", (value: string) => {
     // Letters, numbers and ., -
     return /^[A-Za-z0-9\.-]+$/.test(value);
+  });
+
+  FormatRegistry.Set("currency", (value: string) => {
+    return currencies.includes(value as any);
+  });
+
+  FormatRegistry.Set("positiveNumber", (value: string) => {
+    return /^\d+(\.\d{1,2})?$/.test(value);
   });
 }
