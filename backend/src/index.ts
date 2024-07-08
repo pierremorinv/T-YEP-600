@@ -6,6 +6,7 @@ import { initFormats } from "./utils/formats";
 import { studentOfficeController } from "./service/student-office";
 
 initFormats();
+
 export const app = new Elysia()
   .use(swagger())
   .use(studentOfficeController())
