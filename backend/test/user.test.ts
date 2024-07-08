@@ -4,7 +4,7 @@ import { app } from "../src/index";
 
 const api = treaty(app);
 
-describe("Elysia", () => {
+describe("Elysia", async () => {
   let user: any = {
     login: "testastos",
     email: "testos@mail.com",
@@ -44,12 +44,9 @@ describe("Elysia", () => {
     expect(data).toEqual(expect.objectContaining(userSafe));
   });
 
-  // FIXME: create student office
-
   it("update current user", async () => {
     user.phone = "+338879056322";
     user.password = "duper_secret";
-    user.schoolEmail = "testos@bde.com"
     const { data, error } = await api.users.put(user, {
       headers: sessionHeaders,
     });

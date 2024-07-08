@@ -6,7 +6,6 @@ import {
   user as userTable,
 } from "../schema";
 import { Name, eq } from "drizzle-orm";
-import { studentOffice } from "../schema";
 
 const studentOfficeInsert = t.Object({
   schoolName: t.String({ minLength: 3 }),

@@ -27,8 +27,6 @@ describe("Elysia", () => {
       expect(data).not.toBeNil();
     });
 
-  // FIXME: add student office
-
   it("create a student-offices", async () => {
     const { data, error } = await api["student-offices"].post(validBody, {
       headers: sessionHeaders,
