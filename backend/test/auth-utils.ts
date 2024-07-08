@@ -1,6 +1,8 @@
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import { profile } from "bun:jsc";
+import { studentOffice } from "../src/schema";
+import { studentOffice as studentOfficeTable } from "../src/schema";
+import { eq } from "drizzle-orm";
 
 // Can be used in tests to register a new user, login
 // and get the corresponding session headers.
@@ -34,18 +36,22 @@ export async function newUserSession(): Promise<
   return [sessionHeaders, removeUser];
 }
 
-export async function linkNewStudentOffice(
-  sessionHeaders: Record<string, string>
+export async function linkStudentOffice(
+  sessionHeaders: Record<string, string>,
+  domain: string,
+  create: boolean = true,
 ) {
   const api = treaty(app);
 
-  await api["student-offices"].post(
-    {
-      schoolName: "Test School",
-      domain: "bde.com",
-    },
-    { headers: sessionHeaders }
-  );
+  if (create) {
+    await api["student-offices"].post(
+      {
+        schoolName: "Test School",
+        domain: domain,
+      },
+      { headers: sessionHeaders },
+    );
+  }
 
   const { data: user } = await api.users.get({ headers: sessionHeaders });
 
@@ -55,8 +61,15 @@ export async function linkNewStudentOffice(
     fullName: user!.fullName,
     phone: user!.phone,
     profilePictureUrl: user!.profilePictureUrl,
-    schoolEmail: "testos@bde.com",
+    schoolEmail: `testos@${domain}`,
     password: "test_pass",
   };
   await api.users.put(newUser, { headers: sessionHeaders });
+
+  // FIXME
+  return async () => {
+    await app.decorator.db
+      .delete(studentOfficeTable)
+      .where(eq(studentOfficeTable.domain, domain));
+  };
 }

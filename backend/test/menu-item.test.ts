@@ -1,14 +1,15 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import { newUserSession, linkNewStudentOffice } from "./auth-utils";
+import { linkStudentOffice, newUserSession } from "./auth-utils";
 
 const api = treaty(app);
-const [sessionHeaders, cleanDb] = await newUserSession();
-await linkNewStudentOffice(sessionHeaders);
+const [sessionHeaders, removeUser] = await newUserSession();
+const removeStudentOffice = await linkStudentOffice(sessionHeaders, "bde.com");
 
 describe("Elysia", () => {
-  afterAll(cleanDb);
+  afterAll(removeUser);
+  afterAll(removeStudentOffice);
 
   let menuItems: any[] = [
     {
