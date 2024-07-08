@@ -16,11 +16,16 @@ export function initFormats() {
     return /^[A-Za-z0-9\.-]+$/.test(value);
   });
 
+  FormatRegistry.Set("hostname", (value: string) => {
+    return /^(?:[a-z0-9_][a-z0-9_-]{1,61}[a-z0-9_]\.)+[a-z]{2,63}$/.test(value);
+  });
+
   FormatRegistry.Set("currency", (value: string) => {
     return currencies.includes(value as any);
   });
 
   FormatRegistry.Set("positiveNumber", (value: string) => {
-    return /^\d+(\.\d{1,2})?$/.test(value);
+    // Max. 2 digits after decimal point
+    return /^\d+(?:\.\d{1,2})?$/.test(value);
   });
 }

@@ -9,7 +9,7 @@ const menuItemInsert = t.Object({
   name: t.String({ minLength: 1, maxLength: 255 }),
   currency: t.String({ format: "currency" }),
   price: t.String({ minimum: 0 }),
-  pictureUrl: t.Optional(t.String({ format: "uri" })),
+  pictureUrl: t.Optional(t.Nullable(t.String({ format: "uri" }))),
 });
 
 export function menuItemController() {
@@ -42,7 +42,7 @@ export function menuItemController() {
               };
               return await db.insert(menuItemTable).values(menuItem);
             },
-            { body: menuItemInsert }
+            { body: menuItemInsert },
           )
           .put(
             "/:id",
@@ -58,12 +58,12 @@ export function menuItemController() {
                 .set(menuItem)
                 .where(eq(menuItemTable.id, Number(params.id)));
             },
-            { body: menuItemInsert }
+            { body: menuItemInsert },
           )
           .delete("/:id", async ({ db, params }) => {
             return await db
               .delete(menuItemTable)
               .where(eq(menuItemTable.id, Number(params.id)));
-          })
+          }),
     );
 }

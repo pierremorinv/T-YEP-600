@@ -44,12 +44,9 @@ describe("Elysia", () => {
     expect(data).toEqual(expect.objectContaining(userSafe));
   });
 
-  // FIXME: create student office
-
   it("update current user", async () => {
     user.phone = "+338879056322";
     user.password = "duper_secret";
-    user.schoolEmail = "testos@bde.com"
     const { data, error } = await api.users.put(user, {
       headers: sessionHeaders,
     });
@@ -62,7 +59,7 @@ describe("Elysia", () => {
       {},
       {
         headers: sessionHeaders,
-      }
+      },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -90,7 +87,7 @@ describe("Elysia", () => {
   it("delete current user", async () => {
     const { data, error } = await api.users.delete(
       {},
-      { headers: sessionHeaders }
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();

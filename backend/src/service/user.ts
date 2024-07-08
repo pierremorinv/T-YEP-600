@@ -62,14 +62,19 @@ abstract class UserService {
       auth.invalidateSession(session.id);
     }
 
+    // FIXME
+
     let studentOfficeId: number | undefined;
     if (user.schoolEmail) {
-      const studentOffice = await this.getStudentOfficeByEmail(db, user.schoolEmail);
+      const studentOffice = await this.getStudentOfficeByEmail(
+        db,
+        user.schoolEmail,
+      );
       if (!studentOffice) {
         const error: NoMatchError = { paths: ["/schoolEmail"] };
         throw error;
       }
-      studentOfficeId = studentOffice.id
+      studentOfficeId = studentOffice.id;
     }
 
     const passwordHash = await Bun.password.hash(user.password);
@@ -147,9 +152,31 @@ abstract class UserService {
   ) {
     await this.checkUserUniqueFields(db, user);
 
+    // FIXME
+
+    let studentOfficeId: number | undefined;
+    if (user.schoolEmail) {
+      const studentOffice = await this.getStudentOfficeByEmail(
+        db,
+        user.schoolEmail,
+      );
+      if (!studentOffice) {
+        const error: NoMatchError = { paths: ["/schoolEmail"] };
+        throw error;
+      }
+      studentOfficeId = studentOffice.id;
+    }
+
+    const passwordHash = await Bun.password.hash(user.password);
+    const newUser = {
+      ...user,
+      passwordHash,
+      studentOfficeId: studentOfficeId,
+    };
+
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
-    await db.update(userTable).set(user);
+    await db.update(userTable).set(newUser);
   }
 
   static async delete(db: Db, userId: number) {
