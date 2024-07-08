@@ -8,7 +8,7 @@ export function auth() {
   return (app: Elysia) => {
     const plugin = new Elysia({ name: "auth" })
       .use(db())
-      .derive({ as: "global" }, ({ db }) => {
+      .decorate(({ db }) => {
         const adapter = new DrizzlePostgreSQLAdapter(db, session, user);
         const auth = new Lucia(adapter, {
           sessionCookie: {
