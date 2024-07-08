@@ -1,21 +1,18 @@
 import { Elysia, t } from "elysia";
 import { db } from "../db";
 import { auth } from "../auth";
-import {
-  studentOffice as studentOfficeTable,
-  user as userTable,
-} from "../schema";
-import { Name, eq } from "drizzle-orm";
+import { studentOffice as studentOfficeTable } from "../schema";
+import { eq } from "drizzle-orm";
 
-const studentOfficeInsert = t.Object({
+const studentOfficeCreate = t.Object({
   schoolName: t.String({ minLength: 3 }),
-  description: t.Optional(t.String()),
-  profilePictureUrl: t.Optional(t.String({ format: "uri" })),
-  coverPictureUrl: t.Optional(t.String({ format: "uri" })),
-  domain: t.String({ format: "hostname" }), // TODO: custom format
+  description: t.Optional(t.Nullable(t.String())),
+  profilePictureUrl: t.Optional(t.Nullable(t.String({ format: "uri" }))),
+  coverPictureUrl: t.Optional(t.Nullable(t.String({ format: "uri" }))),
+  domain: t.String({ format: "hostname" }),
 });
 
-export function studentOfficeService() {
+export function studentOfficeController() {
   return new Elysia({ prefix: "/student-offices" })
     .use(db())
     .use(auth())
@@ -40,8 +37,8 @@ export function studentOfficeService() {
               await db.insert(studentOfficeTable).values(body);
             },
             {
-              body: studentOfficeInsert,
-            }
+              body: studentOfficeCreate,
+            },
           )
           .put(
             "",
@@ -52,8 +49,8 @@ export function studentOfficeService() {
                 .where(eq(studentOfficeTable.id, user!.studentOfficeId));
             },
             {
-              body: studentOfficeInsert,
-            }
-          )
+              body: studentOfficeCreate,
+            },
+          ),
     );
 }

@@ -3,18 +3,17 @@ import { swagger } from "@elysiajs/swagger";
 import { userController } from "./service/user";
 import { menuItemController } from "./service/menu-item";
 import { initFormats } from "./utils/formats";
-import { studentOfficeService } from "./service/student-office";
+import { studentOfficeController } from "./service/student-office";
 
 initFormats();
 export const app = new Elysia()
   .use(swagger())
-  .use(studentOfficeService())
+  .use(studentOfficeController())
   .use(userController())
   .use(menuItemController())
   .get("/", () => "Hello World")
-
   .listen(3000);
 
 console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
+  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,
 );

@@ -4,7 +4,7 @@ import { app } from "../src/index";
 
 const api = treaty(app);
 
-describe("Elysia", async () => {
+describe("Elysia", () => {
   let user: any = {
     login: "testastos",
     email: "testos@mail.com",
@@ -59,7 +59,7 @@ describe("Elysia", async () => {
       {},
       {
         headers: sessionHeaders,
-      }
+      },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -87,7 +87,7 @@ describe("Elysia", async () => {
   it("delete current user", async () => {
     const { data, error } = await api.users.delete(
       {},
-      { headers: sessionHeaders }
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
