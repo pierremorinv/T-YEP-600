@@ -1,5 +1,5 @@
 import postgres from "postgres";
-import { drizzle } from "drizzle-orm/postgres-js";
+import { PostgresJsDatabase, drizzle } from "drizzle-orm/postgres-js";
 import * as schema from "./schema";
 import { config } from "./config";
 import Elysia from "elysia";
@@ -17,3 +17,5 @@ export function db() {
     return { db: drizzle(pg, { schema }) };
   });
 }
+
+export type Db = PostgresJsDatabase<typeof schema>;
