@@ -1,15 +1,15 @@
 import { Elysia } from "elysia";
 import { swagger } from "@elysiajs/swagger";
-import { userService } from "./services/user";
-import { menuItemService } from "./services/menu-item";
+import { userController } from "./services/user";
+import { menuItemController } from "./services/menu-item";
 import { initFormats } from "./utils/formats";
 
 initFormats();
 
 export const app = new Elysia()
   .use(swagger())
-  .use(userService())
-  .use(menuItemService())
+  .use(userController())
+  .use(menuItemController())
   .listen(3000);
 
 console.log(

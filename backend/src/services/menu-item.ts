@@ -12,7 +12,7 @@ const menuItemInsert = t.Object({
   pictureUrl: t.Optional(t.String({ format: "uri" })),
 });
 
-export function menuItemService() {
+export function menuItemController() {
   return new Elysia({ prefix: "/menu-items" })
     .use(db())
     .use(auth())

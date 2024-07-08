@@ -1,5 +1,5 @@
 export type FieldError = {
-  path: string;
+  paths: string[];
 };
 
 export type AlreadyTakenError = FieldError;
