@@ -1,10 +1,14 @@
-import { describe, expect, it } from "bun:test";
+import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
+import { newUserSession } from "./auth-utils";
 
 const api = treaty(app);
+const [sessionHeaders, cleanDb] = await newUserSession();
 
 describe("Elysia", () => {
+  afterAll(cleanDb);
+
   let menuItems: any[] = [
     {
       name: "Pizza",
@@ -17,7 +21,9 @@ describe("Elysia", () => {
 
   const checkMenuItems = (name: string) =>
     it(name, async () => {
-      const { data, error } = await api["menu-items"].get();
+      const { data, error } = await api["menu-items"].get({
+        headers: sessionHeaders,
+      });
       expect(error).toBeNil();
       expect(data).not.toBeNil();
       expect(data).toHaveLength(menuItems.length);
@@ -27,9 +33,13 @@ describe("Elysia", () => {
       menuItems = data!;
     });
 
+  // FIXME: add student office
+
   for (const menuItem of menuItems) {
     it("create a menu item", async () => {
-      const { data, error } = await api["menu-items"].post(menuItem);
+      const { data, error } = await api["menu-items"].post(menuItem, {
+        headers: sessionHeaders,
+      });
       expect(error).toBeNil();
       expect(data).toBeEmpty();
     });
@@ -42,7 +52,7 @@ describe("Elysia", () => {
     let { id, studentOfficeId, ...newMenuItem } = menuItems[0];
     const { data, error } = await api["menu-items"]({
       id: id,
-    }).put(newMenuItem);
+    }).put(newMenuItem, { headers: sessionHeaders });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });
@@ -53,7 +63,7 @@ describe("Elysia", () => {
     it("delete a menu item", async () => {
       const { data, error } = await api["menu-items"]({
         id: menuItems[i].id,
-      }).delete();
+      }).delete({}, { headers: sessionHeaders });
       expect(error).toBeNil();
       expect(data).toBeEmpty();
       if (i === menuItems.length - 1) {
