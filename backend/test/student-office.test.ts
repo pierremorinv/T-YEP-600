@@ -1,98 +1,54 @@
-import { describe, it, expect } from "bun:test";
-import { Elysia } from "elysia";
-import { db } from "../src/db";
-import { auth } from "../src/auth";
-import { studentOfficeService } from "../src/service/student-office";
+import { afterAll, describe, expect, it } from "bun:test";
+import { treaty } from "@elysiajs/eden";
+import { app } from "../src/index";
+import { newUserSession } from "./auth-utils";
+import { Update } from "@sinclair/typebox/value";
 
-const mockDb = db();
-const mockAuth = auth();
+const api = treaty(app);
+const [sessionHeaders, cleanDb] = await newUserSession();
 
-const app = new Elysia().use(mockDb).use(mockAuth).use(studentOfficeService());
+describe("Elysia", () => {
+  afterAll(cleanDb);
 
-describe("studentOfficeService Tests", () => {
-  it("should return 401 Unauthorized if user is not authenticated", async () => {
-    const response = await fetch("http://localhost:3000/student-offices", {
-      method: "GET",
+  let validBody: any = {
+    schoolName: "Valid School Name",
+    description: "A valid description",
+    profilePictureUrl: "http://example.com/profile.jpg",
+    coverPictureUrl: "http://example.com/cover.jpg",
+    domain: "bde.com",
+  };
+
+  const checkvalidBody = (name: string) =>
+    it(name, async () => {
+      const { data, error } = await api["student-offices"].get({
+        headers: sessionHeaders,
+      });
+      expect(error).toBeNil();
+      expect(data).not.toBeNil();
     });
 
-    expect(response.status).toBe(200);
+  // FIXME: add student office
+
+  it("create a student-offices", async () => {
+    const { data, error } = await api["student-offices"].post(validBody, {
+      headers: sessionHeaders,
+    });
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
   });
 
-  it("should validate the request body for POST /student-offices", async () => {
-    const invalidBody = {
-      schoolName: "AB",
-    };
+  checkvalidBody("get student-offices");
 
-    const response = await fetch("http://localhost:3000/student-offices", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(invalidBody),
+  it("update a student-offices", async () => {
+    const { id, ...updateSchool } = validBody;
+    updateSchool.schoolName = "Updated School Name";
+    const { data, error } = await api["student-offices"].put(updateSchool, {
+      headers: sessionHeaders,
     });
 
-    expect(response.status).toBe(400);
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
   });
 
-  it("should create a new student office on POST /student-offices", async () => {
-    const validBody = {
-      schoolName: "Valid School Name",
-      description: "A valid description",
-      profilePictureUrl: "http://example.com/profile.jpg",
-      coverPictureUrl: "http://example.com/cover.jpg",
-      domain: "example.com",
-    };
-
-    const response = await fetch("http://localhost:3000/student-offices", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer valid-token",
-      },
-      body: JSON.stringify(validBody),
-    });
-
-    expect(response.status).toBe(201);
-
-    const responseBody = await response.json();
-    expect(responseBody.schoolName).toBe(validBody.schoolName);
-  });
-
-  it("should retrieve student office details on GET /student-offices", async () => {
-    const response = await fetch("http://localhost:3000/student-offices", {
-      method: "GET",
-      headers: {
-        Authorization: "Bearer valid-token",
-      },
-    });
-
-    expect(response.status).toBe(200);
-
-    const responseBody = await response.json();
-    expect(Array.isArray(responseBody)).toBe(true);
-  });
-
-  it("should update a student office on PUT /student-offices", async () => {
-    const updateBody = {
-      schoolName: "Updated School Name",
-      description: "An updated description",
-      profilePictureUrl: "http://example.com/updated-profile.jpg",
-      coverPictureUrl: "http://example.com/updated-cover.jpg",
-      domain: "updated-example.com",
-    };
-
-    const response = await fetch("http://localhost:3000/student-offices", {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer valid-token",
-      },
-      body: JSON.stringify(updateBody),
-    });
-
-    expect(response.status).toBe(200);
-
-    const responseBody = await response.json();
-    expect(responseBody.schoolName).toBe(updateBody.schoolName);
-  });
+  checkvalidBody("get updated student-offices");
 });

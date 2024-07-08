@@ -47,11 +47,10 @@ export function studentOfficeService() {
           .put(
             "",
             async ({ body, db, user }) => {
-              const studentOffice = {
-                id: user!.studentOfficeId,
-                ...body,
-              };
-              await db.update(studentOfficeTable).set(studentOffice);
+              await db
+                .update(studentOfficeTable)
+                .set(body)
+                .where(eq(studentOfficeTable.id, user!.studentOfficeId));
             },
             {
               body: studentOfficeInsert,
