@@ -53,6 +53,11 @@
   &__desktop {
     display: none;
 
+    &__logo {
+      font-size: 5rem;
+      color: $dark-yellow;
+    }
+
     @include respond(tab-land) {
       display: flex;
       width: 100vw;
@@ -62,10 +67,7 @@
       align-items: center;
       margin-bottom: 2rem;
 
-      &__logo {
-        font-size: 5rem;
-        color: $dark-yellow;
-      }
+     
 
       &__list {
         @include flexCenterRow;
