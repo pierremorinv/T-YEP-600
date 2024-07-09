@@ -1,14 +1,19 @@
 .field {
   width: 100%;
-  margin-bottom: 1rem;
   text-align: center;
-
+  // ---------------------------------------------- label ---------------------------------------------
   &__label {
     display: block;
     margin-bottom: 0.5rem;
     text-align: left;
+    color: white;
+
+    @include respond(tab-port) {
+      color: black;
+    }
   }
 
+  // ---------------------------------------------- input ---------------------------------------------
   &__input {
     width: 100%;
     display: block;
@@ -31,23 +36,26 @@
     }
     // ---------------------------------------------- error ---------------------------------------------
     &__error {
-      border-color: red;
+      border-bottom: 3px solid #dc2f2f;
     }
-
+    // ---------------------------------------------- success ---------------------------------------------
     &__success {
-      border-color: green;
+      border-bottom: 3px solid #42b883;
     }
   }
 
+  // ---------------------------------------------- error ---------------------------------------------
   &__error {
     color: red;
-    font-size: 0.9rem;
+    font-size: 1.4rem;
     margin-top: 0.25rem;
   }
 
+  // ---------------------------------------------- success ---------------------------------------------
   &__success {
-    font-size: 0.9rem;
+    font-size: 1.4rem;
     color: green;
     margin-top: 0.25rem;
+    font-weight: bold;
   }
 }
