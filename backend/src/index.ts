@@ -4,6 +4,7 @@ import { userController } from "./service/user";
 import { menuItemController } from "./service/menu-item";
 import { initFormats } from "./utils/formats";
 import { studentOfficeController } from "./service/student-office";
+import { postService } from "./service/post";
 
 initFormats();
 
@@ -12,6 +13,7 @@ export const app = new Elysia()
   .use(studentOfficeController())
   .use(userController())
   .use(menuItemController())
+  .use(postService())
   .get("/", () => "Hello World")
   .listen(3000);
 
