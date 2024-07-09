@@ -106,6 +106,16 @@ body {
   justify-content: center;
   font-weight: bold;
 }
+.btn.__small {
+  margin: 1%;
+  padding: 3rem;
+  border-radius: 10px;
+}
+.btn.__big {
+  margin: 1%;
+  padding: 4.5rem 10rem 4.5rem 10rem;
+  border-radius: 10px;
+}
 .btn:hover {
   background-color: #ffd60a;
   transform: translateY(-0.2rem);
@@ -787,6 +797,7 @@ body {
 }
 
 .stars {
+  width: 100%;
   text-align: center;
   fill: #ffc300;
 }
