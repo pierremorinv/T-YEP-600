@@ -2,7 +2,8 @@ import { Elysia, t } from "elysia";
 import { db } from "../db";
 import { auth } from "../auth";
 import { post as postTable } from "../schema";
-import { desc, eq, gt, and, isNotNull } from "drizzle-orm";
+import { desc, eq, and, isNotNull, gte } from "drizzle-orm";
+import { config } from "../config";
 
 const postUpdate = t.Object({
   title: t.String({ minLength: 1, maxLength: 255 }),
@@ -13,7 +14,7 @@ const postInsert = t.Composite([
   postUpdate,
   t.Object({
     pollOptions: t.Optional(
-      t.Array(t.String({ minLength: 1, maxLength: 255 }))
+      t.Array(t.String({ minLength: 1, maxLength: 255 })),
     ),
   }),
 ]);
@@ -22,6 +23,7 @@ export function postService() {
   return new Elysia({ prefix: "/posts" })
     .use(db())
     .use(auth())
+    .use(config())
     .guard(
       {
         beforeHandle({ set, user }) {
@@ -32,33 +34,44 @@ export function postService() {
       },
       (app) =>
         app
-          .get("", async ({ db, user, query }) => {
-            const limit = 20;
-            const cursor = query.cursor ? Number(query.cursor) : undefined;
-            const whereClauses = [
-              eq(postTable.studentOfficeId, user!.studentOfficeId),
-            ];
-            if (cursor) {
-              whereClauses.push(gt(postTable.id, cursor));
-            }
+          .get(
+            "",
+            async ({ config, db, user, query }) => {
+              const paginationSize = Number(config.PAGINATION_SIZE);
+              const whereClauses = [
+                eq(postTable.studentOfficeId, user!.studentOfficeId),
+              ];
+              if (query.cursor) {
+                whereClauses.push(gte(postTable.id, query.cursor));
+              }
 
-            const posts = await db.query.post.findMany({
-              where: and(...whereClauses),
-              limit: limit + 1,
-              orderBy: [desc(postTable.createdOn)],
-            });
+              let posts = await db.query.post.findMany({
+                where: and(...whereClauses),
+                limit: paginationSize + 1,
+                orderBy: [desc(postTable.createdOn)],
+              });
 
-            const hasNextPage = posts.length > limit;
-            const results = hasNextPage ? posts.slice(0, -1) : posts;
-
-            return {
-              posts: results,
-              pagination: {
+              if (posts.length === 0) {
+                return { posts: [], pagination: { hasNextPage: false } };
+              }
+              const hasNextPage = posts.length > paginationSize;
+              const pagination = {
                 hasNextPage,
-                nextCursor: hasNextPage ? results[results.length - 1].id : null,
-              },
-            };
-          })
+                nextCursor: hasNextPage ? posts[0].id : undefined,
+              };
+              posts = pagination.hasNextPage ? posts.slice(1) : posts;
+
+              return {
+                posts,
+                pagination,
+              };
+            },
+            {
+              query: t.Object({
+                cursor: t.Optional(t.Numeric({ minimum: 0 })),
+              }),
+            },
+          )
           .post(
             "",
             async ({ db, body, user }) => {
@@ -70,7 +83,7 @@ export function postService() {
               };
               return await db.insert(postTable).values(postItem);
             },
-            { body: postInsert }
+            { body: postInsert },
           )
           .put(
             "/:id",
@@ -87,12 +100,12 @@ export function postService() {
                 .set(post)
                 .where(eq(postTable.id, Number(params.id)));
             },
-            { body: postUpdate }
+            { body: postUpdate },
           )
           .delete("/:id", async ({ db, params }) => {
             return await db
               .delete(postTable)
               .where(eq(postTable.id, Number(params.id)));
-          })
+          }),
     );
 }

@@ -1,8 +1,9 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import Elysia from "elysia";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
+
+process.env.PAGINATION_SIZE = "2"; // FIXME
 
 const api = treaty(app);
 const [sessionHeaders, removeUser] = await newUserSession();
@@ -22,22 +23,53 @@ describe("Elysia", () => {
       title: "oui",
       content: "oui oui oui oui oui oui oui oui oui oui oui oui oui oui",
     },
+    {
+      title: "non",
+      content: "NON",
+    },
   ];
 
   const checkPosts = (name: string) =>
     it(name, async () => {
-      const { data, error } = await api.posts.get({
-        headers: sessionHeaders,
-      });
-      expect(error).toBeNil();
-      expect(data?.posts).not.toBeNil();
-      expect(data!.posts).toHaveLength(publications.length);
-      for (let i = 0; i > data!.posts.length; i++) {
-        expect(data!.posts[i]).toEqual(
-          expect.objectContaining(publications[i])
+      let hasNextPage = true;
+      let queryParams: any = {};
+      const posts = [];
+
+      while (hasNextPage) {
+        const { data, error } = await api.posts.get({
+          headers: sessionHeaders,
+          query: queryParams,
+        });
+
+        expect(error).toBeNil();
+        expect(data).not.toBeNil();
+
+        expect(data!.posts).not.toBeNil();
+        const expectedLength = Math.min(
+          app.decorator.config.PAGINATION_SIZE,
+          publications.length - posts.length,
         );
+        expect(data!.posts).toHaveLength(expectedLength);
+        for (let i = 0; i > data!.posts.length; i++) {
+          expect(data!.posts[i]).toEqual(
+            expect.objectContaining(publications[i + publications.length]),
+          );
+        }
+        posts.push(...data!.posts);
+
+        expect(data!.pagination).not.toBeNil();
+        expect(data!.pagination.hasNextPage).toEqual(
+          posts.length < publications.length,
+        );
+        hasNextPage = data!.pagination.hasNextPage;
+        queryParams = {
+          cursor:
+            "nextCursor" in data!.pagination
+              ? data!.pagination.nextCursor
+              : undefined,
+        };
       }
-      publications = data!.posts;
+      publications = posts;
     });
 
   for (const post of publications) {
@@ -63,7 +95,6 @@ describe("Elysia", () => {
       .put(newpost, {
         headers: sessionHeaders,
       });
-    console.log(data);
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });
@@ -80,9 +111,8 @@ describe("Elysia", () => {
           {},
           {
             headers: sessionHeaders,
-          }
+          },
         );
-      console.log(error?.value);
       expect(error).toBeNil();
       expect(data).toBeEmpty();
       if (i === publications.length - 1) {
