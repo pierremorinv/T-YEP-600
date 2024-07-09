@@ -1,11 +1,17 @@
-import { describe, expect, it } from "bun:test";
+import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 import Elysia from "elysia";
+import { linkStudentOffice, newUserSession } from "./auth-utils";
 
 const api = treaty(app);
+const [sessionHeaders, removeUser] = await newUserSession();
+const removeStudentOffice = await linkStudentOffice(sessionHeaders, "bde.com");
 
 describe("Elysia", () => {
+  afterAll(removeUser);
+  afterAll(removeStudentOffice);
+
   let publications: any[] = [
     {
       title: "allez le Z",
@@ -20,7 +26,9 @@ describe("Elysia", () => {
 
   const checkPosts = (name: string) =>
     it(name, async () => {
-      const { data, error } = await api.posts.get();
+      const { data, error } = await api.posts.get({
+        headers: sessionHeaders,
+      });
       expect(error).toBeNil();
       expect(data?.posts).not.toBeNil();
       expect(data!.posts).toHaveLength(publications.length);
@@ -34,7 +42,9 @@ describe("Elysia", () => {
 
   for (const post of publications) {
     it("create posts", async () => {
-      const { data, error } = await api.posts.post(post);
+      const { data, error } = await api.posts.post(post, {
+        headers: sessionHeaders,
+      });
       expect(error).toBeNil();
       expect(data).toBeEmpty();
     });
@@ -46,12 +56,14 @@ describe("Elysia", () => {
     publications[0].title = "Allez marine";
     let { id, studentOfficeId, updatedOn, createdOn, pollOptions, ...newpost } =
       publications[0];
-    console.log(newpost);
     const { data, error } = await api
       .posts({
         id: id,
       })
-      .put(newpost);
+      .put(newpost, {
+        headers: sessionHeaders,
+      });
+    console.log(data);
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });
@@ -64,7 +76,13 @@ describe("Elysia", () => {
         .posts({
           id: publications[i].id,
         })
-        .delete();
+        .delete(
+          {},
+          {
+            headers: sessionHeaders,
+          }
+        );
+      console.log(error?.value);
       expect(error).toBeNil();
       expect(data).toBeEmpty();
       if (i === publications.length - 1) {

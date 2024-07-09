@@ -81,12 +81,6 @@ export function postService() {
                 updatedOn: new Date(),
                 ...rest,
               };
-              if (!post) {
-                return { status: "Not Found" };
-              }
-              if (post.studentOfficeId !== 1) {
-                return { status: "Forbidden" };
-              }
 
               return await db
                 .update(postTable)
