@@ -8,7 +8,7 @@ const envSchema = t.Object({
   POSTGRES_HOST: t.String(),
   POSTGRES_PORT: t.Integer({ minimum: 1, maximum: 65535 }),
 
-  PAGINATION_SIZE: t.Integer({ minimum: 1, maximum: 100 }),
+  PAGINATION_SIZE: t.Integer({ minimum: 2, maximum: 100 }),
 });
 
 export function config() {
