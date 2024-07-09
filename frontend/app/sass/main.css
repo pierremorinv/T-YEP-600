@@ -43,6 +43,7 @@ html {
 
 body {
   box-sizing: border-box;
+  background-color: #001d3d;
 }
 
 a {
@@ -55,10 +56,41 @@ body {
   line-height: 1.7;
 }
 
+.big-title {
+  font-size: 4.8rem;
+  color: white;
+  text-transform: uppercase;
+}
+
+.mid-title {
+  font-size: 3.2rem;
+  color: #fff;
+  width: 100%;
+}
+@media (min-width: 56.25em) {
+  .mid-title {
+    font-size: 3.4rem;
+    color: #000;
+  }
+}
+.mid-title--with-border {
+  border-bottom: 1px solid #333;
+  padding-bottom: 1rem;
+}
+@media (min-width: 56.25em) {
+  .mid-title--with-border {
+    border-bottom: 1px solid #a9a6a6;
+  }
+}
+
+.text-align-start {
+  text-align: start;
+}
+
 .btn {
   padding: 0 22px;
   border: none;
-  border-radius: 20px;
+  border-radius: 10px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -69,17 +101,10 @@ body {
   cursor: pointer;
   transition: all 0.3s;
   line-height: 16px;
-  font-size: 1.2rem;
-}
-.btn.__small {
-  margin: 1%;
-  padding: 3rem;
-  border-radius: 10px;
-}
-.btn.__big {
-  margin: 1%;
-  padding: 4.5rem 10rem 4.5rem 10rem;
-  border-radius: 10px;
+  font-size: 1.6rem;
+  width: 100%;
+  justify-content: center;
+  font-weight: bold;
 }
 .btn:hover {
   background-color: #ffd60a;
@@ -397,6 +422,10 @@ body {
 .navigation__desktop {
   display: none;
 }
+.navigation__desktop__logo {
+  font-size: 5rem;
+  color: #ffc300;
+}
 @media (min-width: 75em) {
   .navigation__desktop {
     display: flex;
@@ -406,10 +435,6 @@ body {
     padding: 1rem;
     align-items: center;
     margin-bottom: 2rem;
-  }
-  .navigation__desktop__logo {
-    font-size: 5rem;
-    color: #ffc300;
   }
   .navigation__desktop__list {
     display: flex;
@@ -530,38 +555,55 @@ body {
 
 .field {
   width: 100%;
-  margin-bottom: 1rem;
   text-align: center;
 }
 .field__label {
   display: block;
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   text-align: left;
+  color: white;
+}
+@media (min-width: 56.25em) {
+  .field__label {
+    color: black;
+  }
 }
 .field__input {
   width: 100%;
   display: block;
-  padding: 0.5rem;
-  border: 1px solid #ffc300;
-  border-radius: 0.25rem;
-  font-size: 1rem;
+  padding: 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  border: 2px solid #a9a6a6;
+  transition: all 0.3s;
+}
+.field__input::placeholder {
+  color: #777;
+  align-items: center;
+  text-align: start;
+  font-size: 1.6rem;
+}
+.field__input:focus {
+  outline: none;
 }
 .field__input__error {
-  border-color: red;
+  border-bottom: 3px solid #dc2f2f;
 }
 .field__input__success {
-  border-color: green;
+  border-bottom: 3px solid #42b883;
 }
 .field__error {
   color: red;
-  font-size: 0.9rem;
+  font-size: 1.4rem;
   margin-top: 0.25rem;
 }
 .field__success {
-  font-size: 0.9rem;
+  font-size: 1.4rem;
   color: green;
   margin-top: 0.25rem;
+  font-weight: bold;
 }
 
 .navigation__mobile {
@@ -616,6 +658,10 @@ body {
 .navigation__desktop {
   display: none;
 }
+.navigation__desktop__logo {
+  font-size: 5rem;
+  color: #ffc300;
+}
 @media (min-width: 75em) {
   .navigation__desktop {
     display: flex;
@@ -625,10 +671,6 @@ body {
     padding: 1rem;
     align-items: center;
     margin-bottom: 2rem;
-  }
-  .navigation__desktop__logo {
-    font-size: 5rem;
-    color: #ffc300;
   }
   .navigation__desktop__list {
     display: flex;
@@ -678,96 +720,76 @@ body {
   }
 }
 
-.form__mobile {
-  width: auto;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
-  padding: 2rem;
-  margin: 3rem;
-  border-radius: 2rem;
-  -webkit-border-radius: 2rem;
-  -moz-border-radius: 2rem;
-  -ms-border-radius: 2rem;
-  -o-border-radius: 2rem;
+.form__background {
+  display: none;
 }
-.form__desktop {
-  position: absolute;
-  top: calc(50% + 4rem);
-  left: 50%;
-  transform: translate(-50%, -50%);
-  -webkit-transform: translate(-50%, -50%);
-  -moz-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  -o-transform: translate(-50%, -50%);
-  border: 1px solid black;
-  padding: 2rem;
-  border-radius: 2rem;
-  -webkit-border-radius: 2rem;
-  -moz-border-radius: 2rem;
-  -ms-border-radius: 2rem;
-  -o-border-radius: 2rem;
-  text-align: center;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
+@media (min-width: 56.25em) {
+  .form {
+    display: flex;
+    flex-direction: row;
+  }
+  .form__background {
+    display: flex;
+    width: 50%;
+    flex-direction: column;
+    align-items: start;
+    padding: 2rem 6rem;
+  }
+  .form__background__text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
-.form__link {
-  font-size: 1.2rem;
-  color: dark;
+.form__form {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 8rem;
+  min-height: 100vh;
+  gap: 20px;
+}
+.form__form__title {
+  font-size: 3.2rem;
+  color: #fff;
+  text-align: start;
+  border-bottom: 1px solid #a9a6a6;
+  width: 100%;
   padding-bottom: 1rem;
 }
-.form__link__text:hover {
-  color: #ffc300;
+@media (min-width: 56.25em) {
+  .form__form__title {
+    font-size: 3.4rem;
+    color: #000;
+    border-bottom: 1px solid #a9a6a6;
+  }
 }
-.form__link__btn {
-  text-align: center;
+@media (min-width: 56.25em) {
+  .form__form {
+    width: 50%;
+    padding: 0 14rem;
+    background-color: white;
+    border-radius: 7rem 0 0 7rem;
+  }
+}
+.form__form__btn {
+  width: 100%;
+}
+.form__form__link a {
+  font-size: 1.4rem;
+  color: #ffc300;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .stars {
   width: 100%;
   text-align: center;
   fill: #ffc300;
-}
-
-.btn {
-  padding: 0 22px;
-  border: none;
-  border-radius: 20px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  text-transform: uppercase;
-  background-color: #ffc300;
-  color: #000;
-  cursor: pointer;
-  transition: all 0.3s;
-  line-height: 16px;
-  font-size: 1.2rem;
-}
-.btn.__small {
-  margin: 1%;
-  padding: 3rem;
-  border-radius: 10px;
-}
-.btn.__big {
-  margin: 1%;
-  padding: 4.5rem 10rem 4.5rem 10rem;
-  border-radius: 10px;
-}
-.btn:hover {
-  background-color: #ffd60a;
-  transform: translateY(-0.2rem);
-  box-shadow: 0 1rem 2rem rgba(255, 255, 255, 0.3);
-}
-.btn:active {
-  transform: translateY(0);
-  box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.2);
-}
-
-.container {
-  max-width: 120rem;
-  height: 20vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /*# sourceMappingURL=main.css.map */

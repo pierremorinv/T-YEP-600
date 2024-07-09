@@ -3,3 +3,40 @@ body {
   font-weight: 400;
   line-height: 1.7;
 }
+
+// ---------------------------------------------- typography ---------------------------------------------
+
+// --------------------------------------------- headings ---------------------------------------------
+
+// --------------------------------------------- big title ---------------------------------------------
+.big-title {
+  font-size: 4.8rem;
+  color: white;
+  text-transform: uppercase;
+}
+
+// --------------------------------------------- mid title ---------------------------------------------
+.mid-title {
+  font-size: 3.2rem;
+  color: $color-white;
+  width: 100%;
+
+  @include respond(tab-port) {
+    font-size: 3.4rem;
+    color: $color-black;
+  }
+  // -------------------------- mid title with border at the bottom ---------------------------------------------
+  &--with-border {
+    border-bottom: 1px solid $color-gray-dark-1;
+    padding-bottom: 1rem;
+
+    @include respond(tab-port) {
+      border-bottom: 1px solid $color-gray-dark-3;
+    }
+  }
+}
+
+// --------------------------------------------- text in start ---------------------------------------------
+.text-align-start {
+  text-align: start;
+}
