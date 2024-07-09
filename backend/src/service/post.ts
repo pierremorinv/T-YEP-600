@@ -75,11 +75,9 @@ export function postService() {
           .post(
             "",
             async ({ db, body, user }) => {
-              const { pollOptions, ...rest } = body;
               const postItem = {
-                pollOptions: pollOptions ?? [],
                 studentOfficeId: user!.studentOfficeId,
-                ...rest,
+                ...body,
               };
               return await db.insert(postTable).values(postItem);
             },
@@ -88,11 +86,10 @@ export function postService() {
           .put(
             "/:id",
             async ({ db, body, params, user }) => {
-              const { ...rest } = body;
               const post = {
                 studentOfficeId: user!.studentOfficeId,
                 updatedOn: new Date(),
-                ...rest,
+                body,
               };
 
               return await db
