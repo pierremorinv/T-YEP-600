@@ -35,28 +35,5 @@ export default function Index() {
   // };
   // const bigClass = "__big";
   // const smallClass = "__small";
-  return (
-    <div>
-      <NavigationBar />
-      <div className="container">
-        {/* <Button className={smallClass} Icon={AddAPhoto} /> */}
-        {/* <Button className={bigClass} Icon={PhotoLibrary} /> */}
-      </div>
-      {/* <Star /> */}
-      {/* <SignUp /> */}
-      {/* <img src={BDE} alt="BDE" />
-      <SearchBar
-        placeholder="Search for products"
-        value={search}
-        onChange={handleSearch}
-      />
-      <div className="container">
-        <Checkbox
-          label="Checkbox"
-          checked={checked}
-          onChange={handleCheckbox}
-        /> */}
-      {/* </div> */}
-    </div>
-  );
+  return <div></div>;
 }
