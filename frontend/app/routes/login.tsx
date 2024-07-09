@@ -1,24 +1,46 @@
 import { Link } from "react-router-dom";
 import { Input } from "../components/Input";
-// Pas besoin d'importer SignUp ici, car nous allons utiliser un chemin pour la navigation
+import "../sass/main.css";
 
 export default function Login() {
   return (
-    <div className="form__mobile form__signUp">
-      <h1>Sign In</h1>
-      <form action="/sign-in" method="post">
+    <div className="form">
+      <div className="form__background">
+        <div className="navigation__desktop__logo-box">
+          <h3 className="navigation__desktop__logo">DMA</h3>
+        </div>
+        <div className="form__background__text">
+          <h1 className="big-title">
+            Discover tailored events. Sign up for personalized recommendations
+            today!
+          </h1>
+        </div>
+      </div>
+      <form action="/sign-in" className="form__form" method="post">
+        <h1 className="mid-title mid-title--with-border text-align-start">
+          Login
+        </h1>
+
         <Input
           mode="email"
           label="Email Address"
           placeholder="Enter Your Email"
+          goal="login"
+          onValidationChange={(isValid) => console.log(isValid)}
         />
-        <Input mode="text" label="Password" placeholder="Enter Your Password" />
-        <div className="form__link">
-          <Link className="form__link__text" to="/signUp">
-            Dont have an account?
+        <Input
+          mode="text"
+          label="Password"
+          placeholder="Enter Your Password"
+          goal="login"
+          onValidationChange={(isValid) => console.log(isValid)}
+        />
+        <div className="form__form__link">
+          <Link className="form__form_link__text" to="/Login">
+            Don’t have an account?
           </Link>
         </div>
-        <div className="form__link__btn">
+        <div className="form__form__btn">
           <button className="btn" type="submit">
             Sign In
           </button>

@@ -1,7 +1,7 @@
 .btn {
   padding: 0 22px;
   border: none;
-  border-radius: 20px;
+  border-radius: 10px;
   height: 40px;
   display: flex;
   align-items: center;
@@ -13,7 +13,11 @@
   cursor: pointer;
   transition: all 0.3s;
   line-height: 16px;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
+  width: 100%;
+  justify-content: center;
+  font-weight: bold;
+
   &:hover {
     background-color: $light-yellow;
     transform: translateY(-0.2rem);
