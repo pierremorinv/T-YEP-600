@@ -33,16 +33,16 @@ export default function Index() {
   //   console.log(e.target.checked);
   //   setChecked(e.target.checked);
   // };
-  const bigClass = "__big";
-  const smallClass = "__small";
+  // const bigClass = "__big";
+  // const smallClass = "__small";
   return (
     <div>
       <NavigationBar />
       <div className="container">
-        <Button className={smallClass} Icon={AddAPhoto} />
-        <Button className={bigClass} Icon={PhotoLibrary} />
+        {/* <Button className={smallClass} Icon={AddAPhoto} /> */}
+        {/* <Button className={bigClass} Icon={PhotoLibrary} /> */}
       </div>
-      <Star />
+      {/* <Star /> */}
       {/* <SignUp /> */}
       {/* <img src={BDE} alt="BDE" />
       <SearchBar
