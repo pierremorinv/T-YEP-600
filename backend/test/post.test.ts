@@ -3,7 +3,7 @@ import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
 
-process.env.PAGINATION_SIZE = "2"; // FIXME
+app.decorator.config.PAGINATION_SIZE = 2;
 
 const api = treaty(app);
 const [sessionHeaders, removeUser] = await newUserSession();
