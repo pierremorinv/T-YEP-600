@@ -36,7 +36,7 @@ export default function Login() {
           onValidationChange={(isValid) => console.log(isValid)}
         />
         <div className="form__form__link">
-          <Link className="form__form_link__text" to="/Login">
+          <Link className="form__form_link__text" to="/SignUp">
             Don’t have an account?
           </Link>
         </div>
