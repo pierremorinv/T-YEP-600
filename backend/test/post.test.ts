@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
+import { post } from "../src/schema";
 
 app.decorator.config.PAGINATION_SIZE = 2;
 
@@ -12,6 +13,8 @@ const removeStudentOffice = await linkStudentOffice(sessionHeaders, "bde.com");
 describe("Elysia", () => {
   afterAll(removeUser);
   afterAll(removeStudentOffice);
+
+  let postIds: any[] = [];
 
   let publications: any[] = [
     {
@@ -40,9 +43,9 @@ describe("Elysia", () => {
           headers: sessionHeaders,
           query: queryParams,
         });
-
         expect(error).toBeNil();
         expect(data).not.toBeNil();
+        postIds = data!.posts.map((post) => post.id);
 
         expect(data!.posts).not.toBeNil();
         const expectedLength = Math.min(
@@ -84,10 +87,33 @@ describe("Elysia", () => {
 
   checkPosts("get posts");
 
+  it("post a vote", async () => {
+    const { data, error } = await api.votes.post(
+      {
+        postId: parseInt(postIds[0]),
+        optionIndex: 0,
+      },
+      {
+        headers: sessionHeaders,
+      },
+    );
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
+
+  checkPosts("get posts with votes");
+
   it("update a post", async () => {
     publications[0].title = "Allez marine";
-    let { id, studentOfficeId, updatedOn, createdOn, pollOptions, ...newpost } =
-      publications[0];
+    let {
+      id,
+      studentOfficeId,
+      updatedOn,
+      createdOn,
+      pollOptions,
+      votes,
+      ...newpost
+    } = publications[0];
     const { data, error } = await api
       .posts({
         id: id,
@@ -100,6 +126,19 @@ describe("Elysia", () => {
   });
 
   checkPosts("get updated posts");
+
+  it("delete a vote", async () => {
+    const { data, error } = await api.votes.delete(
+      {
+        postId: parseInt(postIds[0]),
+      },
+      {
+        headers: sessionHeaders,
+      },
+    );
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
 
   for (let i = 0; i < publications.length; i++) {
     it("delete a post", async () => {

@@ -4,10 +4,10 @@ import { app } from "../src/index";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
 
 const api = treaty(app);
-const [sessionHeaders, cleanDb] = await newUserSession();
+const [sessionHeaders, removeUser] = await newUserSession();
 
 describe("Elysia", () => {
-  afterAll(cleanDb);
+  afterAll(removeUser);
 
   let studentOffice: any = {
     schoolName: "School Name",

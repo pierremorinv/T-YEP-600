@@ -7,7 +7,6 @@ import { and, eq } from "drizzle-orm";
 const insertVote = t.Object({
   optionIndex: t.Integer({ minimum: 0 }),
   postId: t.Integer(),
-  userId: t.Integer(),
 });
 
 const deleteVoteBody = t.Object({
@@ -49,7 +48,7 @@ export function voteController() {
                   set: { optionIndex },
                 });
             },
-            { body: insertVote }
+            { body: insertVote },
           )
           .delete(
             "",
@@ -60,11 +59,11 @@ export function voteController() {
                 .where(
                   and(
                     eq(voteTable.userId, user!.id),
-                    eq(voteTable.postId, postId)
-                  )
+                    eq(voteTable.postId, postId),
+                  ),
                 );
             },
-            { body: deleteVoteBody }
-          )
+            { body: deleteVoteBody },
+          ),
     );
 }

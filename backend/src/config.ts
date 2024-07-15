@@ -1,5 +1,5 @@
 import { Value } from "@sinclair/typebox/value";
-import { Elysia, t } from "elysia";
+import { Elysia, Static, t } from "elysia";
 
 const envSchema = t.Object({
   POSTGRES_USER: t.String(),
@@ -10,6 +10,8 @@ const envSchema = t.Object({
 
   PAGINATION_SIZE: t.Integer({ minimum: 2, maximum: 100 }),
 });
+
+export type Config = Static<typeof envSchema>;
 
 export function config() {
   return new Elysia().decorate(() => {

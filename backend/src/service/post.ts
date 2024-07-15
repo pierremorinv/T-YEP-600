@@ -1,9 +1,9 @@
 import { Elysia, t } from "elysia";
-import { db } from "../db";
+import { Db, db } from "../db";
 import { auth } from "../auth";
 import { post as postTable } from "../schema";
 import { desc, eq, and, isNotNull, gte } from "drizzle-orm";
-import { config } from "../config";
+import { Config, config } from "../config";
 
 const postUpdate = t.Object({
   title: t.String({ minLength: 1, maxLength: 255 }),
@@ -19,7 +19,50 @@ const postInsert = t.Composite([
   }),
 ]);
 
-export function postService() {
+abstract class PostService {
+  static async getPosts(
+    config: Config,
+    db: Db,
+    studentOfficeId: number,
+    cursor?: number,
+  ) {
+    const paginationSize = Number(config.PAGINATION_SIZE);
+    const whereClauses = [eq(postTable.studentOfficeId, studentOfficeId)];
+    if (cursor) {
+      whereClauses.push(gte(postTable.id, cursor));
+    }
+
+    let posts = await db.query.post.findMany({
+      with: {
+        votes: {
+          columns: {
+            optionIndex: true,
+          },
+        },
+      },
+      where: and(...whereClauses),
+      limit: paginationSize + 1,
+      orderBy: [desc(postTable.createdOn)],
+    });
+
+    if (posts.length === 0) {
+      return { posts: [], pagination: { hasNextPage: false } };
+    }
+    const hasNextPage = posts.length > paginationSize;
+    const pagination = {
+      hasNextPage,
+      nextCursor: hasNextPage ? posts[0].id : undefined,
+    };
+    posts = pagination.hasNextPage ? posts.slice(1) : posts;
+
+    return {
+      posts,
+      pagination,
+    };
+  }
+}
+
+export function postController() {
   return new Elysia({ prefix: "/posts" })
     .use(db())
     .use(auth())
@@ -37,34 +80,12 @@ export function postService() {
           .get(
             "",
             async ({ config, db, user, query }) => {
-              const paginationSize = Number(config.PAGINATION_SIZE);
-              const whereClauses = [
-                eq(postTable.studentOfficeId, user!.studentOfficeId),
-              ];
-              if (query.cursor) {
-                whereClauses.push(gte(postTable.id, query.cursor));
-              }
-
-              let posts = await db.query.post.findMany({
-                where: and(...whereClauses),
-                limit: paginationSize + 1,
-                orderBy: [desc(postTable.createdOn)],
-              });
-
-              if (posts.length === 0) {
-                return { posts: [], pagination: { hasNextPage: false } };
-              }
-              const hasNextPage = posts.length > paginationSize;
-              const pagination = {
-                hasNextPage,
-                nextCursor: hasNextPage ? posts[0].id : undefined,
-              };
-              posts = pagination.hasNextPage ? posts.slice(1) : posts;
-
-              return {
-                posts,
-                pagination,
-              };
+              return await PostService.getPosts(
+                config,
+                db,
+                user!.studentOfficeId,
+                query.cursor,
+              );
             },
             {
               query: t.Object({
