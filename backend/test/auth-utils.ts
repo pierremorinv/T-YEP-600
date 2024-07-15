@@ -38,19 +38,29 @@ export async function newUserSession(): Promise<
 
 export async function linkStudentOffice(
   sessionHeaders: Record<string, string>,
-  domain: string,
-  create: boolean = true,
+  id?: number,
 ) {
   const api = treaty(app);
 
-  if (create) {
-    await api["student-offices"].post(
-      {
+  let domain: string;
+  if (!id) {
+    domain = "test-school.com";
+    const [studentOffice] = await app.decorator.db
+      .insert(studentOfficeTable)
+      .values({
         schoolName: "Test School",
-        domain: domain,
-      },
-      { headers: sessionHeaders },
-    );
+        domain,
+      })
+      .returning();
+    id = studentOffice.id;
+  } else {
+    const studentOffice = await app.decorator.db.query.studentOffice.findFirst({
+      where: eq(studentOfficeTable.id, id),
+    });
+    if (!studentOffice) {
+      throw new Error("invalid student office id");
+    }
+    domain = studentOffice.domain;
   }
 
   const { data: user } = await api.users.get({ headers: sessionHeaders });
@@ -63,13 +73,15 @@ export async function linkStudentOffice(
     profilePictureUrl: user!.profilePictureUrl,
     schoolEmail: `testos@${domain}`,
     password: "test_pass",
+    studentOfficeId: id,
   };
-  await api.users.put(newUser, { headers: sessionHeaders });
+  await api.users.put(newUser, {
+    headers: sessionHeaders,
+  });
 
-  // FIXME
   return async () => {
     await app.decorator.db
       .delete(studentOfficeTable)
-      .where(eq(studentOfficeTable.domain, domain));
+      .where(eq(studentOfficeTable.id, id));
   };
 }

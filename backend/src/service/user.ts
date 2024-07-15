@@ -9,6 +9,7 @@ import { or, eq, ne, and } from "drizzle-orm";
 import {
   AlreadyTakenError,
   IncorrectError,
+  MissingError,
   NoMatchError,
   NotFoundError,
 } from "../types/errors";
@@ -40,6 +41,7 @@ const userCreate = t.Composite([
   userBase,
   t.Object({
     password,
+    studentOfficeId: t.Optional(t.Number()),
   }),
 ]);
 
@@ -62,32 +64,14 @@ abstract class UserService {
       auth.invalidateSession(session.id);
     }
 
-    // FIXME
-
-    let studentOfficeId: number | undefined;
-    if (user.schoolEmail) {
-      const studentOffice = await this.getStudentOfficeByEmail(
-        db,
-        user.schoolEmail,
-      );
-      if (!studentOffice) {
-        const error: NoMatchError = { paths: ["/schoolEmail"] };
-        throw error;
-      }
-      studentOfficeId = studentOffice.id;
-    }
-
     const passwordHash = await Bun.password.hash(user.password);
     const newUser = {
       ...user,
       passwordHash,
-      studentOfficeId: studentOfficeId,
     };
 
-    const errors = await this.checkUserUniqueFields(db, user);
-    if (errors) {
-      throw errors;
-    }
+    await this.checkStudentOffice(db, user);
+    await this.checkUserUniqueFields(db, user);
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
@@ -136,7 +120,6 @@ abstract class UserService {
     db: Db,
     userId: number,
   ): Promise<Static<typeof userGet> | undefined> {
-    let a: Static<typeof userGet>;
     return await db.query.user.findFirst({
       where: eq(userTable.id, userId),
       columns: {
@@ -150,29 +133,14 @@ abstract class UserService {
     db: Db,
     user: Static<typeof userCreate> & { id: number },
   ) {
-    await this.checkUserUniqueFields(db, user);
-
-    // FIXME
-
-    let studentOfficeId: number | undefined;
-    if (user.schoolEmail) {
-      const studentOffice = await this.getStudentOfficeByEmail(
-        db,
-        user.schoolEmail,
-      );
-      if (!studentOffice) {
-        const error: NoMatchError = { paths: ["/schoolEmail"] };
-        throw error;
-      }
-      studentOfficeId = studentOffice.id;
-    }
-
     const passwordHash = await Bun.password.hash(user.password);
     const newUser = {
       ...user,
       passwordHash,
-      studentOfficeId: studentOfficeId,
     };
+
+    await this.checkStudentOffice(db, user);
+    await this.checkUserUniqueFields(db, user);
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
@@ -186,7 +154,7 @@ abstract class UserService {
   private static async checkUserUniqueFields(
     db: Db,
     user: Static<typeof userCreate> & { id?: number },
-  ): Promise<AlreadyTakenError[] | undefined> {
+  ) {
     const orClauses = [
       eq(userTable.login, user.login),
       eq(userTable.email, user.email),
@@ -222,6 +190,37 @@ abstract class UserService {
       }
     }
     throw error;
+  }
+
+  private static async checkStudentOffice(
+    db: Db,
+    user: Static<typeof userCreate>,
+  ) {
+    if (user.schoolEmail && user.studentOfficeId) {
+      const schoolEmailDomain = user.schoolEmail.split("@")[1];
+      const studentOffice = await db.query.studentOffice.findFirst({
+        where: and(
+          eq(studentOfficeTable.domain, schoolEmailDomain),
+          eq(studentOfficeTable.id, user.studentOfficeId),
+        ),
+      });
+      if (!studentOffice) {
+        const error: NoMatchError = {
+          paths: ["email"],
+        };
+        throw error;
+      }
+    } else if (user.schoolEmail) {
+      const error: MissingError = {
+        paths: ["studentOfficeId"],
+      };
+      throw error;
+    } else if (user.studentOfficeId) {
+      const error: MissingError = {
+        paths: ["schoolEmail"],
+      };
+      throw error;
+    }
   }
 
   // it is assumed that the email has already been validated

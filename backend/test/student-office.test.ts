@@ -1,52 +1,124 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import { linkStudentOffice, newUserSession } from "./auth-utils";
+import { newUserSession } from "./auth-utils";
+import { studentOffice as studentOfficeTable } from "../src/schema";
 
 const api = treaty(app);
 const [sessionHeaders, cleanDb] = await newUserSession();
 
 describe("Elysia", () => {
   afterAll(cleanDb);
+  afterAll(async () => await app.decorator.db.delete(studentOfficeTable));
 
-  let studentOffice: any = {
-    schoolName: "School Name",
-    description: "A valid description",
-    profilePictureUrl: "http://example.com/profile.jpg",
-    coverPictureUrl: "http://example.com/cover.jpg",
-    domain: "bde.com",
-  };
+  let studentOffices: any[] = [
+    {
+      schoolName: "School One - City One",
+      description: "A valid description",
+      profilePictureUrl: "http://example.com/profile.jpg",
+      coverPictureUrl: "http://example.com/cover.jpg",
+      domain: "bde.com",
+    },
+    {
+      schoolName: "School One - City Two",
+      description: "A valid description",
+      profilePictureUrl: "http://example.com/profile.jpg",
+      coverPictureUrl: "http://example.com/cover.jpg",
+      domain: "bde.com",
+    },
+    {
+      schoolName: "School Two",
+      description: "A valid description",
+      profilePictureUrl: "http://example.com/profile.jpg",
+      coverPictureUrl: "http://example.com/cover.jpg",
+      domain: "other-bde.com",
+    },
+  ];
 
-  const getStudentOffice = (name: string) =>
+  const getUserStudentOffice = (name: string, index: number) =>
     it(name, async () => {
       const { data, error } = await api["student-offices"].get({
         headers: sessionHeaders,
+        query: {},
       });
       expect(error).toBeNil();
-      expect(data).toEqual(expect.objectContaining(studentOffice));
+      expect(data).toEqual(expect.objectContaining(studentOffices[index]));
     });
 
-  it("create a student office", async () => {
-    const { data, error } = await api["student-offices"].post(studentOffice, {
-      headers: sessionHeaders,
+  const setUserStudentOffice = (
+    name: string,
+    getStudentOfficeId: () => number,
+    schoolEmail: string,
+    domainMismatch: boolean = false,
+  ) => {
+    it(name, async () => {
+      const { data: user, error: error1 } = await api.users.get({
+        headers: sessionHeaders,
+      });
+      expect(error1).toBeNil();
+      expect(user).not.toBeEmpty();
+
+      const { id, verified, ...rest } = user!;
+      const newUser = {
+        ...rest,
+        password: "super_secret",
+        schoolEmail,
+        studentOfficeId: getStudentOfficeId(),
+      };
+      const { data, error: error2 } = await api.users.put(newUser, {
+        headers: sessionHeaders,
+      });
+      if (domainMismatch) {
+        expect(error2).not.toBeNil();
+      } else {
+        expect(error2).toBeNil();
+      }
+      expect(data).toBeEmpty();
+    });
+  };
+
+  for (let studentOffice of studentOffices) {
+    it("create a student office", async () => {
+      const { data, error } = await api["student-offices"].post(studentOffice, {
+        headers: sessionHeaders,
+      });
+      expect(error).toBeNil();
+      expect(data).toBeEmpty();
+    });
+  }
+
+  it("get student offices by domain", async () => {
+    const { data, error } = await api["student-offices"].get({
+      query: { domain: "bde.com" },
     });
     expect(error).toBeNil();
-    expect(data).toBeEmpty();
+    expect(data).toBeArray();
+    expect(data).toHaveLength(2);
+    const dataArray: any = data; // just so typescript doesn't complain
+    for (let i = 0; i < dataArray.length; i++) {
+      expect(dataArray![i]).toEqual(expect.objectContaining(studentOffices[i]));
+      studentOffices[i] = dataArray![i];
+    }
   });
 
-  it("link user to student office", async () => {
-    const removeStudentOffice = await linkStudentOffice(
-      sessionHeaders,
-      "bde.com",
-      false,
-    );
-    afterAll(removeStudentOffice);
-  });
+  setUserStudentOffice(
+    "update user student office - wrong email",
+    () => studentOffices[1].id,
+    "user@other-bde.com",
+    true,
+  );
 
-  getStudentOffice("get the user's current student office");
+  setUserStudentOffice(
+    "update user student office",
+    () => studentOffices[1].id,
+    "user@bde.com",
+  );
+
+  getUserStudentOffice("get the user's current student office", 1);
 
   it("update a student office", async () => {
-    studentOffice.schoolName = "Updated School Name";
+    studentOffices[1].schoolName = "School One - City Two Updated";
+    const { id, ...studentOffice } = studentOffices[1];
     const { data, error } = await api["student-offices"].put(studentOffice, {
       headers: sessionHeaders,
     });
@@ -54,5 +126,5 @@ describe("Elysia", () => {
     expect(data).toBeEmpty();
   });
 
-  getStudentOffice("get updated student-offices");
+  getUserStudentOffice("get the updated student-offices", 1);
 });
