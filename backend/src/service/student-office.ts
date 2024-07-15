@@ -12,10 +12,35 @@ const studentOfficeCreate = t.Object({
   domain: t.String({ format: "hostname" }),
 });
 
+const studentOfficeGet = t.Object({
+  domain: t.Optional(t.String({ minLength: 3 })),
+});
+
 export function studentOfficeController() {
   return new Elysia({ prefix: "/student-offices" })
     .use(db())
     .use(auth())
+    .get(
+      "",
+      async ({ set, query, db, user }) => {
+        if (query.domain) {
+          return await db.query.studentOffice.findMany({
+            where: eq(studentOfficeTable.domain, query.domain!),
+          });
+        }
+
+        if (!user) {
+          return (set.status = "Unauthorized");
+        }
+
+        return await db.query.studentOffice.findFirst({
+          where: eq(studentOfficeTable.id, user!.studentOfficeId),
+        });
+      },
+      {
+        query: studentOfficeGet,
+      },
+    )
     .guard(
       {
         beforeHandle({ set, user }) {
@@ -26,11 +51,6 @@ export function studentOfficeController() {
       },
       (app) =>
         app
-          .get("", async ({ db, user }) => {
-            return await db.query.studentOffice.findFirst({
-              where: eq(studentOfficeTable.id, user!.studentOfficeId),
-            });
-          })
           .post(
             "",
             async ({ body, db }) => {
