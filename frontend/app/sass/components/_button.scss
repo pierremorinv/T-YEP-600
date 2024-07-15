@@ -13,6 +13,18 @@
   cursor: pointer;
   transition: all 0.3s;
   line-height: 16px;
+
+  font-size: 1.2rem;
+
+  &.__small {
+    padding: 3rem;
+    border-radius: 10px;
+  }
+  &.__big {
+    margin: 1%;
+    padding: 4.5rem 10rem 4.5rem 10rem;
+    border-radius: 10px;
+  }
   font-size: 1.6rem;
   width: 100%;
   justify-content: center;
