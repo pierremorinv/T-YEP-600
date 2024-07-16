@@ -800,21 +800,10 @@ body {
 .field__input {
   width: 100%;
   display: block;
-  padding: 2rem;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.4rem;
-  border: 2px solid #a9a6a6;
-  transition: all 0.3s;
-}
-.field__input::placeholder {
-  color: #777;
-  align-items: center;
-  text-align: start;
-  font-size: 1.6rem;
-}
-.field__input:focus {
-  outline: none;
+  padding: 0.5rem;
+  border: 1px solid #ffc300;
+  border-radius: 0.25rem;
+  font-size: 1rem;
 }
 .field__input__error {
   border-bottom: 3px solid #dc2f2f;
