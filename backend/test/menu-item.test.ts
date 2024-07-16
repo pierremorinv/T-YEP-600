@@ -5,7 +5,7 @@ import { linkStudentOffice, newUserSession } from "./auth-utils";
 
 const api = treaty(app);
 const [sessionHeaders, removeUser] = await newUserSession();
-const removeStudentOffice = await linkStudentOffice(sessionHeaders, "bde.com");
+const removeStudentOffice = await linkStudentOffice(sessionHeaders);
 
 describe("Elysia", () => {
   afterAll(removeUser);
