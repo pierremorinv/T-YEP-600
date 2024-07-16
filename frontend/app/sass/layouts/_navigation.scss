@@ -3,18 +3,18 @@
   &__mobile {
     position: fixed;
     bottom: 0;
-    padding: 1rem;
+    //padding: 1rem;
     width: 100vw;
 
     //desktop not visible
-    @include respond(tab-land) {
+    @include respond(tab-port) {
       display: none;
     }
 
     &__nav {
       display: block;
       background-color: $rich-black;
-      border-radius: 3rem;
+      //border-radius: 3rem;
     }
 
     &__link {
@@ -58,14 +58,13 @@
       color: $dark-yellow;
     }
 
-    @include respond(tab-land) {
+    @include respond(tab-port) {
       display: flex;
-      width: 100vw;
       background-color: $rich-black;
       justify-content: space-around;
       padding: 1rem;
       align-items: center;
-      margin-bottom: 2rem;
+      
 
      
 

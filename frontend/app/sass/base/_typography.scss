@@ -5,26 +5,59 @@ body {
 }
 
 // ---------------------------------------------- typography ---------------------------------------------
+//text font
+.text {
+  font-size: 1.6rem;
+  font-weight: 500;
 
+  &--white {
+    color: white;
+  }
+
+  &--yellow {
+    color: $dark-yellow;
+  }
+
+  &--align-center {
+    text-align: center;
+  }
+
+  &--align-start {
+    text-align: start;
+  }
+
+  @include respond(tab-port) {
+    font-size: 1.6rem;
+  }
+}
 // --------------------------------------------- headings ---------------------------------------------
 
 // --------------------------------------------- big title ---------------------------------------------
-.big-title {
-  font-size: 4.8rem;
-  color: white;
-  text-transform: uppercase;
+.title-xl {
+  font-size: 4rem;
+  font-weight: bold;
+
+  &--white {
+    color: white;
+  }
+
+  @include respond(tab-port) {
+    font-size: 3.5rem;
+  }
 }
 
 // --------------------------------------------- mid title ---------------------------------------------
-.mid-title {
+.title-l {
   font-size: 3.2rem;
-  color: $color-white;
-  width: 100%;
+
+  &--white {
+    color: white;
+  }
 
   @include respond(tab-port) {
-    font-size: 3.4rem;
-    color: $color-black;
+    font-size: 3rem;
   }
+  
   // -------------------------- mid title with border at the bottom ---------------------------------------------
   &--with-border {
     border-bottom: 1px solid $color-gray-dark-1;
@@ -36,7 +69,14 @@ body {
   }
 }
 
-// --------------------------------------------- text in start ---------------------------------------------
-.text-align-start {
-  text-align: start;
+.title-m {
+  font-size: 2.4rem;
+
+  &--white {
+    color: white;
+  }
+
+  @include respond(tab-port) {
+    font-size: 2.2rem;
+  }
 }

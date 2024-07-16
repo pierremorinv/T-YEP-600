@@ -1,4 +1,5 @@
 .form {
+  background-color: $dark-blue;
   //logo and big text in backgorund onlu display if screen is bigger than tablet
   &__background {
     display: none;
@@ -8,6 +9,7 @@
     // ---------------------------------------------- main ---------------------------------------------
     display: flex;
     flex-direction: row;
+    background-color: $dark-blue;
 
     // ---------------------------------------------- background ---------------------------------------------
 

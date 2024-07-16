@@ -40,4 +40,10 @@
     transform: translateY(0);
     box-shadow: 0 0.5rem 1rem rgba($color-white, 0.2);
   }
+
+  &--fixed {
+    &:hover {
+      transform: translate(-50%, -10%);
+    }
+  }
 }
