@@ -25,6 +25,7 @@ describe("Elysia", () => {
     {
       title: "oui",
       content: "oui oui oui oui oui oui oui oui oui oui oui oui oui oui",
+      pollOptions: ["oui", "non"],
     },
     {
       title: "non",
@@ -45,8 +46,6 @@ describe("Elysia", () => {
         });
         expect(error).toBeNil();
         expect(data).not.toBeNil();
-        postIds = data!.posts.map((post) => post.id);
-
         expect(data!.posts).not.toBeNil();
         const expectedLength = Math.min(
           app.decorator.config.PAGINATION_SIZE,
@@ -71,6 +70,7 @@ describe("Elysia", () => {
               ? data!.pagination.nextCursor
               : undefined,
         };
+        postIds = postIds.concat(posts.map((post) => post.id));
       }
       publications = posts;
     });
@@ -88,10 +88,12 @@ describe("Elysia", () => {
   checkPosts("get posts");
 
   it("post a vote", async () => {
+    postIds.shift();
+    postIds.shift();
     const { data, error } = await api.votes.post(
       {
         postId: parseInt(postIds[0]),
-        optionIndex: 0,
+        optionIndex: 1,
       },
       {
         headers: sessionHeaders,
@@ -101,7 +103,17 @@ describe("Elysia", () => {
     expect(data).toBeEmpty();
   });
 
-  checkPosts("get posts with votes");
+  it("get a post with vote", async () => {
+    let queryParams = {};
+    const { data, error } = await api.posts.get({
+      headers: sessionHeaders,
+      query: queryParams,
+    });
+    expect(error).toBeNil();
+    expect(data).not.toBeNil();
+    expect(data!.posts[0].votes).toEqual([0, 1]);
+    expect(data!.posts[0].userVoteOptionIndex).toEqual(1);
+  });
 
   it("update a post", async () => {
     publications[0].title = "Allez marine";

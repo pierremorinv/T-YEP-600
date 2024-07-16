@@ -27,11 +27,6 @@ export function voteController() {
       },
       (app) =>
         app
-          .get("", async ({ db, user }) => {
-            return await db.query.vote.findMany({
-              where: eq(voteTable.userId, user!.id),
-            });
-          })
           .post(
             "",
             async ({ db, body, user }) => {
