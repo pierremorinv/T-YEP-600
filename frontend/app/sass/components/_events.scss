@@ -1,0 +1,17 @@
+.events {
+  padding: 0;
+
+  &__container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+    gap: 3rem;
+  }
+
+  @include respond(tab-port) {
+    padding: 0rem 4rem;
+
+    &__container {
+      grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+    }
+  }
+}

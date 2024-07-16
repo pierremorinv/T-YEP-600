@@ -1,70 +1,78 @@
 .select {
-  margin-top: 2rem;
-  width: 100%;
-  text-align: center;
-
-  &__value {
-    border-radius: 0.5rem;
-    -webkit-border-radius: 0.5rem;
-    -moz-border-radius: 0.5rem;
-    -ms-border-radius: 0.5rem;
-    -o-border-radius: 0.5rem;
-    border: none;
-    font-family: "Space Mono", monospace;
-    font-size: 1rem;
-    color: $color-white;
-    background-color: $rich-black;
-    text-align: center;
-    margin: 1rem;
-    padding: 1rem;
-    cursor: pointer;
-  }
-  &__container {
+  &__trigger {
     display: flex;
-    justify-content: center;
     align-items: center;
-  }
-  &__clear {
-    border-radius: 0.5rem;
-    -webkit-border-radius: 0.5rem;
-    -moz-border-radius: 0.5rem;
-    -ms-border-radius: 0.5rem;
-    -o-border-radius: 0.5rem;
-    font-family: "Space Mono", monospace;
-    font-size: 1rem;
-    color: $color-white;
-    background-color: $rich-black;
-    border: none;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border: 1px solid $color-gray-dark-3;
     cursor: pointer;
-    padding: 1rem;
-    margin: 0;
-  }
-  &__list {
-    font-family: "Space Mono", monospace;
-    font-size: 1rem;
-    text-align: center;
-    color: $color-white;
-    border: 2px solid $rich-black;
+    transition: all 0.2s;
+    background-color: $color-white;
+    width: 100%;
+    border-radius: 8px;
 
-    cursor: pointer;
-    &__item {
-      align-items: center;
-      display: flex;
-      background-color: $rich-black;
+    &__clear {
+      margin-top: 1rem;
+      position: relative;
+      
+      background-color: white;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      border: 1px solid #828282;
       padding: 1rem;
-      border-bottom: 1px solid $dark-yellow;
-      .select__list__item__icon {
-        fill: $color-white;
-        height: 1rem;
-        width: 1rem;
-      }
-      &:hover {
-        background-color: $dark-yellow;
-        color: $rich-black;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s;
 
-        .select__list__item__icon {
-          fill: $rich-black;
+      &:hover {
+        background-color: $color-gray-light-2;
+      }
+
+    }
+
+    &__text {
+      color: $color-black;
+    }
+    &__icon {
+      width: 3rem;
+    }
+  }
+
+  &__portal {
+    width: 50%;
+    max-height: 20rem;
+    overflow: auto;
+
+    &__content {
+      border: 1px solid $color-gray-dark-3;
+      position: relative;
+      background-color: $color-white;
+      color: black;
+      font-size: 1.6rem;
+      padding: 1rem;
+      //right: 0.5%;
+      border-radius: 8px;
+    }
+
+    &__list {
+      &__item {
+        margin-top: 1rem;
+        cursor: pointer;
+        padding: 1rem;
+        transition: all 0.2s;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &__icon {
+          width: 3rem;
         }
+      }
+
+      &__item:hover {
+        background-color: $color-gray-light-2;
       }
     }
   }
