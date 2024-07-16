@@ -1,0 +1,19 @@
+.ticket {
+  background-color: white;
+  width: 100%;
+  padding: 1%;
+  display: flex;
+  justify-content: space-between;
+
+  &__quantity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &__content {
+      font-size: 3rem;
+      display: flex;
+      margin-right: 1rem;
+      margin-left: 1rem;
+    }
+  }
+}
