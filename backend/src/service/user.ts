@@ -43,6 +43,13 @@ const userCreate = t.Composite([
   }),
 ]);
 
+const userUpdate = t.Composite([
+  userBase,
+  t.Object({
+    studentOfficeId: t.Optional(t.Number()),
+  }),
+]);
+
 const userGet = t.Composite([
   userBase,
   t.Object({
@@ -50,6 +57,10 @@ const userGet = t.Composite([
     verified: t.Boolean(),
   }),
 ]);
+
+const passwordUpdate = t.Object({
+  password,
+});
 
 abstract class UserService {
   static async register(
@@ -125,22 +136,24 @@ abstract class UserService {
     });
   }
 
+  static async updatePassword(db: Db, id: number, password: string) {
+    const passwordHash = await Bun.password.hash(password);
+    await db
+      .update(userTable)
+      .set({ passwordHash })
+      .where(eq(userTable.id, id));
+  }
+
   static async update(
     db: Db,
-    user: Static<typeof userCreate> & { id: number },
+    user: Static<typeof userUpdate> & { id: number },
   ) {
-    const passwordHash = await Bun.password.hash(user.password);
-    const newUser = {
-      ...user,
-      passwordHash,
-    };
-
     await this.checkStudentOffice(db, user);
     await this.checkUserUniqueFields(db, user);
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
-    await db.update(userTable).set(newUser);
+    await db.update(userTable).set(user);
   }
 
   static async delete(db: Db, userId: number) {
@@ -149,7 +162,7 @@ abstract class UserService {
 
   private static async checkUserUniqueFields(
     db: Db,
-    user: Static<typeof userCreate> & { id?: number },
+    user: Static<typeof userUpdate> & { id?: number },
   ) {
     const orClauses = [
       eq(userTable.login, user.login),
@@ -190,7 +203,7 @@ abstract class UserService {
 
   private static async checkStudentOffice(
     db: Db,
-    user: Static<typeof userCreate>,
+    user: Static<typeof userUpdate>,
   ) {
     if (user.schoolEmail && user.studentOfficeId) {
       const schoolEmailDomain = user.schoolEmail.split("@")[1];
@@ -264,7 +277,14 @@ export function userController() {
               const updatedUser = { id: user!.id, ...body };
               await UserService.update(db, updatedUser);
             },
-            { body: userCreate },
+            { body: userUpdate },
+          )
+          .put(
+            "/password",
+            async ({ body, db, user }) => {
+              await UserService.updatePassword(db, user!.id, body.password);
+            },
+            { body: passwordUpdate },
           )
           .delete("", async ({ db, user }) => {
             await UserService.delete(db, user!.id);
