@@ -72,7 +72,6 @@ export async function linkStudentOffice(
     phone: user!.phone,
     profilePictureUrl: user!.profilePictureUrl,
     schoolEmail: `testos@${domain}`,
-    password: "test_pass",
     studentOfficeId: id,
   };
   await api.users.put(newUser, {

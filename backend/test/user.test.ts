@@ -46,12 +46,42 @@ describe("Elysia", () => {
 
   it("update current user", async () => {
     user.phone = "+338879056322";
-    user.password = "duper_secret";
-    const { data, error } = await api.users.put(user, {
+    const { password, ...userUpdate } = user;
+    const { data, error } = await api.users.put(userUpdate, {
       headers: sessionHeaders,
     });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
+  });
+
+  it("get current user", async () => {
+    const { data, error } = await api.users.get({ headers: sessionHeaders });
+    expect(error).toBeNil();
+    const { password, ...userSafe } = user;
+    expect(data).toEqual(expect.objectContaining(userSafe));
+  });
+
+  it("update password", async () => {
+    const passwordUpdate = {
+      password: "wsh_alors",
+    };
+    user.password = passwordUpdate.password;
+    const { data, error } = await api.users.password.put(passwordUpdate, {
+      headers: sessionHeaders,
+    });
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
+
+  it("login", async () => {
+    const credentials = {
+      login: user.login,
+      password: user.password,
+    };
+    const { data, error, headers } = await api.users.login.post(credentials);
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+    setCookies(headers);
   });
 
   it("logout", async () => {
