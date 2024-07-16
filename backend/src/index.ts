@@ -6,10 +6,12 @@ import { initFormats } from "./utils/formats";
 import { studentOfficeController } from "./service/student-office";
 import { postController } from "./service/post";
 import { voteController } from "./service/vote";
+import { error } from "./error";
 
 initFormats();
 
 export const app = new Elysia()
+  .use(error())
   .use(swagger())
   .use(studentOfficeController())
   .use(userController())

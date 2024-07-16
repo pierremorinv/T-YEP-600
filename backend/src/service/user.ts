@@ -7,10 +7,9 @@ import {
 } from "../schema";
 import { or, eq, ne, and } from "drizzle-orm";
 import {
-  AlreadyTakenError,
-  IncorrectError,
-  NoMatchError,
-  NotFoundError,
+  NotFoundDataError,
+  AlreadyTakenDataError,
+  MismatchDataError,
 } from "../types/errors";
 import { createId } from "@paralleldrive/cuid2";
 import { Lucia, Session } from "lucia";
@@ -20,7 +19,7 @@ const email = t.String({ format: "email" });
 const phone = t.String({ format: "e.164" });
 const password = t.String({ minLength: 8 });
 
-const userLogin = t.Object({
+const userCredentials = t.Object({
   // these 3 formats are mutually exclusive
   login: t.Union([login, email, phone]),
   password,
@@ -40,6 +39,7 @@ const userCreate = t.Composite([
   userBase,
   t.Object({
     password,
+    studentOfficeId: t.Optional(t.Number()),
   }),
 ]);
 
@@ -62,32 +62,14 @@ abstract class UserService {
       auth.invalidateSession(session.id);
     }
 
-    // FIXME
-
-    let studentOfficeId: number | undefined;
-    if (user.schoolEmail) {
-      const studentOffice = await this.getStudentOfficeByEmail(
-        db,
-        user.schoolEmail,
-      );
-      if (!studentOffice) {
-        const error: NoMatchError = { paths: ["/schoolEmail"] };
-        throw error;
-      }
-      studentOfficeId = studentOffice.id;
-    }
-
     const passwordHash = await Bun.password.hash(user.password);
     const newUser = {
       ...user,
       passwordHash,
-      studentOfficeId: studentOfficeId,
     };
 
-    const errors = await this.checkUserUniqueFields(db, user);
-    if (errors) {
-      throw errors;
-    }
+    await this.checkStudentOffice(db, user);
+    await this.checkUserUniqueFields(db, user);
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
@@ -98,7 +80,7 @@ abstract class UserService {
     db: Db,
     auth: Lucia,
     session: Session | null,
-    credentials: Static<typeof userLogin>,
+    credentials: Static<typeof userCredentials>,
   ): Promise<Session> {
     if (session) {
       auth.invalidateSession(session.id);
@@ -112,17 +94,15 @@ abstract class UserService {
       ),
     });
     if (!user) {
-      const error: NotFoundError = { paths: ["/login"] };
-      throw error;
+      throw new NotFoundDataError("credentials", ["/login"]);
     }
 
-    const validPassword = Bun.password.verify(
+    const validPassword = await Bun.password.verify(
       credentials.password,
-      user?.passwordHash,
+      user.passwordHash,
     );
     if (!validPassword) {
-      const error: IncorrectError = { paths: ["/password"] };
-      throw error;
+      throw new MismatchDataError("credentials", ["/login", "/password"]);
     }
 
     return auth.createSession(user.id, {}, { sessionId: createId() });
@@ -136,7 +116,6 @@ abstract class UserService {
     db: Db,
     userId: number,
   ): Promise<Static<typeof userGet> | undefined> {
-    let a: Static<typeof userGet>;
     return await db.query.user.findFirst({
       where: eq(userTable.id, userId),
       columns: {
@@ -150,29 +129,14 @@ abstract class UserService {
     db: Db,
     user: Static<typeof userCreate> & { id: number },
   ) {
-    await this.checkUserUniqueFields(db, user);
-
-    // FIXME
-
-    let studentOfficeId: number | undefined;
-    if (user.schoolEmail) {
-      const studentOffice = await this.getStudentOfficeByEmail(
-        db,
-        user.schoolEmail,
-      );
-      if (!studentOffice) {
-        const error: NoMatchError = { paths: ["/schoolEmail"] };
-        throw error;
-      }
-      studentOfficeId = studentOffice.id;
-    }
-
     const passwordHash = await Bun.password.hash(user.password);
     const newUser = {
       ...user,
       passwordHash,
-      studentOfficeId: studentOfficeId,
     };
+
+    await this.checkStudentOffice(db, user);
+    await this.checkUserUniqueFields(db, user);
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
@@ -186,7 +150,7 @@ abstract class UserService {
   private static async checkUserUniqueFields(
     db: Db,
     user: Static<typeof userCreate> & { id?: number },
-  ): Promise<AlreadyTakenError[] | undefined> {
+  ) {
     const orClauses = [
       eq(userTable.login, user.login),
       eq(userTable.email, user.email),
@@ -213,24 +177,42 @@ abstract class UserService {
       return;
     }
 
-    let error: AlreadyTakenError = { paths: [] };
+    let error = new AlreadyTakenDataError("user", []);
     for (const match of matches) {
       for (const [key, value] of Object.entries(match)) {
         if (user[key as keyof typeof user] === value) {
-          error.paths.push(`/${key}`);
+          error.properties.push(`/${key}`);
         }
       }
     }
     throw error;
   }
 
-  // it is assumed that the email has already been validated
-  private static async getStudentOfficeByEmail(db: Db, email: string) {
-    const domain = email.split("@")[1];
+  private static async checkStudentOffice(
+    db: Db,
+    user: Static<typeof userCreate>,
+  ) {
+    if (user.schoolEmail && user.studentOfficeId) {
+      const schoolEmailDomain = user.schoolEmail.split("@")[1];
+      const studentOffice = await db.query.studentOffice.findFirst({
+        where: and(
+          eq(studentOfficeTable.domain, schoolEmailDomain),
+          eq(studentOfficeTable.id, user.studentOfficeId),
+        ),
+      });
+      if (!studentOffice) {
+        throw new NotFoundDataError("user", [
+          "/studentOfficeId",
+          "/schoolEmail",
+        ]);
+      }
 
-    return await db.query.studentOffice.findFirst({
-      where: eq(studentOfficeTable.domain, domain),
-    });
+      return;
+    }
+
+    if (user.schoolEmail || user.studentOfficeId) {
+      throw new MismatchDataError("user", ["/studentOfficeId", "/schoolEmail"]);
+    }
   }
 }
 
@@ -255,7 +237,7 @@ export function userController() {
           .createSessionCookie(session.id)
           .serialize();
       },
-      { body: userLogin },
+      { body: userCredentials },
     )
     .guard(
       {
