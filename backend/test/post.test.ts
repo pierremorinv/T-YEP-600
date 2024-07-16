@@ -2,7 +2,6 @@ import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
-import { post } from "../src/schema";
 
 app.decorator.config.PAGINATION_SIZE = 2;
 
