@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button } from "../components/button";
 import Ticket from "../components/Ticket";
-
 type Quantities = {
   [key: number]: number;
 };
