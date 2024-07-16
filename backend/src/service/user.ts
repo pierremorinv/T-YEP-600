@@ -7,11 +7,9 @@ import {
 } from "../schema";
 import { or, eq, ne, and } from "drizzle-orm";
 import {
-  AlreadyTakenError,
-  IncorrectError,
-  MissingError,
-  NoMatchError,
-  NotFoundError,
+  NotFoundDataError,
+  AlreadyTakenDataError,
+  MismatchDataError,
 } from "../types/errors";
 import { createId } from "@paralleldrive/cuid2";
 import { Lucia, Session } from "lucia";
@@ -21,7 +19,7 @@ const email = t.String({ format: "email" });
 const phone = t.String({ format: "e.164" });
 const password = t.String({ minLength: 8 });
 
-const userLogin = t.Object({
+const userCredentials = t.Object({
   // these 3 formats are mutually exclusive
   login: t.Union([login, email, phone]),
   password,
@@ -82,7 +80,7 @@ abstract class UserService {
     db: Db,
     auth: Lucia,
     session: Session | null,
-    credentials: Static<typeof userLogin>,
+    credentials: Static<typeof userCredentials>,
   ): Promise<Session> {
     if (session) {
       auth.invalidateSession(session.id);
@@ -96,17 +94,15 @@ abstract class UserService {
       ),
     });
     if (!user) {
-      const error: NotFoundError = { paths: ["/login"] };
-      throw error;
+      throw new NotFoundDataError("credentials", ["/login"]);
     }
 
-    const validPassword = Bun.password.verify(
+    const validPassword = await Bun.password.verify(
       credentials.password,
-      user?.passwordHash,
+      user.passwordHash,
     );
     if (!validPassword) {
-      const error: IncorrectError = { paths: ["/password"] };
-      throw error;
+      throw new MismatchDataError("credentials", ["/login", "/password"]);
     }
 
     return auth.createSession(user.id, {}, { sessionId: createId() });
@@ -181,11 +177,11 @@ abstract class UserService {
       return;
     }
 
-    let error: AlreadyTakenError = { paths: [] };
+    let error = new AlreadyTakenDataError("user", []);
     for (const match of matches) {
       for (const [key, value] of Object.entries(match)) {
         if (user[key as keyof typeof user] === value) {
-          error.paths.push(`/${key}`);
+          error.properties.push(`/${key}`);
         }
       }
     }
@@ -204,32 +200,19 @@ abstract class UserService {
           eq(studentOfficeTable.id, user.studentOfficeId),
         ),
       });
-      if (!studentOffice) {
-        const error: NoMatchError = {
-          paths: ["email"],
-        };
-        throw error;
+      if (studentOffice) {
+        throw new NotFoundDataError("user", [
+          "/studentOfficeId",
+          "/schoolEmail",
+        ]);
       }
-    } else if (user.schoolEmail) {
-      const error: MissingError = {
-        paths: ["studentOfficeId"],
-      };
-      throw error;
-    } else if (user.studentOfficeId) {
-      const error: MissingError = {
-        paths: ["schoolEmail"],
-      };
-      throw error;
+
+      return;
     }
-  }
 
-  // it is assumed that the email has already been validated
-  private static async getStudentOfficeByEmail(db: Db, email: string) {
-    const domain = email.split("@")[1];
-
-    return await db.query.studentOffice.findFirst({
-      where: eq(studentOfficeTable.domain, domain),
-    });
+    if (user.schoolEmail || user.studentOfficeId) {
+      throw new MismatchDataError("user", ["/studentOfficeId", "/schoolEmail"]);
+    }
   }
 }
 
@@ -254,7 +237,7 @@ export function userController() {
           .createSessionCookie(session.id)
           .serialize();
       },
-      { body: userLogin },
+      { body: userCredentials },
     )
     .guard(
       {
