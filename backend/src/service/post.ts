@@ -6,11 +6,6 @@ import { desc, eq, and, isNotNull, gte } from "drizzle-orm";
 import { Config, config } from "../config";
 import { User } from "lucia";
 
-const postUpdate = t.Object({
-  title: t.String({ minLength: 1, maxLength: 255 }),
-  content: t.String(isNotNull),
-});
-
 const postInsert = t.Composite([
   postUpdate,
   t.Object({
@@ -19,6 +14,16 @@ const postInsert = t.Composite([
     ),
   }),
 ]);
+
+
+const postUpdate = t.Object({
+  title: t.String({ minLength: 1, maxLength: 255 }),
+  content: t.String(isNotNull),
+});
+
+const postDelete = t.Object({
+  id: t.Numeric({ minimum: 0 }),
+});
 
 abstract class PostService {
   static async getPosts(config: Config, db: Db, user: User, cursor?: number) {
@@ -79,13 +84,15 @@ abstract class PostService {
       pagination,
     };
   }
-  static async PostPosts(db: Db, body: Static<typeof postInsert>, user: User) {
+  
+  static async addPost(db: Db, body: Static<typeof postInsert>, user: User) {
     const postItem = {
       studentOfficeId: user!.studentOfficeId,
       ...body,
     };
     return await db.insert(postTable).values(postItem);
   }
+  
   static async updatePost(
     db: Db,
     body: Static<typeof postUpdate>,
@@ -103,10 +110,11 @@ abstract class PostService {
       .set(post)
       .where(eq(postTable.id, Number(params.id)));
   }
-  static async deletePost(db: Db, params: { id: string }) {
+  
+  static async deletePost(db: Db, postId: number) {
     return await db
       .delete(postTable)
-      .where(eq(postTable.id, Number(params.id)));
+      .where(eq(postTable.id, postId));
   }
 }
 
@@ -144,7 +152,7 @@ export function postController() {
           .post(
             "",
             async ({ db, body, user }) => {
-              return await PostService.PostPosts(db, body, user!);
+              return await PostService.addPost(db, body, user!);
             },
             { body: postInsert },
           )
@@ -155,8 +163,12 @@ export function postController() {
             },
             { body: postUpdate },
           )
-          .delete("/:id", async ({ db, params }) => {
-            return await PostService.deletePost(db, params);
-          }),
+          .delete(
+            "/:id",
+            async ({ db, params }) => {
+              return await PostService.deletePost(db, params.id);
+            },
+            { params: postDelete },
+          ),
     );
 }
