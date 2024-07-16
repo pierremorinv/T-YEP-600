@@ -6,6 +6,11 @@ import { desc, eq, and, isNotNull, gte } from "drizzle-orm";
 import { Config, config } from "../config";
 import { User } from "lucia";
 
+const postUpdate = t.Object({
+  title: t.String({ minLength: 1, maxLength: 255 }),
+  content: t.String(isNotNull),
+});
+
 const postInsert = t.Composite([
   postUpdate,
   t.Object({
@@ -14,11 +19,6 @@ const postInsert = t.Composite([
     ),
   }),
 ]);
-
-const postUpdate = t.Object({
-  title: t.String({ minLength: 1, maxLength: 255 }),
-  content: t.String(isNotNull),
-});
 
 const postDelete = t.Object({
   id: t.Numeric({ minimum: 0 }),
@@ -83,7 +83,7 @@ abstract class PostService {
       pagination,
     };
   }
-  
+
   static async addPost(db: Db, body: Static<typeof postInsert>, user: User) {
     const postItem = {
       studentOfficeId: user!.studentOfficeId,
@@ -91,7 +91,7 @@ abstract class PostService {
     };
     return await db.insert(postTable).values(postItem);
   }
-  
+
   static async updatePost(
     db: Db,
     body: Static<typeof postUpdate>,
@@ -109,11 +109,9 @@ abstract class PostService {
       .set(post)
       .where(eq(postTable.id, Number(params.id)));
   }
-  
+
   static async deletePost(db: Db, id: number) {
-    return await db
-      .delete(postTable)
-      .where(eq(postTable.id, id));
+    return await db.delete(postTable).where(eq(postTable.id, id));
   }
 }
 
