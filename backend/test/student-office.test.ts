@@ -61,7 +61,6 @@ describe("Elysia", () => {
       const { id, verified, ...rest } = user!;
       const newUser = {
         ...rest,
-        password: "super_secret",
         schoolEmail,
         studentOfficeId: getStudentOfficeId(),
       };
