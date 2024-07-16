@@ -91,7 +91,7 @@ const NavigationBar = () => {
               <span className="navigation__desktop__text">Login</span>
             </a>
             <a
-              href="/register"
+              href="/signUp"
               className="navigation__desktop__btn btn btn--yellow"
             >
               <span className="navigation__desktop__text">Register</span>
