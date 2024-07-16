@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   boolean,
   integer,
@@ -10,8 +10,9 @@ import {
   primaryKey,
 } from "drizzle-orm/pg-core";
 import { cuid2 } from "drizzle-cuid2/postgres";
+import { currencies } from "./types/currency";
 
-export const currency = pgEnum("currency", ["EUR", "USD"]);
+export const currency = pgEnum("currency", currencies);
 
 export const user = pgTable("user", {
   id: serial("id").primaryKey(),
@@ -19,14 +20,24 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   schoolEmail: text("school_email").unique(),
   passwordHash: text("password_hash").notNull(),
-  firstName: text("first_name").notNull(),
-  lastName: text("last_name").notNull(),
-  phone: text("phone").notNull(),
+  fullName: text("full_name").notNull(),
+  phone: text("phone").unique().notNull(),
   verified: boolean("verified").notNull().default(false),
   profilePictureUrl: text("profile_picture_url"),
   studentOfficeId: integer("student_office_id").references(
     () => studentOffice.id,
   ),
+});
+
+export const session = pgTable("session", {
+  id: cuid2("id").primaryKey(),
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+    precision: 3,
+  }).notNull(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
 });
 
 export const studentOffice = pgTable("student_office", {
@@ -55,8 +66,8 @@ export const event = pgTable("event", {
     .references(() => studentOffice.id),
 });
 
-export const likedEvents = pgTable(
-  "liked_events",
+export const likedEvent = pgTable(
+  "liked_event",
   {
     userId: integer("user_id")
       .notNull()
@@ -75,7 +86,7 @@ export const ticketOption = pgTable("ticket_option", {
   name: text("name").notNull(),
   currency: currency("currency").notNull(),
   price: text("price").notNull(),
-  stock: integer("stock"),
+  stock: integer("total_quantity"),
   eventId: integer("event_id")
     .notNull()
     .references(() => event.id),
@@ -132,3 +143,14 @@ export const vote = pgTable(
     pk: primaryKey({ columns: [table.userId, table.postId] }),
   }),
 );
+
+export const postRelations = relations(post, ({ many }) => ({
+  votes: many(vote),
+}));
+
+export const voteRelations = relations(vote, ({ one }) => ({
+  posts: one(post, {
+    fields: [vote.postId],
+    references: [post.id],
+  }),
+}));

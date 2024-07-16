@@ -1,5 +1,5 @@
 {
-  "id": "7e5ba3ee-1b85-42de-9cfe-553ca73681b0",
+  "id": "1abe9ea6-01df-4fa1-8417-9d6740d92a2e",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -83,8 +83,8 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {}
     },
-    "public.liked_events": {
-      "name": "liked_events",
+    "public.liked_event": {
+      "name": "liked_event",
       "schema": "",
       "columns": {
         "user_id": {
@@ -102,9 +102,9 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "liked_events_user_id_user_id_fk": {
-          "name": "liked_events_user_id_user_id_fk",
-          "tableFrom": "liked_events",
+        "liked_event_user_id_user_id_fk": {
+          "name": "liked_event_user_id_user_id_fk",
+          "tableFrom": "liked_event",
           "tableTo": "user",
           "columnsFrom": [
             "user_id"
@@ -115,9 +115,9 @@
           "onDelete": "no action",
           "onUpdate": "no action"
         },
-        "liked_events_event_id_event_id_fk": {
-          "name": "liked_events_event_id_event_id_fk",
-          "tableFrom": "liked_events",
+        "liked_event_event_id_event_id_fk": {
+          "name": "liked_event_event_id_event_id_fk",
+          "tableFrom": "liked_event",
           "tableTo": "event",
           "columnsFrom": [
             "event_id"
@@ -130,8 +130,8 @@
         }
       },
       "compositePrimaryKeys": {
-        "liked_events_user_id_event_id_pk": {
-          "name": "liked_events_user_id_event_id_pk",
+        "liked_event_user_id_event_id_pk": {
+          "name": "liked_event_user_id_event_id_pk",
           "columns": [
             "user_id",
             "event_id"
@@ -262,6 +262,48 @@
             "id"
           ],
           "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {}
+    },
+    "public.session": {
+      "name": "session",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "varchar(32)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "session_user_id_user_id_fk": {
+          "name": "session_user_id_user_id_fk",
+          "tableFrom": "session",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
           "onUpdate": "no action"
         }
       },
@@ -405,8 +447,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "stock": {
-          "name": "stock",
+        "total_quantity": {
+          "name": "total_quantity",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
@@ -471,14 +513,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "first_name": {
-          "name": "first_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "last_name": {
-          "name": "last_name",
+        "full_name": {
+          "name": "full_name",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -546,6 +582,13 @@
           "nullsNotDistinct": false,
           "columns": [
             "school_email"
+          ]
+        },
+        "user_phone_unique": {
+          "name": "user_phone_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "phone"
           ]
         }
       }

@@ -16,10 +16,10 @@ CREATE TABLE IF NOT EXISTS "event" (
 	"student_office_id" integer NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE IF NOT EXISTS "liked_events" (
+CREATE TABLE IF NOT EXISTS "liked_event" (
 	"user_id" integer NOT NULL,
 	"event_id" integer NOT NULL,
-	CONSTRAINT "liked_events_user_id_event_id_pk" PRIMARY KEY("user_id","event_id")
+	CONSTRAINT "liked_event_user_id_event_id_pk" PRIMARY KEY("user_id","event_id")
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "menu_item" (
@@ -39,6 +39,12 @@ CREATE TABLE IF NOT EXISTS "post" (
 	"updated_on" timestamp (3) with time zone,
 	"student_office_id" integer NOT NULL,
 	"poll_options" text[]
+);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS "session" (
+	"id" varchar(32) PRIMARY KEY NOT NULL,
+	"expires_at" timestamp (3) with time zone NOT NULL,
+	"user_id" integer NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "student_office" (
@@ -62,7 +68,7 @@ CREATE TABLE IF NOT EXISTS "ticket_option" (
 	"name" text NOT NULL,
 	"currency" "currency" NOT NULL,
 	"price" text NOT NULL,
-	"stock" integer,
+	"total_quantity" integer,
 	"event_id" integer NOT NULL
 );
 --> statement-breakpoint
@@ -72,15 +78,15 @@ CREATE TABLE IF NOT EXISTS "user" (
 	"email" text NOT NULL,
 	"school_email" text,
 	"password_hash" text NOT NULL,
-	"first_name" text NOT NULL,
-	"last_name" text NOT NULL,
+	"full_name" text NOT NULL,
 	"phone" text NOT NULL,
 	"verified" boolean DEFAULT false NOT NULL,
 	"profile_picture_url" text,
 	"student_office_id" integer,
 	CONSTRAINT "user_login_unique" UNIQUE("login"),
 	CONSTRAINT "user_email_unique" UNIQUE("email"),
-	CONSTRAINT "user_school_email_unique" UNIQUE("school_email")
+	CONSTRAINT "user_school_email_unique" UNIQUE("school_email"),
+	CONSTRAINT "user_phone_unique" UNIQUE("phone")
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "vote" (
@@ -97,13 +103,13 @@ EXCEPTION
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
- ALTER TABLE "liked_events" ADD CONSTRAINT "liked_events_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;
+ ALTER TABLE "liked_event" ADD CONSTRAINT "liked_event_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 --> statement-breakpoint
 DO $$ BEGIN
- ALTER TABLE "liked_events" ADD CONSTRAINT "liked_events_event_id_event_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."event"("id") ON DELETE no action ON UPDATE no action;
+ ALTER TABLE "liked_event" ADD CONSTRAINT "liked_event_event_id_event_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."event"("id") ON DELETE no action ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
@@ -116,6 +122,12 @@ END $$;
 --> statement-breakpoint
 DO $$ BEGIN
  ALTER TABLE "post" ADD CONSTRAINT "post_student_office_id_student_office_id_fk" FOREIGN KEY ("student_office_id") REFERENCES "public"."student_office"("id") ON DELETE no action ON UPDATE no action;
+EXCEPTION
+ WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
+DO $$ BEGIN
+ ALTER TABLE "session" ADD CONSTRAINT "session_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
