@@ -18,24 +18,11 @@
   &__input {
     width: 100%;
     display: block;
-    padding: 2rem;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.4rem;
-    border: 2px solid $color-gray-dark-3;
-    transition: all 0.3s;
-    //placeholder
-    &::placeholder {
-      color: $color-gray-dark-2;
-      align-items: center;
-      text-align: start;
-      font-size: 1.6rem;
-    }
-    //focus
-    &:focus {
-      outline: none;
-    }
-    // ---------------------------------------------- error ---------------------------------------------
+    padding: 0.5rem;
+    border: 1px solid $dark-yellow;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+
     &__error {
       border-bottom: 3px solid #dc2f2f;
     }

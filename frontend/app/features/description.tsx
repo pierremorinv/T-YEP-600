@@ -6,7 +6,6 @@ import { Button } from "../components/button";
 import CalendarMonth from "@material-symbols/svg-400/outlined/calendar_month.svg?react";
 import Schedule from "@material-symbols/svg-400/outlined/schedule.svg?react";
 import LocationOn from "@material-symbols/svg-400/outlined/location_on.svg?react";
-// import ConfirmationNumber from "@material-symbols/svg-400/outlined/confirmation_number.svg?react";
 
 export default function description() {
   interface Event {
@@ -95,11 +94,13 @@ export default function description() {
         </div>
         <div className="event__section__container__content">
           <div className="event__section__container__content__div__button">
-            <Button
-              className={"__small"}
-              text={btnText}
-              // Icon={ConfirmationNumber}
-            />
+            <a href="/ticketBooking">
+              <Button
+                className={"__small"}
+                text={btnText}
+                // Icon={ConfirmationNumber}
+              />
+            </a>
           </div>
         </div>
       </section>
