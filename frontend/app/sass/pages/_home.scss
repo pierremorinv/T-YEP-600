@@ -1,0 +1,7 @@
+.home {
+  padding: 2rem 2rem 20rem 2rem;
+
+  @include respond(tab-port) {
+    padding: 0rem 0rem 20rem 0rem;
+  }
+}

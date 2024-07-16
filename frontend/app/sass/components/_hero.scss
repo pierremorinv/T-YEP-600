@@ -1,0 +1,73 @@
+.heroMobile {
+  @include respond(tab-port) {
+    display: none;
+  }
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 100%;
+
+  &__container {
+    width: 100%;
+  }
+
+  &__content {
+    width: 100%;
+  }
+
+  &__search {
+    padding: 2rem;
+    background: $dark-yellow;
+    border-radius: 10px;
+    width: 100%;
+  }
+}
+
+.heroDesktop {
+  display: none;
+
+  @include respond(tab-port) {
+    width: 100%;
+    height: 40vh;
+    background-image: url("../../../public/bde.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(
+        0,
+        0,
+        0,
+        0.8
+      ); // Change the last value to adjust the opacity
+      z-index: 1;
+    }
+    > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    &__container {
+      width: 70%;
+      text-align: center;
+    }
+
+    &__search {
+      width: 70%;
+    }
+  }
+}

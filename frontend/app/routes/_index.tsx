@@ -11,9 +11,11 @@ import NavigationBar from "../layouts/Navigation";
 // import SearchBar from "../components/searchBar";
 // import { useState } from "react";
 // import Checkbox from "../components/checkbox";
-// import SignUp from "./signUp";
-// import { Star } from "../components/stars";
-// import { Button } from "../components/button";
+import SignUp from "./signUp";
+import { Star } from "../components/stars";
+import HomePageUser from "~/feautres/HomePageUser";
+import { CreateEvent } from "~/feautres/createEvent";
+import { EventDetails } from "~/feautres/createEvent/components/EventDetails";
 
 // export const meta: MetaFunction = () => {
 //   return {
@@ -37,7 +39,11 @@ export default function Index() {
   //   console.log(e.target.checked);
   //   setChecked(e.target.checked);
   // };
-  // const bigClass = "__big";
-  // const smallClass = "__small";
-  return <div></div>;
+
+  return (
+    <div>
+      <NavigationBar />
+      <EventDetails />
+    </div>
+  );
 }

@@ -5,7 +5,6 @@
   &__label {
     display: block;
     margin-bottom: 0.5rem;
-    font-size: 1.6rem;
     text-align: left;
     color: white;
 
@@ -22,7 +21,7 @@
     border: none;
     border-radius: 8px;
     font-size: 1.4rem;
-    border: 2px solid $color-gray-dark-3;
+    border: 1px solid $color-gray-dark-3;
     transition: all 0.3s;
     //placeholder
     &::placeholder {
