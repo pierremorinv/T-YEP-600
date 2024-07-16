@@ -1,0 +1,56 @@
+.shopping-cart {
+  width: 100%;
+  margin: 1 auto;
+  padding: 0;
+  &__section {
+    margin: 2%;
+    padding: 1%;
+    border-radius: 1rem;
+    background-color: white;
+
+    &__title {
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 4rem;
+    }
+
+    &__description {
+      display: flex;
+      justify-content: space-between;
+      padding: 1%;
+      font-size: 3rem;
+    }
+    &__content {
+      font-size: 2rem;
+    }
+  }
+  &__confirmation {
+    width: 100%;
+    max-width: calc(
+      100% - 2% * 2
+    ); // Ajuste la largeur maximale pour tenir compte des marges
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    padding: 1%;
+    border-radius: 1rem;
+    background-color: white;
+    &__content {
+      font-size: 3rem;
+      display: flex;
+      justify-content: center;
+    }
+  }
+  @include respond(tab-land) {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    &__section {
+      width: 50%;
+    }
+    &__confirmation {
+      width: 50%;
+    }
+  }
+}

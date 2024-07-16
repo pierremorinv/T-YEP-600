@@ -116,6 +116,13 @@ body {
   padding: 4.5rem 10rem 4.5rem 10rem;
   border-radius: 10px;
 }
+.btn.__rounded {
+  border-radius: 100px;
+  -webkit-border-radius: 100px;
+  -moz-border-radius: 100px;
+  -ms-border-radius: 100px;
+  -o-border-radius: 100px;
+}
 .btn:hover {
   background-color: #ffd60a;
   transform: translateY(-0.2rem);
@@ -650,6 +657,61 @@ body {
   width: 2rem;
 }
 
+.shopping-cart {
+  width: 100%;
+  margin: 1 auto;
+  padding: 0;
+}
+.shopping-cart__section {
+  margin: 2%;
+  padding: 1%;
+  border-radius: 1rem;
+  background-color: white;
+}
+.shopping-cart__section__title {
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 4rem;
+}
+.shopping-cart__section__description {
+  display: flex;
+  justify-content: space-between;
+  padding: 1%;
+  font-size: 3rem;
+}
+.shopping-cart__section__content {
+  font-size: 2rem;
+}
+.shopping-cart__confirmation {
+  width: 100%;
+  max-width: 96%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  padding: 1%;
+  border-radius: 1rem;
+  background-color: white;
+}
+.shopping-cart__confirmation__content {
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 75em) {
+  .shopping-cart {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+  .shopping-cart__section {
+    width: 50%;
+  }
+  .shopping-cart__confirmation {
+    width: 50%;
+  }
+}
+
 .select {
   margin-top: 2rem;
   width: 100%;
@@ -987,6 +1049,13 @@ body {
   padding: 4.5rem 10rem 4.5rem 10rem;
   border-radius: 10px;
 }
+.btn.__rounded {
+  border-radius: 100px;
+  -webkit-border-radius: 100px;
+  -moz-border-radius: 100px;
+  -ms-border-radius: 100px;
+  -o-border-radius: 100px;
+}
 .btn:hover {
   background-color: #ffd60a;
   transform: translateY(-0.2rem);
@@ -995,6 +1064,26 @@ body {
 .btn:active {
   transform: translateY(0);
   box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.2);
+}
+
+.ticket {
+  background-color: white;
+  width: 100%;
+  padding: 1%;
+  display: flex;
+  justify-content: space-between;
+}
+.ticket__quantity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ticket__quantity > *:not(:last-child) {
+  margin-right: 10px;
+}
+.ticket__quantity__content {
+  font-size: 3rem;
+  display: flex;
 }
 
 /*# sourceMappingURL=main.css.map */
