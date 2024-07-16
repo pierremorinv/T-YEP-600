@@ -95,11 +95,13 @@ export default function description() {
         </div>
         <div className="event__section__container__content">
           <div className="event__section__container__content__div__button">
-            <Button
-              className={"__small"}
-              text={btnText}
-              // Icon={ConfirmationNumber}
-            />
+            <a href="/ticketBooking">
+              <Button
+                className={"__small"}
+                text={btnText}
+                // Icon={ConfirmationNumber}
+              />
+            </a>
           </div>
         </div>
       </section>
