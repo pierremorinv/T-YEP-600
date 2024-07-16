@@ -1453,4 +1453,24 @@ body {
   }
 }
 
+.ticket {
+  background-color: white;
+  width: 100%;
+  padding: 1%;
+  display: flex;
+  justify-content: space-between;
+}
+.ticket__quantity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ticket__quantity > *:not(:last-child) {
+  margin-right: 10px;
+}
+.ticket__quantity__content {
+  font-size: 3rem;
+  display: flex;
+}
+
 /*# sourceMappingURL=main.css.map */
