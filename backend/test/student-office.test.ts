@@ -5,10 +5,10 @@ import { newUserSession } from "./auth-utils";
 import { studentOffice as studentOfficeTable } from "../src/schema";
 
 const api = treaty(app);
-const [sessionHeaders, cleanDb] = await newUserSession();
+const [sessionHeaders, removeUser] = await newUserSession();
 
 describe("Elysia", () => {
-  afterAll(cleanDb);
+  afterAll(removeUser);
   afterAll(async () => await app.decorator.db.delete(studentOfficeTable));
 
   let studentOffices: any[] = [

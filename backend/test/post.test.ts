@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
+import { post } from "../src/schema";
 
 app.decorator.config.PAGINATION_SIZE = 2;
 
@@ -13,6 +14,8 @@ describe("Elysia", () => {
   afterAll(removeUser);
   afterAll(removeStudentOffice);
 
+  let postIds: any[] = [];
+
   let publications: any[] = [
     {
       title: "allez le Z",
@@ -22,6 +25,7 @@ describe("Elysia", () => {
     {
       title: "oui",
       content: "oui oui oui oui oui oui oui oui oui oui oui oui oui oui",
+      pollOptions: ["oui", "non"],
     },
     {
       title: "non",
@@ -40,10 +44,8 @@ describe("Elysia", () => {
           headers: sessionHeaders,
           query: queryParams,
         });
-
         expect(error).toBeNil();
         expect(data).not.toBeNil();
-
         expect(data!.posts).not.toBeNil();
         const expectedLength = Math.min(
           app.decorator.config.PAGINATION_SIZE,
@@ -68,6 +70,7 @@ describe("Elysia", () => {
               ? data!.pagination.nextCursor
               : undefined,
         };
+        postIds = postIds.concat(posts.map((post) => post.id));
       }
       publications = posts;
     });
@@ -84,10 +87,45 @@ describe("Elysia", () => {
 
   checkPosts("get posts");
 
+  it("post a vote", async () => {
+    postIds.shift();
+    postIds.shift();
+    const { data, error } = await api.votes.post(
+      {
+        postId: parseInt(postIds[0]),
+        optionIndex: 1,
+      },
+      {
+        headers: sessionHeaders,
+      },
+    );
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
+
+  it("get a post with vote", async () => {
+    let queryParams = {};
+    const { data, error } = await api.posts.get({
+      headers: sessionHeaders,
+      query: queryParams,
+    });
+    expect(error).toBeNil();
+    expect(data).not.toBeNil();
+    expect(data!.posts[0].votes).toEqual([0, 1]);
+    expect(data!.posts[0].userVoteOptionIndex).toEqual(1);
+  });
+
   it("update a post", async () => {
     publications[0].title = "Allez marine";
-    let { id, studentOfficeId, updatedOn, createdOn, pollOptions, ...newpost } =
-      publications[0];
+    let {
+      id,
+      studentOfficeId,
+      updatedOn,
+      createdOn,
+      pollOptions,
+      votes,
+      ...newpost
+    } = publications[0];
     const { data, error } = await api
       .posts({
         id: id,
@@ -100,6 +138,19 @@ describe("Elysia", () => {
   });
 
   checkPosts("get updated posts");
+
+  it("delete a vote", async () => {
+    const { data, error } = await api.votes.delete(
+      {
+        postId: parseInt(postIds[0]),
+      },
+      {
+        headers: sessionHeaders,
+      },
+    );
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
 
   for (let i = 0; i < publications.length; i++) {
     it("delete a post", async () => {

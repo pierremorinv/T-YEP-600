@@ -1,13 +1,15 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import { newUserSession } from "./auth-utils";
+import { linkStudentOffice, newUserSession } from "./auth-utils";
 
 const api = treaty(app);
-const [sessionHeaders, cleanDb] = await newUserSession();
+const [sessionHeaders, removeUser] = await newUserSession();
+const removeStudentOffice = await linkStudentOffice(sessionHeaders, "bde.com");
 
 describe("Elysia", () => {
-  afterAll(cleanDb);
+  afterAll(removeUser);
+  afterAll(removeStudentOffice);
 
   let menuItems: any[] = [
     {
@@ -32,8 +34,6 @@ describe("Elysia", () => {
       }
       menuItems = data!;
     });
-
-  // FIXME: add student office
 
   for (const menuItem of menuItems) {
     it("create a menu item", async () => {

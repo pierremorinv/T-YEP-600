@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   boolean,
   integer,
@@ -143,3 +143,14 @@ export const vote = pgTable(
     pk: primaryKey({ columns: [table.userId, table.postId] }),
   }),
 );
+
+export const postRelations = relations(post, ({ many }) => ({
+  votes: many(vote),
+}));
+
+export const voteRelations = relations(vote, ({ one }) => ({
+  posts: one(post, {
+    fields: [vote.postId],
+    references: [post.id],
+  }),
+}));

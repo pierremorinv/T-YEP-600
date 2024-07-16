@@ -7,7 +7,7 @@ const api = treaty(app);
 describe("Elysia", () => {
   let user: any = {
     login: "testastos",
-    email: "testos@mail.com",
+    email: "testastos@mail.com",
     password: "super_secret",
     fullName: "Tes O'Tastos Jr.",
     phone: "+33670661299",
