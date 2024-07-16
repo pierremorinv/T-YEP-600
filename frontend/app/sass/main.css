@@ -1465,12 +1465,11 @@ body {
   justify-content: space-between;
   align-items: center;
 }
-.ticket__quantity > *:not(:last-child) {
-  margin-right: 10px;
-}
 .ticket__quantity__content {
   font-size: 3rem;
   display: flex;
+  margin-right: 1rem;
+  margin-left: 1rem;
 }
 
 /*# sourceMappingURL=main.css.map */
