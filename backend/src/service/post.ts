@@ -15,7 +15,6 @@ const postInsert = t.Composite([
   }),
 ]);
 
-
 const postUpdate = t.Object({
   title: t.String({ minLength: 1, maxLength: 255 }),
   content: t.String(isNotNull),
@@ -111,10 +110,10 @@ abstract class PostService {
       .where(eq(postTable.id, Number(params.id)));
   }
   
-  static async deletePost(db: Db, postId: number) {
+  static async deletePost(db: Db, id: number) {
     return await db
       .delete(postTable)
-      .where(eq(postTable.id, postId));
+      .where(eq(postTable.id, id));
   }
 }
 
