@@ -6,7 +6,6 @@
   border-radius: 1rem;
   padding: 1.5rem;
   gap: 1.5rem;
-  max-width: calc(335 / 8 * 1rem);
   background-color: $rich-black;
   transition: all 0.5s;
   cursor: pointer;
@@ -19,7 +18,6 @@
   // -------------------------------- card responsive on desktop --------------------------------
   @include respond(tab-port) {
     flex-direction: column;
-    max-width: fit-content;
     padding: 0;
     gap: 0;
   }

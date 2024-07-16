@@ -9,7 +9,7 @@ interface InputProps {
   label: string;
   placeholder?: string;
   className?: string;
-  goal?: "login" | "signup" | "contact";
+  goal?: "login" | "signup" | "contact" | "text";
   onValidationChange: (isValid: boolean) => void;
 }
 
@@ -68,7 +68,7 @@ export const Input = ({
 
   return (
     <Field.Root className="field">
-      <Field.Label className="field__label">{label}</Field.Label>
+      <Field.Label className="field__label text">{label}</Field.Label>
       <Field.Input
         className={`field__input ${
           inputValue === null ||

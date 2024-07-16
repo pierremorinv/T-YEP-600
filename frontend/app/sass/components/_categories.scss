@@ -1,0 +1,42 @@
+.categories {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  &__container {
+    display: flex;
+    padding: 0rem 1rem;
+    align-items: center;
+    gap: 4rem;
+    width: 100%;
+    overflow-x: scroll;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__image {
+    width: 10rem;
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 70%;
+  }
+
+
+  @include respond(tab-port) {
+    padding: 0rem 4rem;
+
+    &__image {
+      width: 17rem;
+      height: 17rem;
+    }
+  }
+}

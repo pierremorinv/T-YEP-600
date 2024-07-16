@@ -1,0 +1,74 @@
+.image-choice {
+  padding-bottom: 20rem;
+  &__next-btn {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 20rem;
+  }
+
+  &__body {
+    padding: 0rem 2rem;
+  }
+
+  &__default-image {
+    &__container {
+      display: grid;
+      //2 cols with image 50% of width
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    &__image {
+      width: 100%;
+      height: auto;
+      border-radius: 1rem;
+      box-shadow: 0 0.5rem 1rem rgba($color-black, 0.5);
+      object-fit: cover;
+    }
+  }
+
+  &__upload {
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    border-bottom: 1px solid $color-gray-dark-1;
+    padding-bottom: 2rem;
+    &__input {
+      display: none;
+
+      &__label {
+        width: 50%;
+      }
+    }
+  }
+  // --------------------------------------------------------------------------------------------------
+  @include respond(tab-port) {
+    padding-bottom: 10rem;
+    &__next-btn {
+      bottom: 50px;
+      width: 15rem;
+    }
+    &__default-image {
+      &__container {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      &__image {
+        width: 100%;
+      }
+    }
+
+    &__upload {
+      align-items: center;
+      justify-content: center;
+
+      &__input {
+        &__label {
+          width: 15%;
+        }
+      }
+    }
+  }
+}
