@@ -200,7 +200,7 @@ abstract class UserService {
           eq(studentOfficeTable.id, user.studentOfficeId),
         ),
       });
-      if (studentOffice) {
+      if (!studentOffice) {
         throw new NotFoundDataError("user", [
           "/studentOfficeId",
           "/schoolEmail",
