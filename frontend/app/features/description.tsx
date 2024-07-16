@@ -6,7 +6,6 @@ import { Button } from "../components/button";
 import CalendarMonth from "@material-symbols/svg-400/outlined/calendar_month.svg?react";
 import Schedule from "@material-symbols/svg-400/outlined/schedule.svg?react";
 import LocationOn from "@material-symbols/svg-400/outlined/location_on.svg?react";
-// import ConfirmationNumber from "@material-symbols/svg-400/outlined/confirmation_number.svg?react";
 
 export default function description() {
   interface Event {
