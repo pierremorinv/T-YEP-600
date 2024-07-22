@@ -3,36 +3,35 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 1rem;
+    padding: 2rem;
     border: 1px solid $color-gray-dark-3;
     cursor: pointer;
     transition: all 0.2s;
-    background-color: $color-white;
     width: 100%;
     border-radius: 8px;
+    background-color: white;
 
     &__clear {
       margin-top: 1rem;
       position: relative;
-      
-      background-color: white;
       border: none;
       font-size: 1.6rem;
       cursor: pointer;
-      border: 1px solid #828282;
-      padding: 1rem;
+      border: 1px solid $color-gray-dark-3;
+      padding: 1rem 2rem;
       border-radius: 8px;
-      font-weight: 500;
+      font-weight: bold;
       transition: all 0.2s;
+      background-color: white;
 
       &:hover {
-        background-color: $color-gray-light-2;
+        background-color: $color-gray-dark-3;
+        border-color: $color-gray-dark-3;
       }
-
     }
 
     &__text {
-      color: $color-black;
+      color: gray;
     }
     &__icon {
       width: 3rem;
@@ -40,19 +39,22 @@
   }
 
   &__portal {
-    width: 50%;
+    width: 40%;
     max-height: 20rem;
     overflow: auto;
+    border-radius: 8px;
 
     &__content {
       border: 1px solid $color-gray-dark-3;
       position: relative;
-      background-color: $color-white;
+      background-color: $color-gray-dark-1;
+      
       color: black;
       font-size: 1.6rem;
       padding: 1rem;
       //right: 0.5%;
       border-radius: 8px;
+      color: white;
     }
 
     &__list {
@@ -65,14 +67,16 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+       
 
         &__icon {
           width: 3rem;
+          color: gray;
         }
       }
-
       &__item:hover {
-        background-color: $color-gray-light-2;
+        background-color: $color-gray-dark-3;
+        color: $color-white;
       }
     }
   }

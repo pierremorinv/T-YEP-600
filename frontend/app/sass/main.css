@@ -846,49 +846,52 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1rem;
+  padding: 2rem;
   border: 1px solid #a9a6a6;
   cursor: pointer;
   transition: all 0.2s;
-  background-color: #fff;
   width: 100%;
   border-radius: 8px;
+  background-color: white;
 }
 .select__trigger__clear {
   margin-top: 1rem;
   position: relative;
-  background-color: white;
   border: none;
   font-size: 1.6rem;
   cursor: pointer;
-  border: 1px solid #828282;
-  padding: 1rem;
+  border: 1px solid #a9a6a6;
+  padding: 1rem 2rem;
   border-radius: 8px;
-  font-weight: 500;
+  font-weight: bold;
   transition: all 0.2s;
+  background-color: white;
 }
 .select__trigger__clear:hover {
-  background-color: #eee;
+  background-color: #a9a6a6;
+  border-color: #a9a6a6;
 }
 .select__trigger__text {
-  color: #000;
+  color: gray;
 }
 .select__trigger__icon {
   width: 3rem;
 }
 .select__portal {
-  width: 50%;
+  width: 40%;
   max-height: 20rem;
   overflow: auto;
+  border-radius: 8px;
 }
 .select__portal__content {
   border: 1px solid #a9a6a6;
   position: relative;
-  background-color: #fff;
+  background-color: #333;
   color: black;
   font-size: 1.6rem;
   padding: 1rem;
   border-radius: 8px;
+  color: white;
 }
 .select__portal__list__item {
   margin-top: 1rem;
@@ -902,9 +905,11 @@ body {
 }
 .select__portal__list__item__icon {
   width: 3rem;
+  color: gray;
 }
 .select__portal__list__item:hover {
-  background-color: #eee;
+  background-color: #a9a6a6;
+  color: #fff;
 }
 
 .field {
@@ -1290,24 +1295,147 @@ body {
   border-color: #001d3d;
 }
 
-.time-picker {
+.root {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  width: 100%;
 }
 
-.time-picker select {
-  padding: 10px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid #777;
+  border-radius: 8px;
+  background-color: white;
+  margin-bottom: 1rem;
 }
-.time-picker select .time-picker option {
+
+.input {
+  flex-grow: 1;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+}
+
+.trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.clear-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 1rem;
+  font-size: 1rem;
   color: #333;
-  background-color: #fff;
 }
-.time-picker select .time-picker option:hover {
-  background-color: #f3f3f3;
+.clear-trigger:hover {
+  color: #000;
+}
+
+.positioner {
+  position: relative;
+}
+
+.content {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.year-select,
+.month-select {
+  display: none;
+}
+
+.view {
+  margin-top: 1rem;
+}
+
+.view-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.prev-trigger,
+.next-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.prev-trigger:hover,
+.next-trigger:hover {
+  color: #000;
+}
+
+.view-trigger {
+  font-size: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-head {
+  background-color: #eee;
+}
+
+.table-row {
+  display: flex;
+}
+
+.table-header {
+  flex-grow: 1;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.table-body .table-row {
+  display: flex;
+}
+.table-body .table-cell {
+  flex-grow: 1;
+  text-align: center;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.table-body .table-cell:hover {
+  background-color: #f7f7f7;
+}
+.table-body .table-cell-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.event-details__body {
+  padding: 0rem 2rem;
+}
+
+.event-details__next-btn {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 20rem;
+}
+@media (min-width: 56.25em) {
+  .event-details__next-btn {
+    bottom: 10px;
+    width: 15rem;
+  }
 }
 
 .home {

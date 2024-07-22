@@ -1,0 +1,16 @@
+.event-details__body {
+    padding: 0rem 2rem;
+}
+
+.event-details__next-btn {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 20rem;
+
+    @include respond(tab-port) {
+        bottom: 10px;
+        width: 15rem;
+    }
+}

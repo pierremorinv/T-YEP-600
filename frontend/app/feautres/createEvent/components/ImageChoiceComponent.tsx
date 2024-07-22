@@ -1,4 +1,5 @@
 import ArrowaBack from "@material-symbols/svg-400/outlined/arrow_circle_left.svg?react";
+import { Link } from "@remix-run/react";
 
 export default function ImageChoiceComponent() {
   return (
@@ -50,9 +51,9 @@ export default function ImageChoiceComponent() {
             />
           </div>
         </div>
-        <button className="btn margin-top-large image-choice__next-btn btn--fixed ">
+        <Link to={"/event-details"} className="btn margin-top-large image-choice__next-btn btn--fixed ">
           Next
-        </button>
+        </Link>
       </div>
     </section>
   );

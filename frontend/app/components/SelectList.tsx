@@ -1,15 +1,16 @@
 import { Portal, Select } from "@ark-ui/react";
-import Check from "@material-symbols/svg-400/outlined/check.svg?react";
-import ArrowDown from "@material-symbols/svg-400/outlined/keyboard_arrow_down-fill.svg?react";
+import ArrowaBack from "@material-symbols/svg-400/outlined/arrow_circle_left.svg?react";
 
 interface SelectListProps {
+  name: string;
   items: string[];
   listName?: string;
   onSelect: (value: string) => void;
-  selectedValue: string; // Change to string
+  selectedValue: string;
 }
 
 export const SelectList = ({
+  name,
   items,
   listName,
   onSelect,
@@ -18,20 +19,24 @@ export const SelectList = ({
   return (
     <>
       <Select.Root
+        name={name}
         items={items}
         className="select"
-        value={[selectedValue]}
         onValueChange={(detail) => onSelect(detail.value[0])}
+        value={[selectedValue]}
       >
         <Select.Label className="select__label text">{listName}</Select.Label>
         <Select.Control className="select__control">
           <Select.Trigger className="select__trigger">
             <Select.ValueText
               className="select__trigger__text text"
-              placeholder={listName || "Select a Framework"}
+              placeholder={listName || "Selec"}
             />
-
-            <ArrowDown className="select__trigger__icon" />
+            <ArrowaBack
+              className="select__trigger__icon"
+              color="gray"
+              
+            />
           </Select.Trigger>
           <Select.ClearTrigger className="select__trigger__clear">
             Clear
@@ -41,17 +46,17 @@ export const SelectList = ({
           <Select.Positioner className="select__portal">
             <Select.Content className="select__portal__content">
               <Select.ItemGroup className="select__portal__list">
-                {items.map((item: string) => (
+                {items.map((item) => (
                   <Select.Item
                     className="select__portal__list__item"
                     key={item}
                     item={item}
                   >
                     <Select.ItemText className="select__portal__list__item__text">
-                      {item}{" "}
+                      {item}
                     </Select.ItemText>
                     <Select.ItemIndicator>
-                      <Check className="select__portal__list__item__icon" />
+                      {/*<Check className="select__portal__list__item__icon" />*/}
                     </Select.ItemIndicator>
                   </Select.Item>
                 ))}
