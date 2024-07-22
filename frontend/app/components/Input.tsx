@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
 import { Field } from "@ark-ui/react";
 React.useLayoutEffect = React.useEffect;
 
-// props interface
+// Props interface
 interface InputProps {
   mode: "text" | "email" | "telephone" | "password";
   label: string;
@@ -11,6 +11,8 @@ interface InputProps {
   className?: string;
   goal?: "login" | "signup" | "contact" | "text";
   onValidationChange: (isValid: boolean) => void;
+  onInputChange: (value: string) => void;
+  value?: string;
 }
 
 export const Input = ({
@@ -19,11 +21,17 @@ export const Input = ({
   placeholder,
   goal,
   onValidationChange,
+  onInputChange,
+  value,
 }: InputProps) => {
-  //------------------------------------ STATE Input value ------------------------------------ //
+  // State for input value
   const [inputValue, setInputValue] = useState("");
 
-  // ------------------------------------ Regex ------------------------------------ //
+  useEffect(() => {
+    setInputValue(value || "");
+  }, [value]);
+
+  // Validation regex for different modes
   const validateInput = (value: string) => {
     const validationRegex = {
       email: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
@@ -34,15 +42,16 @@ export const Input = ({
     return validationRegex[mode].test(value);
   };
 
-  // ------------------------------------ Handle Input Change ------------------------------------ //
+  // Handle input change
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setInputValue(value);
     const isValid = validateInput(value);
     onValidationChange(isValid);
+    onInputChange(value); // Call the onInputChange function
   };
 
-  // --------------------------------  types of input ------------------------------------ //
+  // Determine the input type
   const inputType =
     mode === "password"
       ? "password"
@@ -52,6 +61,7 @@ export const Input = ({
       ? "tel"
       : "text";
 
+  // Error and success messages
   const errorMessage = {
     email: "Please enter a valid email address.",
     telephone: "Please enter a valid telephone number.",
