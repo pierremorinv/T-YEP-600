@@ -1,22 +1,46 @@
 import ArrowaBack from "@material-symbols/svg-400/outlined/arrow_circle_left.svg?react";
 import { useState } from "react";
+import DatePickerComponent from "~/components/Calendar";
 import { Input } from "~/components/Input";
 import { SelectList } from "~/components/SelectList";
-import TimePicker, { Time } from "~/components/timePicker";
+import { useEventContext } from "../context/event-context";
+import { Link } from "@remix-run/react";
 
 export const EventDetails = () => {
-  const [selectedTime, setSelectedTime] = useState<Time>({
-    hour: 0,
-    minute: 0,
-  });
-  const handleTimeChange = (time: Time) => {
-    setSelectedTime(time);
+  const {
+    setType,
+    setDate,
+    setDescription,
+    setLocation,
+    date,
+    setTitle,
+    location,
+    type,
+    description,
+    title,
+  } = useEventContext(); // use the hook
+
+  const handleSelectChange = (value: string) => {
+    setType(value); // update the type in the context
   };
+
+  const handleDateChange = (date: Date | null) => {
+    setDate(date); // update the date in the context
+  };
+
+  const handleDescriptionChange = (
+    event: React.ChangeEvent<HTMLTextAreaElement>
+  ) => {
+    setDescription(event.target.value); // update the description in the context
+  };
+
   return (
     <>
       <div className="event-steps__header">
         {/* arrow back */}
-        <ArrowaBack className="event-steps__header__icon" />
+        <Link to={"/image-choice"}>
+          <ArrowaBack className="event-steps__header__icon" />
+        </Link>
         <h3 className="event-steps__header__title title-m ">
           2 OF 4 : Event Details
         </h3>
@@ -29,14 +53,17 @@ export const EventDetails = () => {
             placeholder="Event Title"
             goal="text"
             onValidationChange={(isValid) => console.log(isValid)}
+            onInputChange={(value) => setTitle(value)}
+            value={title}
           />
         </div>
         <div className="event-details__select-type margin-top-large">
           <SelectList
-            items={["Danse", "Sport"]}
-            listName="Select a Framework"
-            onSelect={(value) => console.log(value)}
-            selectedValue="Danse"
+            name="type"
+            items={["Danse", "Sport", "Musique", "Cinema"]}
+            listName="Type de event"
+            onSelect={handleSelectChange}
+            selectedValue={type}
           />
         </div>
         <div className="event-details__description margin-top-large">
@@ -46,37 +73,42 @@ export const EventDetails = () => {
           <textarea
             id="event-description"
             className="event-details____description__area textarea"
+            placeholder="Event Description"
+            value={description}
+            onChange={handleDescriptionChange}
           />
         </div>
         <div className="event-details__default-image margin-top-large">
           <h4 className="event-details__default-image__title title-m">
             Event Date
           </h4>
-          <input
-            type="date"
-            id="event-date"
-            className="event-details__default-image__input"
+          <DatePickerComponent
+            selectedDate={date}
+            onDateChange={handleDateChange}
+            selectionMode="single" // or "range" for range selection
           />
         </div>
-        <div className="event-details__default-image margin-top-large">
-          <h4 className="event-details__default-image__title title-m">
-            Event Time
-          </h4>
-          <TimePicker time={selectedTime} onTimeChange={handleTimeChange} />
-        </div>
+
         <div className="event-details__default-image margin-top-large">
           <h4 className="event-details__default-image__title title-m">
             Event Location
           </h4>
-          <input
-            type="text"
-            id="event-location"
-            className="event-details__default-image__input"
+          <Input
+            mode="text"
+            label="Event Location"
+            placeholder="Event Location"
+            goal="text"
+            onValidationChange={(isValid) => console.log(isValid)}
+            onInputChange={(value) => setLocation(value)}
+            value={location}
           />
         </div>
-        <button className="btn margin-top-large event-details__next-btn btn--fixed ">
+        <Link
+          to={"/create-event/review"}
+          className="btn margin-top-large event-details__next-btn btn--fixed "
+        >
           Next
-        </button>
+        </Link>
       </div>
     </>
   );
