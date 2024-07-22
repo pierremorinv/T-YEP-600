@@ -20,12 +20,14 @@
 
 @import "layouts/navigation";
 @import "layouts/description";
+@import "layouts/ticketBooking";
 
 @import "components/selectList";
 @import "components/input";
 @import "layouts/navigation";
 @import "components/form";
 @import "components/stars";
+
 @import "components/categories";
 @import "components/events";
 @import "components/imageChoice";
@@ -34,4 +36,8 @@
 @import "components/date-picker";
 @import "components/eventDetails";
 @import "pages/home";
+
+
+@import "components/button";
+@import "components/ticket";
 
