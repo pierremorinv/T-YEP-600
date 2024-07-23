@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
 import { linkStudentOffice, newUserSession } from "./auth-utils";
+import { event } from "../src/schema";
 
 app.decorator.config.PAGINATION_SIZE = 2;
 
@@ -14,6 +15,8 @@ describe("Elysia", () => {
   afterAll(removeStudentOffice);
 
   let eventsToUpdate: number[] = [];
+
+  let eventslikes: any[] = [];
 
   let listevents: any[] = [
     {
@@ -73,9 +76,11 @@ describe("Elysia", () => {
               ? data!.pagination.nextCursor
               : undefined,
         };
+        eventslikes = eventslikes.concat(events.map((event) => event.id));
       }
       listevents = events;
     });
+
   for (const event of listevents) {
     it("create events", async () => {
       const { data, error } = await api.events.post(event, {
@@ -86,6 +91,42 @@ describe("Elysia", () => {
     });
   }
   checkPosts("get events");
+
+  it(`like event`, async () => {
+    eventslikes.shift();
+    eventslikes.shift();
+    const { data, error } = await api["like-events"].post(
+      { eventId: eventslikes[0] },
+      {
+        headers: sessionHeaders,
+      },
+    );
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
+
+  it("get liked events", async () => {
+    let queryParams = {};
+    const { data, error } = await api.events.get({
+      headers: sessionHeaders,
+      query: queryParams,
+    });
+    console.log(data);
+    expect(error).toBeNil();
+    expect(data!.events).not.toBeNil();
+    expect(data!.events[0].userLiked).toEqual(true);
+  });
+
+  it(`unlike event`, async () => {
+    const { data, error } = await api["like-events"].delete(
+      { eventId: eventslikes[0] },
+      {
+        headers: sessionHeaders,
+      },
+    );
+    expect(error).toBeNil();
+    expect(data).toBeEmpty();
+  });
 
   for (let i = 0; i < listevents.length; i++) {
     it("delete an event", async () => {

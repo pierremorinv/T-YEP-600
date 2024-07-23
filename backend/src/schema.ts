@@ -144,8 +144,23 @@ export const vote = pgTable(
   }),
 );
 
+export const eventRelations = relations(event, ({ many }) => ({
+  likedEvents: many(likedEvent),
+}));
+
 export const postRelations = relations(post, ({ many }) => ({
   votes: many(vote),
+}));
+
+export const likedEventRelations = relations(likedEvent, ({ one }) => ({
+  users: one(user, {
+    fields: [likedEvent.userId],
+    references: [user.id],
+  }),
+  events: one(event, {
+    fields: [likedEvent.eventId],
+    references: [event.id],
+  }),
 }));
 
 export const voteRelations = relations(vote, ({ one }) => ({

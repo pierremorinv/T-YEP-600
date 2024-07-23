@@ -28,6 +28,13 @@ abstract class EventService {
     }
 
     let events = await db.query.event.findMany({
+      with: {
+        likedEvents: {
+          columns: {
+            userId: true,
+          },
+        },
+      },
       where: and(...whereClauses),
       limit: config.PAGINATION_SIZE + 1,
       orderBy: [desc(eventTable.startDate)],
@@ -36,8 +43,24 @@ abstract class EventService {
     let pagination: Pagination;
     ({ data: events, pagination } = parsePaginatedResult(config, events));
 
+    type ParsedEvent = Omit<(typeof events)[0], "likedEvents"> & {
+      likedEvents?: number[];
+      userLiked?: boolean;
+    };
+    const parsedEvents: ParsedEvent[] = events.map((event) => {
+      const { likedEvents, ...rest } = event;
+      const likedCount = likedEvents.length;
+      const userLiked = likedEvents.some((like) => like.userId === user.id);
+
+      return {
+        ...rest,
+        likedCount,
+        userLiked,
+      };
+    });
+
     return {
-      events,
+      events: parsedEvents,
       pagination,
     };
   }
