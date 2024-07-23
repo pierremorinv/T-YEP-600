@@ -3,8 +3,9 @@ import { Db, db } from "../db";
 import { auth } from "../auth";
 import { event as eventTable } from "../schema";
 import { eq, and, gte, desc } from "drizzle-orm";
+import { ForbiddenError, NotFoundDataError } from "../types/errors";
 import { User } from "lucia";
-import { Config, config } from "../config";
+import { config, Config } from "../config";
 import { Pagination, parsePaginatedResult } from "../utils/pagination";
 
 const eventInsert = t.Object({
@@ -16,6 +17,9 @@ const eventInsert = t.Object({
   address: t.Optional(t.String()),
   draft: t.Optional(t.Boolean()),
 });
+
+const eventUpdate = t.Partial(eventInsert);
+
 abstract class EventService {
   static async getEvents(config: Config, db: Db, user: User, cursor?: number) {
     const whereClauses = [eq(eventTable.studentOfficeId, user.studentOfficeId)];
@@ -37,6 +41,7 @@ abstract class EventService {
       pagination,
     };
   }
+
   static async addEvent(db: Db, body: typeof eventInsert.static, user: User) {
     const event = {
       studentOfficeId: user.studentOfficeId,
@@ -46,8 +51,49 @@ abstract class EventService {
   }
 
   static async deleteEvent(db: Db, id: number, user: User) {
+    const event = await db.query.event.findFirst({
+      where: and(
+        eq(eventTable.id, id),
+        eq(eventTable.studentOfficeId, user.studentOfficeId),
+      ),
+    });
+
+    if (!event) {
+      throw new NotFoundDataError("Event", ["/events"]);
+    }
+
+    if (!event.draft) {
+      throw new ForbiddenError("Only draft events can be deleted");
+    }
     return await db
       .delete(eventTable)
+      .where(
+        and(
+          eq(eventTable.studentOfficeId, user.studentOfficeId),
+          eq(eventTable.id, id),
+        ),
+      );
+  }
+  static async updateEvent(
+    db: Db,
+    id: number,
+    body: typeof eventUpdate.static,
+    user: User,
+  ) {
+    const event = await db.query.event.findFirst({
+      where: and(
+        eq(eventTable.id, id),
+        eq(eventTable.studentOfficeId, user.studentOfficeId),
+      ),
+    });
+
+    if (!event) {
+      throw new NotFoundDataError("Event", ["/events"]);
+    }
+
+    return await db
+      .update(eventTable)
+      .set(body)
       .where(
         and(
           eq(eventTable.studentOfficeId, user.studentOfficeId),
@@ -61,6 +107,7 @@ export function eventController() {
   return new Elysia({ prefix: "/events" })
     .use(db())
     .use(auth())
+    .use(config())
     .guard(
       {
         beforeHandle({ set, user }) {
@@ -71,11 +118,22 @@ export function eventController() {
       },
       (app) =>
         app
-          .get("", async ({ db, user }) => {
-            return await db.query.event.findMany({
-              where: eq(eventTable.studentOfficeId, user!.studentOfficeId),
-            });
-          })
+          .get(
+            "",
+            async ({ config, db, user, query }) => {
+              return await EventService.getEvents(
+                config,
+                db,
+                user!,
+                query.cursor,
+              );
+            },
+            {
+              query: t.Object({
+                cursor: t.Optional(t.Numeric({ minimum: 0 })),
+              }),
+            },
+          )
           .post(
             "",
             async ({ db, body, user }) => {
@@ -83,14 +141,22 @@ export function eventController() {
             },
             { body: eventInsert },
           )
+          .put(
+            "/:id",
+            async ({ db, params, body, user }) => {
+              return await EventService.updateEvent(db, params.id, body, user!);
+            },
+            {
+              params: t.Object({
+                id: t.Numeric({ minimum: 0 }),
+              }),
+              body: eventUpdate,
+            },
+          )
           .delete(
             "/:id",
             async ({ db, params, user }) => {
-              return await EventService.deleteEvent(
-                db,
-                Number(params.id),
-                user!,
-              );
+              await EventService.deleteEvent(db, params.id, user!);
             },
             {
               params: t.Object({

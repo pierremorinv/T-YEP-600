@@ -7,12 +7,14 @@ import { studentOfficeController } from "./service/student-office";
 import { postController } from "./service/post";
 import { voteController } from "./service/vote";
 import { error } from "./error";
+import { eventController } from "./service/event";
 
 initFormats();
 
 export const app = new Elysia()
   .use(error())
   .use(swagger())
+  .use(eventController())
   .use(studentOfficeController())
   .use(userController())
   .use(menuItemController())
