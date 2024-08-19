@@ -19,7 +19,7 @@ const envSchema = t.Object({
 export type Config = Static<typeof envSchema>;
 
 export function config() {
-  return new Elysia().decorate(() => {
+  return new Elysia({ name: "config" }).decorate(() => {
     const env = Value.Convert(envSchema, process.env);
     const errors = [...Value.Errors(envSchema, env)];
     if (!errors.length) {
