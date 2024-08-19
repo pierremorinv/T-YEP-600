@@ -111,7 +111,6 @@ describe("Elysia", () => {
       headers: sessionHeaders,
       query: queryParams,
     });
-    console.log(data);
     expect(error).toBeNil();
     expect(data!.events).not.toBeNil();
     expect(data!.events[0].userLiked).toEqual(true);
