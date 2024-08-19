@@ -1,4 +1,12 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import FormatAlignCenter from "@material-symbols/svg-400/outlined/format_align_center.svg?react";
+import FormatAlignLeft from "@material-symbols/svg-400/outlined/format_align_left.svg?react";
+import FormatAlignRight from "@material-symbols/svg-400/outlined/format_align_right.svg?react";
+import Bold from "@material-symbols/svg-400/outlined/format_bold.svg?react";
+import FormatItalic from "@material-symbols/svg-400/outlined/format_italic.svg?react";
+import FormatUnderlined from "@material-symbols/svg-400/outlined/format_underlined.svg?react";
+import Undo from "@material-symbols/svg-400/outlined/undo.svg?react";
+import Redo from "@material-symbols/svg-400/outlined/redo.svg?react";
 import { mergeRegister } from "@lexical/utils";
 import {
   $getSelection,
@@ -28,7 +36,6 @@ export default function ToolbarPlugin() {
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
   const [isUnderline, setIsUnderline] = useState(false);
-  const [isStrikethrough, setIsStrikethrough] = useState(false);
 
   const $updateToolbar = useCallback(() => {
     const selection = $getSelection();
@@ -37,7 +44,6 @@ export default function ToolbarPlugin() {
       setIsBold(selection.hasFormat("bold"));
       setIsItalic(selection.hasFormat("italic"));
       setIsUnderline(selection.hasFormat("underline"));
-      setIsStrikethrough(selection.hasFormat("strikethrough"));
     }
   }, []);
 
@@ -87,7 +93,7 @@ export default function ToolbarPlugin() {
         className="toolbar-item spaced"
         aria-label="Undo"
       >
-        undo
+        <Undo />
       </button>
       <button
         disabled={!canRedo}
@@ -97,7 +103,7 @@ export default function ToolbarPlugin() {
         className="toolbar-item"
         aria-label="Redo"
       >
-        redo
+        <Redo />
       </button>
       <Divider />
       <button
@@ -107,7 +113,7 @@ export default function ToolbarPlugin() {
         className={"toolbar-item spaced " + (isBold ? "active" : "")}
         aria-label="Format Bold"
       >
-        BOLD
+        <Bold />
       </button>
       <button
         onClick={() => {
@@ -116,7 +122,7 @@ export default function ToolbarPlugin() {
         className={"toolbar-item spaced " + (isItalic ? "active" : "")}
         aria-label="Format Italics"
       >
-        italic
+        <FormatItalic />
       </button>
       <button
         onClick={() => {
@@ -125,17 +131,9 @@ export default function ToolbarPlugin() {
         className={"toolbar-item spaced " + (isUnderline ? "active" : "")}
         aria-label="Format Underline"
       >
-        Underline
+        <FormatUnderlined />
       </button>
-      {/* <button
-        onClick={() => {
-          editor.dispatchCommand(FORMAT_TEXT_COMMAND, "strikethrough");
-        }}
-        className={"toolbar-item spaced " + (isStrikethrough ? "active" : "")}
-        aria-label="Format Strikethrough"
-      >
-        <i className="format strikethrough" />
-      </button> */}
+
       <Divider />
       <button
         onClick={() => {
@@ -144,7 +142,7 @@ export default function ToolbarPlugin() {
         className="toolbar-item spaced"
         aria-label="Left Align"
       >
-        Left
+        <FormatAlignLeft />
       </button>
       <button
         onClick={() => {
@@ -153,7 +151,7 @@ export default function ToolbarPlugin() {
         className="toolbar-item spaced"
         aria-label="Center Align"
       >
-        Center
+        <FormatAlignCenter />
       </button>
       <button
         onClick={() => {
@@ -162,7 +160,7 @@ export default function ToolbarPlugin() {
         className="toolbar-item spaced"
         aria-label="Right Align"
       >
-        right
+        <FormatAlignRight />
       </button>
     </div>
   );
