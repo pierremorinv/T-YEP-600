@@ -9,12 +9,14 @@ const envSchema = t.Object({
   POSTGRES_PORT: t.Integer({ minimum: 1, maximum: 65535 }),
 
   PAGINATION_SIZE: t.Integer({ minimum: 2, maximum: 100 }),
+
+  FRONTEND_URL: t.String({ format: "uri" }), // must include scheme (e.g., http://)
 });
 
 export type Config = Static<typeof envSchema>;
 
 export function config() {
-  return new Elysia().decorate(() => {
+  return new Elysia({ name: "config" }).decorate(() => {
     const env = Value.Convert(envSchema, process.env);
     const errors = [...Value.Errors(envSchema, env)];
     if (!errors.length) {
