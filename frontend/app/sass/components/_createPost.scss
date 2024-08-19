@@ -1,0 +1,35 @@
+.editor {
+  margin: 20px auto 20px auto;
+  border-radius: 2px;
+  max-width: 800px;
+  color: #000;
+  position: relative;
+  line-height: 20px;
+  font-weight: 400;
+  text-align: left;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  &__placeholder {
+    font-size: 1.2rem;
+    color: grey;
+    position: absolute;
+    top: 0px;
+    left: 5px;
+  }
+  &__inner {
+    background: #fff;
+    position: relative;
+  }
+
+  &__input {
+    min-height: 150px;
+    resize: none;
+    font-size: 15px;
+    caret-color: rgb(5, 5, 5);
+    position: relative;
+    tab-size: 1;
+    outline: 0;
+    padding: 15px 10px;
+    caret-color: #444;
+  }
+}
