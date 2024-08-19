@@ -7,6 +7,7 @@ export function error() {
       .error({ DataError, ForbiddenError })
       .onError(({ set, code, error }) => {
         switch (code) {
+          case "ForbiddenError":
           case "DataError":
             set.status =
               (error.constructor as unknown as { status: number }).status ||
@@ -23,15 +24,6 @@ export function error() {
             // TODO: provide a unique id that is also logged with the error
             return new Response(null, {
               headers: set.headers,
-              status: set.status,
-            });
-          case "ForbiddenError":
-            set.status = 403;
-            return new Response(JSON.stringify(error), {
-              headers: Object.assign(
-                { "content-type": "application/json" },
-                set.headers,
-              ),
               status: set.status,
             });
         }
