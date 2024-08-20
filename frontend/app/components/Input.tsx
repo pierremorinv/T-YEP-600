@@ -19,6 +19,7 @@ export const Input = ({
 }: InputProps) => {
   const [inputValue, setInputValue] = useState("");
 
+
   const validateInput = (value: string) => {
     const validationRegex = {
       email: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
@@ -35,6 +36,7 @@ export const Input = ({
     const isValid = validateInput(value);
     onValidationChange(isValid);
   };
+
 
   const inputType =
     mode === "password"
@@ -64,9 +66,11 @@ export const Input = ({
       <Field.Label className="field__label">{label}</Field.Label>
       <Field.Input
         className={`field__input ${
+
           value === null
             ? ""
             : value
+
             ? "field__input__success"
             : "field__input__error"
         }`}
@@ -86,6 +90,7 @@ export const Input = ({
           {successMessage[mode]}
         </Field.HelperText>
       )}
+
     </Field.Root>
   );
 };

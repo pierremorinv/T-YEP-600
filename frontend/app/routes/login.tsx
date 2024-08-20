@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Input } from "../components/Input";
+
 // Pas besoin d'importer SignUp ici, car nous allons utiliser un chemin pour la navigation
 
 export default function Login() {

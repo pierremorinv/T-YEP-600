@@ -53,6 +53,7 @@
   &__desktop {
     display: none;
 
+
     @include respond(tab-land) {
       display: flex;
       width: 100vw;
@@ -66,7 +67,6 @@
         font-size: 5rem;
         color: $dark-yellow;
       }
-
       &__list {
         @include flexCenterRow;
         justify-content: center;

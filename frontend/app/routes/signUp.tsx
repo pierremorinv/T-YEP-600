@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Input } from "../components/Input";
 import { Link } from "react-router-dom";
 
+
 interface InputStatus {
   email: boolean | null;
   telephone: boolean | null;

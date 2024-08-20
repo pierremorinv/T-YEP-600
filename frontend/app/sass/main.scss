@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
+
 @import "abstracts/functions";
 @import "abstracts/mixins";
 @import "abstracts/variables";
@@ -11,7 +12,23 @@
 @import "base/utilities";
 
 @import "components/button";
+@import "components/card";
+@import "components/label";
+@import "components//searchBar";
+@import "components/checkbox";
+@import "components/arrow_back";
+
+@import "layouts/navigation";
+@import "layouts/description";
+@import "layouts/ticketBooking";
+
 @import "components/selectList";
 @import "components/input";
 @import "layouts/navigation";
 @import "components/form";
+@import "components/stars";
+@import "components/button";
+@import "components/ticket";
+@import "components/createPost";
+@import "components/toolbar";
+
