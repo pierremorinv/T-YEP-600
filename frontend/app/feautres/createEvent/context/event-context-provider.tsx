@@ -11,6 +11,10 @@ export const EventProvider = ({ children }: EventProviderProps) => {
   const [description, setDescription] = useState("");
   const [date, setDate] = useState<Date | null>(null);
   const [location, setLocation] = useState("");
+  //image
+  const [image, setImage] = useState<File | null>(null);
+
+
 
   return (
     <EventContext.Provider
@@ -25,6 +29,8 @@ export const EventProvider = ({ children }: EventProviderProps) => {
         location,
         setLocation,
         setTitle,
+        image,
+        setImage,
       }}
     >
       {children}

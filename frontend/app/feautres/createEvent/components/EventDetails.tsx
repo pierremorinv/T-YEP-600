@@ -1,5 +1,4 @@
 import ArrowaBack from "@material-symbols/svg-400/outlined/arrow_circle_left.svg?react";
-import { useState } from "react";
 import DatePickerComponent from "~/components/Calendar";
 import { Input } from "~/components/Input";
 import { SelectList } from "~/components/SelectList";
@@ -38,7 +37,7 @@ export const EventDetails = () => {
     <>
       <div className="event-steps__header">
         {/* arrow back */}
-        <Link to={"/image-choice"}>
+        <Link to={"/create-event/image-choice"}>
           <ArrowaBack className="event-steps__header__icon" />
         </Link>
         <h3 className="event-steps__header__title title-m ">
@@ -67,7 +66,7 @@ export const EventDetails = () => {
           />
         </div>
         <div className="event-details__description margin-top-large">
-          <h4 className="event-details__description__title text">
+          <h4 className="event-details__description__title title-m">
             Event Description
           </h4>
           <textarea
@@ -90,9 +89,6 @@ export const EventDetails = () => {
         </div>
 
         <div className="event-details__default-image margin-top-large">
-          <h4 className="event-details__default-image__title title-m">
-            Event Location
-          </h4>
           <Input
             mode="text"
             label="Event Location"
@@ -105,7 +101,7 @@ export const EventDetails = () => {
         </div>
         <Link
           to={"/create-event/review"}
-          className="btn margin-top-large event-details__next-btn btn--fixed "
+          className="btn margin-top-large event-details__next-btn"
         >
           Next
         </Link>

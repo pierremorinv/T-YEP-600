@@ -1,7 +1,16 @@
 import ArrowaBack from "@material-symbols/svg-400/outlined/arrow_circle_left.svg?react";
 import { Link } from "@remix-run/react";
+import { useEventContext } from "../context/event-context";
 
 export default function ImageChoiceComponent() {
+  const { setImage } = useEventContext();
+
+  const hanldeFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setImage(e.target.files[0]);
+    }
+  };
+
   return (
     <section className="image-choice">
       <div className="event-steps__header">
@@ -21,6 +30,7 @@ export default function ImageChoiceComponent() {
             id="file-upload"
             accept="image/*"
             className="image-choice__upload__input"
+            onChange={hanldeFileChange}
           />
           <label
             htmlFor="file-upload"
@@ -51,7 +61,10 @@ export default function ImageChoiceComponent() {
             />
           </div>
         </div>
-        <Link to={"/event-details"} className="btn margin-top-large image-choice__next-btn btn--fixed ">
+        <Link
+          to={"/create-event/event-details"}
+          className="btn margin-top-large image-choice__next-btn"
+        >
           Next
         </Link>
       </div>

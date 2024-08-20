@@ -78,7 +78,7 @@ export const Input = ({
 
   return (
     <Field.Root className="field">
-      <Field.Label className="field__label text">{label}</Field.Label>
+      <Field.Label className="field__label title-m ">{label}</Field.Label>
       <Field.Input
         className={`field__input ${
           inputValue === null ||

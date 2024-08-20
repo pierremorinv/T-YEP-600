@@ -11,6 +11,9 @@ interface EventContextType {
   location: string;
   setLocation: (value: string) => void;
   setTitle: (value: string) => void;
+  //image
+  image: File | null;
+  setImage: (value: File | null) => void;
 }
 
 export const EventContext = createContext<EventContextType | undefined>(

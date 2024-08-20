@@ -236,6 +236,7 @@ export function userController() {
     .post(
       "/register",
       async ({ body, db, auth, session }) => {
+       
         await UserService.register(db, auth, session, body);
       },
       {
