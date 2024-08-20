@@ -25,7 +25,7 @@ export const SelectList = ({
         onValueChange={(detail) => onSelect(detail.value[0])}
         value={[selectedValue]}
       >
-        <Select.Label className="select__label text">{listName}</Select.Label>
+        <Select.Label className="select__label title-m">{listName}</Select.Label>
         <Select.Control className="select__control">
           <Select.Trigger className="select__trigger">
             <Select.ValueText

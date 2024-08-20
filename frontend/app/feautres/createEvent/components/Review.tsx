@@ -43,9 +43,9 @@ export const EventReview = () => {
           <h4 className="event-review__section__title">Event Location</h4>
           <p>{eventDetails.location}</p>
         </div>
-        <button className="btn margin-top-large event-review__publish-btn">
+        <a className="btn margin-top-large event-review__publish-btn">
           Publish
-        </button>
+        </a>
       </div>
     </>
   );

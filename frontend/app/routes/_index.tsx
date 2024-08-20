@@ -8,6 +8,7 @@ import NavigationBar from "../layouts/Navigation";
 // import SearchBar from "../components/searchBar";
 import { useState } from "react";
 import Checkbox from "../components/checkbox";
+import { MetaFunction } from "@remix-run/react";
 export const meta: MetaFunction = () => {
   return [
     { title: "New Remix App" },
@@ -15,8 +16,7 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-<<<<<<< HEAD
-//
+
 export default function Index() {
   return <NavigationBar />;
 }
