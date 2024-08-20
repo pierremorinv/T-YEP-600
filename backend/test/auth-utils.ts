@@ -3,6 +3,7 @@ import { app } from "../src/index";
 import { studentOffice } from "../src/schema";
 import { studentOffice as studentOfficeTable } from "../src/schema";
 import { eq } from "drizzle-orm";
+import { Value } from "@sinclair/typebox/value";
 
 // Can be used in tests to register a new user, login
 // and get the corresponding session headers.
@@ -36,51 +37,46 @@ export async function newUserSession(): Promise<
   return [sessionHeaders, removeUser];
 }
 
-export async function linkStudentOffice(
-  sessionHeaders: Record<string, string>,
-  id?: number,
-) {
+export async function newStudentOfficeWithUserSession(): Promise<
+  [Record<string, string>, () => void]
+> {
+  const [sessionHeaders1, removeUser] = await newUserSession();
+
   const api = treaty(app);
 
-  let domain: string;
-  if (!id) {
-    domain = "test-school.com";
-    const [studentOffice] = await app.decorator.db
-      .insert(studentOfficeTable)
-      .values({
-        schoolName: "Test School",
-        domain,
-      })
-      .returning();
-    id = studentOffice.id;
-  } else {
-    const studentOffice = await app.decorator.db.query.studentOffice.findFirst({
-      where: eq(studentOfficeTable.id, id),
-    });
-    if (!studentOffice) {
-      throw new Error("invalid student office id");
-    }
-    domain = studentOffice.domain;
-  }
-
-  const { data: user } = await api.users.get({ headers: sessionHeaders });
-
-  const newUser = {
-    login: user!.login,
-    email: user!.email,
-    fullName: user!.fullName,
-    phone: user!.phone,
-    profilePictureUrl: user!.profilePictureUrl,
-    schoolEmail: `testos@${domain}`,
-    studentOfficeId: id,
+  let req: any = {
+    user: {
+      login: "testadmin",
+      password: "test_pass",
+      email: "admin@mail.com",
+    },
+    studentOffice: {
+      schoolName: "Test School",
+      domain: "test-school.com",
+    },
   };
-  await api.users.put(newUser, {
-    headers: sessionHeaders,
+  await api["student-offices"].post(req, {
+    headers: sessionHeaders1,
   });
+  await removeUser();
 
-  return async () => {
+  const credentials = {
+    login: req.user.login,
+    password: req.user.password,
+  };
+  const { headers } = await api.users.login.post(credentials);
+
+  const sessionHeaders = { cookie: new Headers(headers).get("set-cookie")! };
+
+  const removeStudentOfficeAndUser = async () => {
+    const { data, error } = await api["student-offices"].get({
+      headers: sessionHeaders,
+      query: {},
+    });
+    await api.users.delete({}, { headers: sessionHeaders });
     await app.decorator.db
       .delete(studentOfficeTable)
-      .where(eq(studentOfficeTable.id, id));
+      .where(eq(studentOfficeTable.id, (data as any).id));
   };
+  return [sessionHeaders, removeStudentOfficeAndUser];
 }

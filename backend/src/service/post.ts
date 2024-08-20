@@ -146,26 +146,42 @@ export function postController() {
               }),
             },
           )
-          .post(
-            "",
-            async ({ db, body, user }) => {
-              return await PostService.addPost(db, body, user!);
+          .guard(
+            {
+              beforeHandle({ set, user }) {
+                if (user!.role !== "admin") {
+                  return (set.status = "Unauthorized");
+                }
+              },
             },
-            { body: postInsert },
-          )
-          .put(
-            "/:id",
-            async ({ db, body, params, user }) => {
-              return await PostService.updatePost(db, body, user!, params);
-            },
-            { body: postUpdate },
-          )
-          .delete(
-            "/:id",
-            async ({ db, params }) => {
-              return await PostService.deletePost(db, params.id);
-            },
-            { params: postDelete },
+            (app) =>
+              app
+                .post(
+                  "",
+                  async ({ db, body, user }) => {
+                    return await PostService.addPost(db, body, user!);
+                  },
+                  { body: postInsert },
+                )
+                .put(
+                  "/:id",
+                  async ({ db, body, params, user }) => {
+                    return await PostService.updatePost(
+                      db,
+                      body,
+                      user!,
+                      params,
+                    );
+                  },
+                  { body: postUpdate },
+                )
+                .delete(
+                  "/:id",
+                  async ({ db, params }) => {
+                    return await PostService.deletePost(db, params.id);
+                  },
+                  { params: postDelete },
+                ),
           ),
     );
 }

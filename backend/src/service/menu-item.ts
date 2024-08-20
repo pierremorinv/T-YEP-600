@@ -31,39 +31,50 @@ export function menuItemController() {
               where: eq(menuItemTable.studentOfficeId, user!.studentOfficeId),
             });
           })
-          .post(
-            "",
-            async ({ db, body, user }) => {
-              const { currency, ...rest } = body;
-              const menuItem = {
-                currency: currency as Currency,
-                studentOfficeId: user!.studentOfficeId,
-                ...rest,
-              };
-              return await db.insert(menuItemTable).values(menuItem);
+          .guard(
+            {
+              beforeHandle({ set, user }) {
+                if (user!.role !== "admin") {
+                  return (set.status = "Unauthorized");
+                }
+              },
             },
-            { body: menuItemInsert },
-          )
-          .put(
-            "/:id",
-            async ({ db, body, params, user }) => {
-              const { currency, ...rest } = body;
-              const menuItem = {
-                currency: currency as Currency,
-                studentOfficeId: user!.studentOfficeId,
-                ...rest,
-              };
-              return await db
-                .update(menuItemTable)
-                .set(menuItem)
-                .where(eq(menuItemTable.id, Number(params.id)));
-            },
-            { body: menuItemInsert },
-          )
-          .delete("/:id", async ({ db, params }) => {
-            return await db
-              .delete(menuItemTable)
-              .where(eq(menuItemTable.id, Number(params.id)));
-          }),
+            (app) =>
+              app
+                .post(
+                  "",
+                  async ({ db, body, user }) => {
+                    const { currency, ...rest } = body;
+                    const menuItem = {
+                      currency: currency as Currency,
+                      studentOfficeId: user!.studentOfficeId,
+                      ...rest,
+                    };
+                    return await db.insert(menuItemTable).values(menuItem);
+                  },
+                  { body: menuItemInsert },
+                )
+                .put(
+                  "/:id",
+                  async ({ db, body, params, user }) => {
+                    const { currency, ...rest } = body;
+                    const menuItem = {
+                      currency: currency as Currency,
+                      studentOfficeId: user!.studentOfficeId,
+                      ...rest,
+                    };
+                    return await db
+                      .update(menuItemTable)
+                      .set(menuItem)
+                      .where(eq(menuItemTable.id, Number(params.id)));
+                  },
+                  { body: menuItemInsert },
+                )
+                .delete("/:id", async ({ db, params }) => {
+                  return await db
+                    .delete(menuItemTable)
+                    .where(eq(menuItemTable.id, Number(params.id)));
+                }),
+          ),
     );
 }

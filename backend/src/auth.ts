@@ -3,6 +3,7 @@ import { DrizzlePostgreSQLAdapter } from "@lucia-auth/adapter-drizzle";
 import { db } from "./db";
 import { session, user } from "./schema";
 import Elysia from "elysia";
+import { Role } from "./types/role";
 
 export function auth() {
   return (app: Elysia) => {
@@ -18,6 +19,7 @@ export function auth() {
           },
           getUserAttributes: (attributes) => ({
             studentOfficeId: attributes.studentOfficeId,
+            role: attributes.role,
           }),
         });
         return { auth };
@@ -56,4 +58,5 @@ declare module "lucia" {
 
 interface DatabaseUserAttributes {
   studentOfficeId: number;
+  role: Role;
 }

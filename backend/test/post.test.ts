@@ -1,17 +1,15 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import { linkStudentOffice, newUserSession } from "./auth-utils";
+import { newStudentOfficeWithUserSession } from "./auth-utils";
 
 app.decorator.config.PAGINATION_SIZE = 2;
 
 const api = treaty(app);
-const [sessionHeaders, removeUser] = await newUserSession();
-const removeStudentOffice = await linkStudentOffice(sessionHeaders);
+const [sessionHeaders, cleanDb] = await newStudentOfficeWithUserSession();
 
 describe("Elysia", () => {
-  afterAll(removeUser);
-  afterAll(removeStudentOffice);
+  afterAll(cleanDb);
 
   let postIds: any[] = [];
 

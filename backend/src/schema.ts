@@ -11,8 +11,11 @@ import {
 } from "drizzle-orm/pg-core";
 import { cuid2 } from "drizzle-cuid2/postgres";
 import { currencies } from "./types/currency";
+import { role } from "./types/role";
 
 export const currency = pgEnum("currency", currencies);
+
+export const userRole = pgEnum("user_role", role);
 
 export const user = pgTable("user", {
   id: serial("id").primaryKey(),
@@ -20,10 +23,11 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   schoolEmail: text("school_email").unique(),
   passwordHash: text("password_hash").notNull(),
-  fullName: text("full_name").notNull(),
-  phone: text("phone").unique().notNull(),
+  fullName: text("full_name"),
+  phone: text("phone").unique(),
   verified: boolean("verified").notNull().default(false),
   profilePictureUrl: text("profile_picture_url"),
+  role: userRole("role").notNull().default("student"),
   studentOfficeId: integer("student_office_id").references(
     () => studentOffice.id,
   ),

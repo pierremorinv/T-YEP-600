@@ -5,7 +5,7 @@ import {
   user as userTable,
   studentOffice as studentOfficeTable,
 } from "../schema";
-import { or, eq, ne, and } from "drizzle-orm";
+import { or, eq, ne, and, InferSelectModel } from "drizzle-orm";
 import {
   NotFoundDataError,
   AlreadyTakenDataError,
@@ -47,14 +47,6 @@ const userUpdate = t.Composite([
   userBase,
   t.Object({
     studentOfficeId: t.Optional(t.Number()),
-  }),
-]);
-
-const userGet = t.Composite([
-  userBase,
-  t.Object({
-    id: t.Number(),
-    verified: t.Boolean(),
   }),
 ]);
 
@@ -126,7 +118,13 @@ abstract class UserService {
   static async get(
     db: Db,
     userId: number,
-  ): Promise<Static<typeof userGet> | undefined> {
+  ): Promise<
+    | Omit<
+        InferSelectModel<typeof userTable>,
+        "passwordHash" | "studentOfficeId"
+      >
+    | undefined
+  > {
     return await db.query.user.findFirst({
       where: eq(userTable.id, userId),
       columns: {
@@ -153,7 +151,7 @@ abstract class UserService {
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
-    await db.update(userTable).set(user);
+    await db.update(userTable).set(user).where(eq(userTable.id, user.id));
   }
 
   static async delete(db: Db, userId: number) {
