@@ -60,7 +60,12 @@ describe("Elysia", () => {
 
       const { id, verified, ...rest } = user!;
       const newUser = {
-        ...rest,
+        login: rest.login,
+        email: rest.email,
+        fullName: rest.fullName!,
+        phone: rest.phone!,
+        profilePictureUrl: rest.profilePictureUrl!,
+        role: rest.role,
         schoolEmail,
         studentOfficeId: getStudentOfficeId(),
       };

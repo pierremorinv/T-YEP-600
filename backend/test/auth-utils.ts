@@ -68,8 +68,8 @@ export async function linkStudentOffice(
   const newUser = {
     login: user!.login,
     email: user!.email,
-    fullName: user!.fullName,
-    phone: user!.phone,
+    fullName: user!.fullName!,
+    phone: user!.phone!,
     profilePictureUrl: user!.profilePictureUrl,
     schoolEmail: `testos@${domain}`,
     studentOfficeId: id,
