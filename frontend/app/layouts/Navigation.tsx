@@ -6,6 +6,7 @@ import Profile from "@material-symbols/svg-400/outlined/account_circle.svg?react
 import Ticket from "@material-symbols/svg-400/outlined/local_activity.svg?react";
 import Star from "@material-symbols/svg-400/outlined/star.svg?react";
 
+
 import { useState } from "react";
 import { Link } from "@remix-run/react";
 
