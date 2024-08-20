@@ -1,15 +1,12 @@
 import { useState } from "react";
-import React from "react";
 import { Field } from "@ark-ui/react";
-React.useLayoutEffect = React.useEffect;
 
-// props interface
 interface InputProps {
   mode: "text" | "email" | "telephone" | "password";
   label: string;
   placeholder?: string;
+  value: boolean | null;
   className?: string;
-  goal?: "login" | "signup" | "contact";
   onValidationChange: (isValid: boolean) => void;
 }
 
@@ -17,13 +14,12 @@ export const Input = ({
   mode,
   label,
   placeholder,
-  goal,
+  value,
   onValidationChange,
 }: InputProps) => {
-  //------------------------------------ STATE Input value ------------------------------------ //
   const [inputValue, setInputValue] = useState("");
 
-  // ------------------------------------ Regex ------------------------------------ //
+
   const validateInput = (value: string) => {
     const validationRegex = {
       email: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
@@ -34,7 +30,6 @@ export const Input = ({
     return validationRegex[mode].test(value);
   };
 
-  // ------------------------------------ Handle Input Change ------------------------------------ //
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setInputValue(value);
@@ -42,7 +37,7 @@ export const Input = ({
     onValidationChange(isValid);
   };
 
-  // --------------------------------  types of input ------------------------------------ //
+
   const inputType =
     mode === "password"
       ? "password"
@@ -71,12 +66,11 @@ export const Input = ({
       <Field.Label className="field__label">{label}</Field.Label>
       <Field.Input
         className={`field__input ${
-          inputValue === null ||
-          inputValue === undefined ||
-          inputValue === "" ||
-          goal === "login"
+
+          value === null
             ? ""
-            : validateInput(inputValue)
+            : value
+
             ? "field__input__success"
             : "field__input__error"
         }`}
@@ -86,22 +80,17 @@ export const Input = ({
         placeholder={placeholder}
         required
       />
-      {inputValue &&
-        inputValue !== "" &&
-        !validateInput(inputValue) &&
-        goal === "signup" && (
-          <Field.HelperText className="field__error">
-            {errorMessage[mode]}
-          </Field.HelperText>
-        )}
-      {inputValue &&
-        inputValue !== "" &&
-        validateInput(inputValue) &&
-        goal === "signup" && (
-          <Field.HelperText className="field__success">
-            {successMessage[mode]}
-          </Field.HelperText>
-        )}
+      {value !== null && !value && (
+        <Field.ErrorText className="field__error">
+          {errorMessage[mode]}
+        </Field.ErrorText>
+      )}
+      {value !== null && value && (
+        <Field.HelperText className="field__success">
+          {successMessage[mode]}
+        </Field.HelperText>
+      )}
+
     </Field.Root>
   );
 };

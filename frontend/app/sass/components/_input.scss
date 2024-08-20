@@ -1,49 +1,43 @@
 .field {
   width: 100%;
+
+  margin-bottom: 1rem;
   text-align: center;
-  // ---------------------------------------------- label ---------------------------------------------
+
   &__label {
     display: block;
     margin-bottom: 0.5rem;
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     text-align: left;
-    color: white;
-
-    @include respond(tab-port) {
-      color: black;
-    }
   }
 
-  // ---------------------------------------------- input ---------------------------------------------
   &__input {
     width: 100%;
     display: block;
     padding: 0.5rem;
-    border: 1px solid $dark-yellow;
+    border: 1px solid #ccc;
     border-radius: 0.25rem;
     font-size: 1rem;
 
     &__error {
-      border-bottom: 3px solid #dc2f2f;
+
+      border-color: red;
     }
-    // ---------------------------------------------- success ---------------------------------------------
+
     &__success {
-      border-bottom: 3px solid #42b883;
+      border-color: green;
     }
   }
 
-  // ---------------------------------------------- error ---------------------------------------------
   &__error {
     color: red;
-    font-size: 1.4rem;
+    font-size: 0.9rem;
     margin-top: 0.25rem;
   }
 
-  // ---------------------------------------------- success ---------------------------------------------
   &__success {
-    font-size: 1.4rem;
+    font-size: 0.9rem;
     color: green;
     margin-top: 0.25rem;
-    font-weight: bold;
   }
 }

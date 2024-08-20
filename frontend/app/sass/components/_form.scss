@@ -1,80 +1,45 @@
 .form {
-  //logo and big text in backgorund onlu display if screen is bigger than tablet
-  &__background {
-    display: none;
+  &__mobile {
+    width: auto;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
+    padding: 2rem;
+    margin: 3rem;
+    border-radius: 2rem;
+    -webkit-border-radius: 2rem;
+    -moz-border-radius: 2rem;
+    -ms-border-radius: 2rem;
+    -o-border-radius: 2rem;
   }
-
-  @include respond(tab-port) {
-    // ---------------------------------------------- main ---------------------------------------------
-    display: flex;
-    flex-direction: row;
-
-    // ---------------------------------------------- background ---------------------------------------------
-
-    &__background {
-      display: flex;
-      width: 50%;
-      flex-direction: column;
-      align-items: start;
-      padding: 2rem 6rem;
-
-      &__text {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
+  &__desktop {
+    position: absolute;
+    top: calc(50% + 4rem);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    border: 1px solid black;
+    padding: 2rem;
+    border-radius: 2rem;
+    -webkit-border-radius: 2rem;
+    -moz-border-radius: 2rem;
+    -ms-border-radius: 2rem;
+    -o-border-radius: 2rem;
+    text-align: center;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px, rgb(51, 51, 51) 0px 0px 0px 3px;
   }
-
-  // ---------------------------------------------- form ---------------------------------------------
-  &__form {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: center;
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 8rem;
-    min-height: 100vh;
-    gap: 20px;
-
-    // ---------------------------------------------- form title ---------------------------------------------
-    &__title {
-      font-size: 3.2rem;
-      color: $color-white;
-      text-align: start;
-      border-bottom: 1px solid $color-gray-dark-3;
-      width: 100%;
-      padding-bottom: 1rem;
-
-      @include respond(tab-port) {
-        font-size: 3.4rem;
-        color: $color-black;
-        border-bottom: 1px solid $color-gray-dark-3;
-      }
-    }
-
-    @include respond(tab-port) {
-      width: 50%;
-      padding: 0 14rem;
-      background-color: white;
-      border-radius: 7rem 0 0 7rem;
-    }
-
-    // ---------------------------------------------- form btn ---------------------------------------------
-    &__btn {
-      width: 100%;
-    }
-
-    // ---------------------------------------------- form link ---------------------------------------------
-    &__link {
-      a {
-        font-size: 1.4rem;
+  &__link {
+    font-size: 1.2rem;
+    color: dark;
+    padding-bottom: 1rem;
+    &__text {
+      &:hover {
         color: $dark-yellow;
-        text-decoration: none;
-        font-weight: bold;
       }
+    }
+    &__btn {
+      text-align: center;
     }
   }
 }

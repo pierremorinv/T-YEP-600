@@ -6,7 +6,9 @@ import Profile from "@material-symbols/svg-400/outlined/account_circle.svg?react
 import Ticket from "@material-symbols/svg-400/outlined/local_activity.svg?react";
 import Star from "@material-symbols/svg-400/outlined/star.svg?react";
 
-import { useState } from "react";
+
+import { act, useState } from "react";
+
 
 const NavigationBar = () => {
   const [active, setActive] = useState(0);
@@ -91,7 +93,8 @@ const NavigationBar = () => {
               <span className="navigation__desktop__text">Login</span>
             </a>
             <a
-              href="/signUp"
+
+              href="/register"
               className="navigation__desktop__btn btn btn--yellow"
             >
               <span className="navigation__desktop__text">Register</span>
