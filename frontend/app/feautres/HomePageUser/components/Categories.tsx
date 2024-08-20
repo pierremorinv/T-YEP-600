@@ -15,63 +15,16 @@ const categories: CategorieType[] = [
     image:
       "https://img.freepik.com/photos-gratuite/outils-sport_53876-138077.jpg",
   },
-  {
-    id: 2,
-    name: "Music",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzef6Dd2GgooXFlELc4i_KiEfAzCDz5E-OYQ&s",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
-  {
-    id: 3,
-    name: "Food",
-    image:
-      "https://www.eatingwell.com/thmb/m5xUzIOmhWSoXZnY-oZcO9SdArQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/article_291139_the-top-10-healthiest-foods-for-kids_-02-4b745e57928c4786a61b47d8ba920058.jpg",
-  },
 ];
 
-export default function CategoriesEvent() {
+//interface accept function to change cateoghrie in the parent element
+interface CategoriesEventProps {
+  setCategorieChoosen: (categorie: string) => void;
+}
+
+export default function CategoriesEvent({
+  setCategorieChoosen,
+}: CategoriesEventProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -93,7 +46,7 @@ export default function CategoriesEvent() {
     if (!isDragging || !containerRef.current) return;
     e.preventDefault();
     const x = e.pageX - containerRef.current.offsetLeft;
-    const walk = (x - startX) * 1; 
+    const walk = (x - startX) * 1;
     containerRef.current.scrollLeft = scrollLeft - walk;
   };
 
@@ -109,13 +62,19 @@ export default function CategoriesEvent() {
         onMouseMove={onDragging}
       >
         {categories.map((categorie) => (
-          <div key={categorie.id} className="categories__card">
+          <div
+            key={categorie.id}
+            className="categories__card"
+            onClick={() => setCategorieChoosen(categorie.name)}
+          >
             <img
               src={categorie.image}
               alt={categorie.name}
               className="categories__image"
             />
-            <p className="categories__name text text--align-center margin-top-medium">{categorie.name}</p>
+            <p className="categories__name text text--align-center margin-top-medium">
+              {categorie.name}
+            </p>
           </div>
         ))}
       </div>

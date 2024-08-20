@@ -1,8 +1,91 @@
+import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Input } from "../components/Input";
 import "../sass/main.css";
+import axios from "axios";
 
 export default function Login() {
+  const [loginData, setLoginData] = useState({
+    login: "",
+    password: "",
+  });
+
+  const [errors, setErrors] = useState({
+    login: "",
+    password: "",
+  });
+
+  const [generalError, setGeneralError] = useState<string | null>(null);
+
+  // Handle form submission
+  const handleLogin = async (event: FormEvent) => {
+    event.preventDefault();
+
+    let newErrors = { login: "", password: "" };
+    let isValid = true;
+
+    // Basic validation
+    if (!loginData.login) {
+      newErrors.login = "Login is required.";
+      isValid = false;
+    }
+    if (!loginData.password) {
+      newErrors.password = "Password is required.";
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+
+    const data = {
+      login: loginData.login,
+      password: loginData.password,
+    };
+
+    if (isValid) {
+      try {
+        const response = await axios.post(
+          "http://localhost:3000/users/login",
+          {
+            login: data.login,
+            password: data.password,
+          },
+          {
+            headers: { "Content-Type": "application/json" },
+          },
+          
+        );
+        console.error(response);
+
+        if (response.status === 200) {
+          console.log("Login successful!");
+          // Redirect to home or another page
+        } else {
+          setGeneralError("Login failed. Please try again.");
+        }
+      } catch (error) {
+        console.error(error);
+        if (axios.isAxiosError(error)) {
+          if (error.response?.status === 401) {
+            setGeneralError("Incorrect login or password. Please try again.");
+          } else {
+            
+            setGeneralError("An unexpected error occurred. Please try again.");
+          }
+        } else {
+          setGeneralError("An unexpected error occurred. Please try again.");
+        }
+      }
+    }
+  };
+
+  // Handle input changes
+  const handleInputChange = (field: "login" | "password", value: string) => {
+    setLoginData((prevState) => ({
+      ...prevState,
+      [field]: value,
+    }));
+  };
+
   return (
     <div className="form">
       <div className="form__background">
@@ -16,25 +99,34 @@ export default function Login() {
           </h1>
         </div>
       </div>
-      <form action="/sign-in" className="form__form" method="post">
+
+      <form onSubmit={handleLogin} className="form__form">
         <h1 className="title-l title-l--with-border title-l--white text-align-start">
           Login
         </h1>
 
-        <Input
-          mode="email"
-          label="Email Address"
-          placeholder="Enter Your Email"
-          goal="login"
-          onValidationChange={(isValid) => console.log(isValid)}
-        />
+        {generalError && <p className="error">{generalError}</p>}
+
         <Input
           mode="text"
+          label="Email or Login"
+          placeholder="Enter Your Email or Login"
+          goal="login"
+          onValidationChange={(isValid) => console.log(isValid)}
+          onInputChange={(value) => handleInputChange("login", value)}
+        />
+        {errors.login && <p className="error">{errors.login}</p>}
+
+        <Input
+          mode="password"
           label="Password"
           placeholder="Enter Your Password"
           goal="login"
           onValidationChange={(isValid) => console.log(isValid)}
+          onInputChange={(value) => handleInputChange("password", value)}
         />
+        {errors.password && <p className="error">{errors.password}</p>}
+
         <div className="form__form__link">
           <Link className="form__form_link__text" to="/signUp">
             Don’t have an account?

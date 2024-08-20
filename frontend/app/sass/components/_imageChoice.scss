@@ -1,12 +1,6 @@
 .image-choice {
   padding-bottom: 20rem;
-  &__next-btn {
-    position: fixed;
-    bottom: 100px;
-    left: 50%;
-    transform: translate(-50%, 0);
-    width: 20rem;
-  }
+
 
   &__body {
     padding: 0rem 2rem;
@@ -46,10 +40,7 @@
   // --------------------------------------------------------------------------------------------------
   @include respond(tab-port) {
     padding-bottom: 10rem;
-    &__next-btn {
-      bottom: 50px;
-      width: 15rem;
-    }
+   
     &__default-image {
       &__container {
         grid-template-columns: repeat(4, 1fr);
