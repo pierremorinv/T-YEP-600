@@ -4,3 +4,6 @@ local_modules
 /.cache
 /build
 .env
+
+
+frontend/app/sass/main.css.map

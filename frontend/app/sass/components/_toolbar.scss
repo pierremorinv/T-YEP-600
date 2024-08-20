@@ -1,34 +1,23 @@
-.content {
-  width: 100%;
-  padding: 2rem;
-
-  &__editable {
-    background-color: white;
-    width: 100%;
-    height: 250px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
-    color: black;
-    font-size: 2rem;
-    border-radius: 1rem;
-    -webkit-border-radius: 1rem;
-    -moz-border-radius: 1rem;
-    -ms-border-radius: 1rem;
-    -o-border-radius: 1rem;
-  }
-  &__title {
-    padding: 1rem;
-    color: white;
-  }
-}
 .toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid black;
+  margin-bottom: 1px;
+  background: black;
+  padding: 2rem;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  vertical-align: middle;
+  fill: $dark-yellow;
+
   &__plugin {
     border: none;
-    background-color: bisque;
+    background-color: black;
     cursor: pointer;
   }
 }
+
 .glyf-editor-bold {
   font-weight: bold;
 }
@@ -296,17 +285,6 @@ pre::-webkit-scrollbar-thumb {
 
 .debug-timetravel-button:hover {
   text-decoration: underline;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1px;
-  background: #fff;
-  padding: 4px;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  vertical-align: middle;
 }
 
 .toolbar button.toolbar-item {

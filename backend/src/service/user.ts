@@ -60,7 +60,7 @@ abstract class UserService {
     db: Db,
     auth: Lucia,
     session: Session | null,
-    user: Static<typeof userCreate>,
+    user: Static<typeof userCreate>
   ) {
     if (session) {
       auth.invalidateSession(session.id);
@@ -84,7 +84,7 @@ abstract class UserService {
     db: Db,
     auth: Lucia,
     session: Session | null,
-    credentials: Static<typeof userCredentials>,
+    credentials: Static<typeof userCredentials>
   ): Promise<Session> {
     if (session) {
       auth.invalidateSession(session.id);
@@ -94,7 +94,7 @@ abstract class UserService {
       where: or(
         eq(userTable.login, credentials.login),
         eq(userTable.email, credentials.login),
-        eq(userTable.phone, credentials.login),
+        eq(userTable.phone, credentials.login)
       ),
     });
     if (!user) {
@@ -103,7 +103,7 @@ abstract class UserService {
 
     const validPassword = await Bun.password.verify(
       credentials.password,
-      user.passwordHash,
+      user.passwordHash
     );
     if (!validPassword) {
       throw new MismatchDataError("credentials", ["/login", "/password"]);
@@ -145,7 +145,7 @@ abstract class UserService {
 
   static async update(
     db: Db,
-    user: Static<typeof userUpdate> & { id: number },
+    user: Static<typeof userUpdate> & { id: number }
   ) {
     await this.checkStudentOffice(db, user);
     await this.checkUserUniqueFields(db, user);
@@ -161,7 +161,7 @@ abstract class UserService {
 
   private static async checkUserUniqueFields(
     db: Db,
-    user: Static<typeof userUpdate> & { id?: number },
+    user: Static<typeof userUpdate> & { id?: number }
   ) {
     const orClauses = [
       eq(userTable.login, user.login),
@@ -202,14 +202,14 @@ abstract class UserService {
 
   private static async checkStudentOffice(
     db: Db,
-    user: Static<typeof userUpdate>,
+    user: Static<typeof userUpdate>
   ) {
     if (user.schoolEmail && user.studentOfficeId) {
       const schoolEmailDomain = user.schoolEmail.split("@")[1];
       const studentOffice = await db.query.studentOffice.findFirst({
         where: and(
           eq(studentOfficeTable.domain, schoolEmailDomain),
-          eq(studentOfficeTable.id, user.studentOfficeId),
+          eq(studentOfficeTable.id, user.studentOfficeId)
         ),
       });
       if (!studentOffice) {
@@ -235,22 +235,21 @@ export function userController() {
     .post(
       "/register",
       async ({ body, db, auth, session }) => {
-       
         await UserService.register(db, auth, session, body);
       },
       {
         body: userCreate,
-      },
+      }
     )
     .post(
       "/login",
       async ({ body, set, db, auth, session }) => {
         session = await UserService.login(db, auth, session, body);
-        set.headers["Set-Cookie"] = auth
-          .createSessionCookie(session.id)
-          .serialize();
+        let cookie = auth.createSessionCookie(session.id).serialize();
+        console.log(cookie);
+        set.headers["Set-Cookie"] = cookie;
       },
-      { body: userCredentials },
+      { body: userCredentials }
     )
     .guard(authGuard, (app) =>
       app
