@@ -1,36 +1,62 @@
 import { Portal, Select } from "@ark-ui/react";
-import Check from "@material-symbols/svg-400/outlined/check.svg?react";
+import ArrowaBack from "@material-symbols/svg-400/outlined/arrow_circle_left.svg?react";
 
 interface SelectListProps {
+  name: string;
   items: string[];
   listName?: string;
+  onSelect: (value: string) => void;
+  selectedValue: string;
 }
 
-export const SelectList = ({ items, listName }: SelectListProps) => {
+export const SelectList = ({
+  name,
+  items,
+  listName,
+  onSelect,
+  selectedValue,
+}: SelectListProps) => {
   return (
     <>
-      <Select.Root items={items} className="select">
-        <Select.Control className="select__container">
-          <Select.Trigger className="select__value">
-            <Select.ValueText placeholder={listName || "Select a Framework"} />
+      <Select.Root
+        name={name}
+        items={items}
+        className="select"
+        onValueChange={(detail) => onSelect(detail.value[0])}
+        value={[selectedValue]}
+      >
+        <Select.Label className="select__label title-m">{listName}</Select.Label>
+        <Select.Control className="select__control">
+          <Select.Trigger className="select__trigger">
+            <Select.ValueText
+              className="select__trigger__text text"
+              placeholder={listName || "Selec"}
+            />
+            <ArrowaBack
+              className="select__trigger__icon"
+              color="gray"
+              
+            />
           </Select.Trigger>
-          <Select.ClearTrigger className="select__clear">
+          <Select.ClearTrigger className="select__trigger__clear">
             Clear
           </Select.ClearTrigger>
         </Select.Control>
         <Portal>
           <Select.Positioner className="select__portal">
-            <Select.Content>
-              <Select.ItemGroup className="select__list">
-                {items.map((item: string) => (
+            <Select.Content className="select__portal__content">
+              <Select.ItemGroup className="select__portal__list">
+                {items.map((item) => (
                   <Select.Item
-                    className="select__list__item"
+                    className="select__portal__list__item"
                     key={item}
                     item={item}
                   >
-                    <Select.ItemText>{item} </Select.ItemText>
+                    <Select.ItemText className="select__portal__list__item__text">
+                      {item}
+                    </Select.ItemText>
                     <Select.ItemIndicator>
-                      <Check className="select__list__item__icon" />
+                      {/*<Check className="select__portal__list__item__icon" />*/}
                     </Select.ItemIndicator>
                   </Select.Item>
                 ))}

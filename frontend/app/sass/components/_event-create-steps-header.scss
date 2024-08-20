@@ -1,0 +1,13 @@
+.event-steps__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 10vh;
+    padding: 0rem 2rem;
+    box-shadow: 0 0.5rem 1rem rgba($color-black, 0.5);
+
+    &__title {
+        flex: 1;
+        text-align: center;
+      }
+}

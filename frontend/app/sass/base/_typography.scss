@@ -2,4 +2,82 @@ body {
   font-family: "Poppins", sans-serif;
   font-weight: 400;
   line-height: 1.7;
+}
 
+// ---------------------------------------------- typography ---------------------------------------------
+//text font
+.text {
+  font-size: 1.6rem;
+  font-weight: 500;
+
+  &--white {
+    color: white;
+  }
+
+  &--yellow {
+    color: $dark-yellow;
+  }
+
+  &--align-center {
+    text-align: center;
+  }
+
+  &--align-start {
+    text-align: start;
+  }
+
+  @include respond(tab-port) {
+    font-size: 1.6rem;
+  }
+}
+// --------------------------------------------- headings ---------------------------------------------
+
+// --------------------------------------------- big title ---------------------------------------------
+.title-xl {
+  font-size: 4rem;
+  font-weight: bold;
+
+  &--white {
+    color: white;
+  }
+
+  @include respond(tab-port) {
+    font-size: 3.5rem;
+  }
+}
+
+// --------------------------------------------- mid title ---------------------------------------------
+.title-l {
+  font-size: 3.2rem;
+
+  &--white {
+    color: white;
+  }
+
+  @include respond(tab-port) {
+    font-size: 3rem;
+  }
+  
+  // -------------------------- mid title with border at the bottom ---------------------------------------------
+  &--with-border {
+    border-bottom: 1px solid $color-gray-dark-1;
+    padding-bottom: 1rem;
+
+    @include respond(tab-port) {
+      border-bottom: 1px solid $color-gray-dark-3;
+    }
+  }
+}
+
+.title-m {
+  font-size: 2.4rem;
+  font-weight: bold;
+
+  &--white {
+    color: white;
+  }
+
+  @include respond(tab-port) {
+    font-size: 2.2rem;
+  }
+}

@@ -1,0 +1,15 @@
+.textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid $color-gray-dark-3;
+  border-radius: 8px;
+  font-size: 1.6rem;
+  resize: none;
+  transition: all 0.2s;
+  min-height: 10rem;
+  &:focus {
+    outline: none;
+    border-color: $dark-blue;
+  }
+}

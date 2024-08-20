@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 @import "abstracts/functions";
 @import "abstracts/mixins";
@@ -13,10 +13,9 @@
 
 @import "components/button";
 @import "components/card";
-@import "components/label";
 @import "components//searchBar";
 @import "components/checkbox";
-@import "components/arrow_back";
+@import "components/hero";
 
 @import "layouts/navigation";
 @import "layouts/description";
@@ -27,8 +26,12 @@
 @import "layouts/navigation";
 @import "components/form";
 @import "components/stars";
-@import "components/button";
-@import "components/ticket";
-@import "components/createPost";
-@import "components/toolbar";
-
+@import "components/categories";
+@import "components/events";
+@import "components/imageChoice";
+@import "components/event-create-steps-header";
+@import "components/textarea";
+@import "components/date-picker";
+@import "components/eventDetails";
+@import "pages/home";
+@import "pages/sign_up";

@@ -1,25 +1,37 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import React from "react";
 import { Field } from "@ark-ui/react";
+React.useLayoutEffect = React.useEffect;
 
+// Props interface
 interface InputProps {
   mode: "text" | "email" | "telephone" | "password";
   label: string;
   placeholder?: string;
-  value: boolean | null;
   className?: string;
+  goal?: "login" | "signup" | "contact" | "text";
   onValidationChange: (isValid: boolean) => void;
+  onInputChange: (value: string) => void;
+  value?: string;
 }
 
 export const Input = ({
   mode,
   label,
   placeholder,
-  value,
+  goal,
   onValidationChange,
+  onInputChange,
+  value,
 }: InputProps) => {
+  // State for input value
   const [inputValue, setInputValue] = useState("");
 
+  useEffect(() => {
+    setInputValue(value || "");
+  }, [value]);
 
+  // Validation regex for different modes
   const validateInput = (value: string) => {
     const validationRegex = {
       email: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
@@ -30,14 +42,16 @@ export const Input = ({
     return validationRegex[mode].test(value);
   };
 
+  // Handle input change
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setInputValue(value);
     const isValid = validateInput(value);
     onValidationChange(isValid);
+    onInputChange(value); // Call the onInputChange function
   };
 
-
+  // Determine the input type
   const inputType =
     mode === "password"
       ? "password"
@@ -47,6 +61,7 @@ export const Input = ({
       ? "tel"
       : "text";
 
+  // Error and success messages
   const errorMessage = {
     email: "Please enter a valid email address.",
     telephone: "Please enter a valid telephone number.",
@@ -63,14 +78,15 @@ export const Input = ({
 
   return (
     <Field.Root className="field">
-      <Field.Label className="field__label">{label}</Field.Label>
+      <Field.Label className="field__label title-m ">{label}</Field.Label>
       <Field.Input
         className={`field__input ${
-
-          value === null
+          inputValue === null ||
+          inputValue === undefined ||
+          inputValue === "" ||
+          goal === "login"
             ? ""
-            : value
-
+            : validateInput(inputValue)
             ? "field__input__success"
             : "field__input__error"
         }`}
@@ -80,17 +96,22 @@ export const Input = ({
         placeholder={placeholder}
         required
       />
-      {value !== null && !value && (
-        <Field.ErrorText className="field__error">
-          {errorMessage[mode]}
-        </Field.ErrorText>
-      )}
-      {value !== null && value && (
-        <Field.HelperText className="field__success">
-          {successMessage[mode]}
-        </Field.HelperText>
-      )}
-
+      {inputValue &&
+        inputValue !== "" &&
+        !validateInput(inputValue) &&
+        goal === "signup" && (
+          <Field.HelperText className="field__error">
+            {errorMessage[mode]}
+          </Field.HelperText>
+        )}
+      {inputValue &&
+        inputValue !== "" &&
+        validateInput(inputValue) &&
+        goal === "signup" && (
+          <Field.HelperText className="field__success">
+            {successMessage[mode]}
+          </Field.HelperText>
+        )}
     </Field.Root>
   );
 };
