@@ -151,7 +151,7 @@ abstract class UserService {
 
     // possible concurrency problem with the check above,
     // the probability is extremly low so we'll take the chance
-    await db.update(userTable).set(user);
+    await db.update(userTable).set(user).where(eq(userTable.id, user.id));
   }
 
   static async delete(db: Db, userId: number) {
