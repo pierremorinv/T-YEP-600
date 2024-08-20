@@ -13,6 +13,10 @@ import TreeViewPlugin from "../plugins/TreeViewPlugin";
 import ThemePlugin from "../plugins/ThemePlugin";
 import { $getRoot } from "lexical";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import { Input } from "../components/Input";
+import { useState } from "react";
+import axios from "axios";
+import Post from "../interfaces/post";
 
 function onError(error: Error): void {
   console.error(error);
@@ -25,7 +29,7 @@ function LogContentPlugin({ onSend }: { onSend: (content: string) => void }) {
     editor.update(() => {
       const root = $getRoot();
       const content = root.getTextContent();
-      onSend(content); // Invoke the callback to send content
+      onSend(content);
     });
   };
 
@@ -37,16 +41,40 @@ function LogContentPlugin({ onSend }: { onSend: (content: string) => void }) {
 }
 
 export default function CreatePost(): JSX.Element {
-  const handleSend = (content: string) => {
-    console.log("Content to send:", content);
+  const [inputValue, setInputValue] = useState("");
+  const [isValid, setIsValid] = useState(false);
+  const [, setEditorContent] = useState("");
 
-    fetch("/api/sendContent", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ content }),
-    });
+  const handleValidationChange = (isValid: boolean) => {
+    setIsValid(isValid);
+  };
+
+  const handleInputChange = (value: string) => {
+    setInputValue(value);
+  };
+
+  const handleSend = (content: string) => {
+    setEditorContent(content);
+
+    if (!isValid) {
+      alert("Please enter a valid title.");
+      return;
+    }
+
+    const postData: Partial<Post> = {
+      title: inputValue,
+      content: content,
+    };
+
+    console.log("Post data:", postData);
+    axios
+      .post("http://localhost:3000/posts", postData)
+      .then((response) => {
+        console.log("Post created successfully:", response.data);
+      })
+      .catch((error) => {
+        console.error("Error creating post:", error);
+      });
   };
 
   const initialConfig: InitialConfigType = {
@@ -58,23 +86,33 @@ export default function CreatePost(): JSX.Element {
 
   return (
     <div className="editor">
-      <LexicalComposer initialConfig={initialConfig}>
-        <ToolbarPlugin />
-        <div className="editor__inner">
-          <RichTextPlugin
-            contentEditable={<ContentEditable className="editor__input" />}
-            placeholder={
-              <div className="editor__placeholder">Enter some text..</div>
-            }
-            ErrorBoundary={LexicalErrorBoundary}
-          />
-          <HistoryPlugin />
-          <TabIndentationPlugin />
-          <ClearEditorPlugin />
-          <TreeViewPlugin />
-          <LogContentPlugin onSend={handleSend} /> {/* Pass the handler */}
-        </div>
-      </LexicalComposer>
+      <Input
+        mode="text"
+        label="Post Title"
+        placeholder="Enter the title of your post"
+        onValidationChange={handleValidationChange}
+        onInputChange={handleInputChange}
+        value={inputValue}
+      />
+      <div className="editor">
+        <LexicalComposer initialConfig={initialConfig}>
+          <ToolbarPlugin />
+          <div className="editor__inner">
+            <RichTextPlugin
+              contentEditable={<ContentEditable className="editor__input" />}
+              placeholder={
+                <div className="editor__placeholder">Enter some text..</div>
+              }
+              ErrorBoundary={LexicalErrorBoundary}
+            />
+            <HistoryPlugin />
+            <TabIndentationPlugin />
+            <ClearEditorPlugin />
+            <TreeViewPlugin />
+            <LogContentPlugin onSend={handleSend} /> {/* Pass the handler */}
+          </div>
+        </LexicalComposer>
+      </div>
     </div>
   );
 }
