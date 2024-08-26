@@ -64,6 +64,7 @@ export default function CreatePost(): JSX.Element {
     const postData: Partial<Post> = {
       title: inputValue,
       content: content,
+      studentOffice: 1,
     };
 
     console.log("Post data:", postData);
