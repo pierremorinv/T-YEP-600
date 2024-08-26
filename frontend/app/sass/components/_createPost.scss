@@ -1,21 +1,26 @@
 .content {
   position: relative;
   width: 100%;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   &__title {
+    background-color: black;
     padding: 1rem;
-    color: black;
+    color: $dark-yellow;
     text-align: center;
+    border-radius: 1rem;
+    -webkit-border-radius: 1rem;
+    -moz-border-radius: 1rem;
+    -ms-border-radius: 1rem;
+    -o-border-radius: 1rem;
   }
 }
-
 .editor {
-  border: 1px solid black;
-  padding: 1rem;
+  background-color: $dark-blue;
+  padding: 2rem;
   margin: 20px auto;
   border-radius: 2px;
   max-width: 800px;
@@ -24,9 +29,11 @@
   line-height: 20px;
   font-weight: 400;
   text-align: left;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-
+  border-radius: 1rem;
+  -webkit-border-radius: 1rem;
+  -moz-border-radius: 1rem;
+  -ms-border-radius: 1rem;
+  -o-border-radius: 1rem;
   &__placeholder {
     font-size: 1.2rem;
     color: grey;
@@ -34,12 +41,10 @@
     top: 0px;
     left: 5px;
   }
-
   &__inner {
     background: #fff;
     position: relative;
   }
-
   &__input {
     min-height: 150px;
     resize: none;
@@ -50,5 +55,22 @@
     outline: 0;
     padding: 15px 10px;
     caret-color: #444;
+  }
+  &__btn {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    background-color: black;
+  }
+}
+.field__label {
+  color: $dark-yellow;
+  margin: 1rem;
+}
+.pool {
+  &__title {
+    margin: 1rem;
+    color: $dark-yellow;
+    font-size: 1.5rem;
   }
 }
