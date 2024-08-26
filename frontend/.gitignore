@@ -5,5 +5,7 @@ local_modules
 /build
 .env
 
+./frontend/app/sass/main.css.map
+
 
 frontend/app/sass/main.css.map

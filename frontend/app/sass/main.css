@@ -1456,20 +1456,27 @@ body {
 .content {
   position: relative;
   width: 100%;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 .content__title {
+  background-color: black;
   padding: 1rem;
-  color: black;
+  color: #ffc300;
   text-align: center;
+  border-radius: 1rem;
+  -webkit-border-radius: 1rem;
+  -moz-border-radius: 1rem;
+  -ms-border-radius: 1rem;
+  -o-border-radius: 1rem;
 }
 
 .editor {
-  border: 1px solid black;
-  padding: 1rem;
+  background-color: #001d3d;
+  padding: 2rem;
   margin: 20px auto;
   border-radius: 2px;
   max-width: 800px;
@@ -1478,8 +1485,11 @@ body {
   line-height: 20px;
   font-weight: 400;
   text-align: left;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  border-radius: 1rem;
+  -webkit-border-radius: 1rem;
+  -moz-border-radius: 1rem;
+  -ms-border-radius: 1rem;
+  -o-border-radius: 1rem;
 }
 .editor__placeholder {
   font-size: 1.2rem;
@@ -1502,6 +1512,23 @@ body {
   outline: 0;
   padding: 15px 10px;
   caret-color: #444;
+}
+.editor__btn {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background-color: black;
+}
+
+.field__label {
+  color: #ffc300;
+  margin: 1rem;
+}
+
+.pool__title {
+  margin: 1rem;
+  color: #ffc300;
+  font-size: 1.5rem;
 }
 
 .toolbar {

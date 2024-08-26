@@ -34,7 +34,7 @@ function LogContentPlugin({ onSend }: { onSend: (content: string) => void }) {
   };
 
   return (
-    <button onClick={getContent} className="send-button">
+    <button onClick={getContent} className="btn">
       Envoyer
     </button>
   );
@@ -43,6 +43,9 @@ function LogContentPlugin({ onSend }: { onSend: (content: string) => void }) {
 export default function CreatePost(): JSX.Element {
   const [inputValue, setInputValue] = useState("");
   const [isValid, setIsValid] = useState(false);
+  const [isPoolEnabled, setIsPoolEnabled] = useState(false);
+  const [option1, setOption1] = useState("");
+  const [option2, setOption2] = useState("");
   const [, setEditorContent] = useState("");
 
   const handleValidationChange = (isValid: boolean) => {
@@ -51,6 +54,14 @@ export default function CreatePost(): JSX.Element {
 
   const handleInputChange = (value: string) => {
     setInputValue(value);
+  };
+
+  const handleOption1Change = (value: string) => {
+    setOption1(value);
+  };
+
+  const handleOption2Change = (value: string) => {
+    setOption2(value);
   };
 
   const handleSend = (content: string) => {
@@ -64,8 +75,11 @@ export default function CreatePost(): JSX.Element {
     const postData: Partial<Post> = {
       title: inputValue,
       content: content,
-      studentOffice: 1,
     };
+
+    if (isPoolEnabled) {
+      postData.poolOptions = [option1, option2];
+    }
 
     console.log("Post data:", postData);
     axios
@@ -95,6 +109,39 @@ export default function CreatePost(): JSX.Element {
         onInputChange={handleInputChange}
         value={inputValue}
       />
+
+      <div className="pool">
+        <div className="pool__title">
+          <h3>
+            Do you want to create a pool?{" "}
+            <input
+              type="checkbox"
+              checked={isPoolEnabled}
+              onChange={() => setIsPoolEnabled(!isPoolEnabled)}
+            />
+          </h3>
+        </div>
+        {isPoolEnabled && (
+          <div className="pool__content">
+            <Input
+              mode="text"
+              label="Option 1"
+              placeholder="Enter the title of option 1"
+              onValidationChange={handleValidationChange}
+              onInputChange={handleOption1Change}
+              value={option1}
+            />
+            <Input
+              mode="text"
+              label="Option 2"
+              placeholder="Enter the title of option 2"
+              onValidationChange={handleValidationChange}
+              onInputChange={handleOption2Change}
+              value={option2}
+            />
+          </div>
+        )}
+      </div>
       <div className="editor">
         <LexicalComposer initialConfig={initialConfig}>
           <ToolbarPlugin />
@@ -110,7 +157,9 @@ export default function CreatePost(): JSX.Element {
             <TabIndentationPlugin />
             <ClearEditorPlugin />
             <TreeViewPlugin />
-            <LogContentPlugin onSend={handleSend} /> {/* Pass the handler */}
+            <div className="editor__btn">
+              <LogContentPlugin onSend={handleSend} />{" "}
+            </div>
           </div>
         </LexicalComposer>
       </div>

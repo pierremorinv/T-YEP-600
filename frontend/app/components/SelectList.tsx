@@ -25,18 +25,16 @@ export const SelectList = ({
         onValueChange={(detail) => onSelect(detail.value[0])}
         value={[selectedValue]}
       >
-        <Select.Label className="select__label title-m">{listName}</Select.Label>
+        <Select.Label className="select__label title-m">
+          {listName}
+        </Select.Label>
         <Select.Control className="select__control">
           <Select.Trigger className="select__trigger">
             <Select.ValueText
               className="select__trigger__text text"
               placeholder={listName || "Selec"}
             />
-            <ArrowaBack
-              className="select__trigger__icon"
-              color="gray"
-              
-            />
+            <ArrowaBack className="select__trigger__icon" color="gray" />
           </Select.Trigger>
           <Select.ClearTrigger className="select__trigger__clear">
             Clear
