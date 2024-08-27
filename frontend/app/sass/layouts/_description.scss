@@ -1,7 +1,7 @@
 .event {
   &__header {
-    background-color: $dark-blue;
     &__content {
+      background-color: $dark-blue;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -16,6 +16,7 @@
     }
   }
   &__section {
+    width: 100%;
     flex-wrap: wrap;
     margin: 2%;
     padding: 0%;
@@ -25,7 +26,7 @@
     -moz-border-radius: 1rem;
     -ms-border-radius: 1rem;
     -o-border-radius: 1rem;
-    &__container {
+    &__banner {
       width: 100%;
       margin: 0%;
       &__image {
@@ -38,9 +39,16 @@
         -ms-border-radius: 1rem;
         -o-border-radius: 1rem;
       }
+    }
+    &__container {
+      width: 100%;
+      margin: 0%;
+      display: flex;
+      justify-content: center;
       &__content {
+        background-color: $dark-blue;
         text-align: center;
-        width: 100%;
+        width: 50%;
         color: $dark-yellow;
         text-align: left;
         -webkit-border-radius: 1rem;
@@ -134,10 +142,9 @@
             padding-bottom: 2%;
           }
           &__div__button {
-            float: right;
-            justify-content: end;
-            width: 33%;
-            padding: 1%;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
           }
         }
       }
