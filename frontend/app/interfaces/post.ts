@@ -1,5 +1,5 @@
 export default interface Post {
   title: string;
   content: string;
-  poolOptions?: string[];
+  pollOptions?: string[] | null;
 }

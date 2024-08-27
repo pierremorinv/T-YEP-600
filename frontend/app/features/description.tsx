@@ -7,7 +7,7 @@ import CalendarMonth from "@material-symbols/svg-400/outlined/calendar_month.svg
 import Schedule from "@material-symbols/svg-400/outlined/schedule.svg?react";
 import LocationOn from "@material-symbols/svg-400/outlined/location_on.svg?react";
 
-export default function description() {
+export default function Description() {
   interface Event {
     title: string;
     date: string;
@@ -17,6 +17,7 @@ export default function description() {
     founder?: string;
     description?: string;
   }
+
   const event: Event = {
     title: "My first Event",
     date: "Wednesday, 6 Dec 2024",
@@ -25,7 +26,7 @@ export default function description() {
     image: "../../public/bde.jpg",
     founder: "Dider Deschamps",
     description:
-      "Lorem ipsum dolor sit amet,consectetur adipiscing elit. nec ultricies odio purus sed ex.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. nec ultricies odio purus sed ex.",
   };
 
   const btnText = "Buy Ticket";
@@ -43,64 +44,60 @@ export default function description() {
           </div>
         </h1>
       </header>
-
       <section className="event__section">
-        <div className="event__section__container">
+        <div className="event__section__banner">
           <img
-            className="event__section__container__image"
+            className="event__section__banner__image"
             src={event.image}
             alt="description"
           />
         </div>
-        <div className="event__section__container__content">
-          <div className="event__section__container__content__title">
-            <h2> {event.title}</h2>
-          </div>
 
-          <div className="event__section__container__content__date">
-            <h3>Date and Time</h3>
-            <p>
-              <CalendarMonth className="icon" />
-              {event.date}
-            </p>
-          </div>
-          <div className="event__section__container__content__duration">
-            <p>
-              <Schedule className="icon" />
-              {event.duration}
-            </p>
-          </div>
-          <div className="event__section__container__content__duration">
-            <p>
-              <Schedule className="icon" />
-              <a href="/event"> + Add To Calendar</a>
-            </p>
-          </div>
-          <div className="event__section__container__content__location">
-            <h3>Location</h3>
-            <p>
-              <LocationOn className="icon" />
-              {event.location}
-            </p>
-          </div>
-          <div className="event__section__container__content__founder">
-            <h3>Hosted By</h3>
-            <p>{event.founder}</p>
-          </div>
-          <div className="event__section__container__content__description">
-            <h3>Event description</h3>
-            <p>{event.description}</p>
-          </div>
-        </div>
-        <div className="event__section__container__content">
-          <div className="event__section__container__content__div__button">
-            <a href="/ticketBooking">
-              <Button
-                className={"__small"}
-                text={btnText}
-                // Icon={ConfirmationNumber}
-              />
-            </a>
+        <div className="event__section__container">
+          <div className="event__section__container__content">
+            <div className="event__section__container__content__title">
+              <h2>{event.title}</h2>
+            </div>
+
+            <div className="event__section__container__content__date">
+              <h3>Date and Time</h3>
+              <p>
+                <CalendarMonth className="icon" />
+                {event.date}
+              </p>
+            </div>
+
+            <div className="event__section__container__content__duration">
+              <p>
+                <Schedule className="icon" />
+                {event.duration}
+              </p>
+            </div>
+
+            <div className="event__section__container__content__location">
+              <h3>Location</h3>
+              <p>
+                <LocationOn className="icon" />
+                {event.location}
+              </p>
+            </div>
+
+            <div className="event__section__container__content__founder">
+              <h3>Hosted By</h3>
+              <p>{event.founder}</p>
+            </div>
+
+            <div className="event__section__container__content__description">
+              <h3>Event description</h3>
+              <p>{event.description}</p>
+            </div>
+            <div className="event__section__container__content__button">
+              <span className="event__section__container__content__div__button">
+                <a href="/ticketBooking">
+                  <Button className={"__small"} text={btnText} />
+                </a>
+              </span>
+            </div>
           </div>
         </div>
       </section>

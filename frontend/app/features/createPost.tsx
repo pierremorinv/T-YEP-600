@@ -68,27 +68,47 @@ export default function CreatePost(): JSX.Element {
     setEditorContent(content);
 
     if (!isValid) {
-      alert("Please enter a valid title.");
+      alert("Veuillez entrer un titre valide.");
       return;
     }
 
-    const postData: Partial<Post> = {
-      title: inputValue,
-      content: content,
-    };
-
-    if (isPoolEnabled) {
-      postData.poolOptions = [option1, option2];
+    if (!content.trim()) {
+      alert("Veuillez entrer un contenu valide.");
+      return;
     }
 
-    console.log("Post data:", postData);
+    const postData: Post = {
+      title: inputValue,
+      content: content,
+      pollOptions: isPoolEnabled ? [option1, option2] : null,
+    };
+
+    if (isPoolEnabled && (!option1.trim() || !option2.trim())) {
+      alert("Veuillez entrer des options de sondage valides.");
+      return;
+    }
+
+    console.log("Données du post :", postData);
     axios
-      .post("http://localhost:3000/posts", postData)
+      .post("http://localhost:3000/posts", postData, {
+        headers: { "Content-Type": "application/json" },
+      })
       .then((response) => {
-        console.log("Post created successfully:", response.data);
+        console.log("Post créé avec succès :", response.data);
       })
       .catch((error) => {
-        console.error("Error creating post:", error);
+        console.error("Erreur lors de la création du post :", error);
+        if (axios.isAxiosError(error)) {
+          if (error.response?.status === 422) {
+            alert(
+              "Erreur de validation. Veuillez vérifier les données envoyées."
+            );
+          } else {
+            alert("Une erreur inattendue s'est produite. Veuillez réessayer.");
+          }
+        } else {
+          alert("Une erreur inattendue s'est produite. Veuillez réessayer.");
+        }
       });
   };
 
@@ -103,8 +123,8 @@ export default function CreatePost(): JSX.Element {
     <div className="editor">
       <Input
         mode="text"
-        label="Post Title"
-        placeholder="Enter the title of your post"
+        label="Titre du post"
+        placeholder="Entrez le titre de votre post"
         onValidationChange={handleValidationChange}
         onInputChange={handleInputChange}
         value={inputValue}
@@ -113,7 +133,7 @@ export default function CreatePost(): JSX.Element {
       <div className="pool">
         <div className="pool__title">
           <h3>
-            Do you want to create a pool?{" "}
+            Voulez-vous créer un sondage ?{" "}
             <input
               type="checkbox"
               checked={isPoolEnabled}
@@ -126,7 +146,7 @@ export default function CreatePost(): JSX.Element {
             <Input
               mode="text"
               label="Option 1"
-              placeholder="Enter the title of option 1"
+              placeholder="Entrez le titre de l'option 1"
               onValidationChange={handleValidationChange}
               onInputChange={handleOption1Change}
               value={option1}
@@ -134,7 +154,7 @@ export default function CreatePost(): JSX.Element {
             <Input
               mode="text"
               label="Option 2"
-              placeholder="Enter the title of option 2"
+              placeholder="Entrez le titre de l'option 2"
               onValidationChange={handleValidationChange}
               onInputChange={handleOption2Change}
               value={option2}
@@ -149,7 +169,7 @@ export default function CreatePost(): JSX.Element {
             <RichTextPlugin
               contentEditable={<ContentEditable className="editor__input" />}
               placeholder={
-                <div className="editor__placeholder">Enter some text..</div>
+                <div className="editor__placeholder">Entrez du texte..</div>
               }
               ErrorBoundary={LexicalErrorBoundary}
             />
