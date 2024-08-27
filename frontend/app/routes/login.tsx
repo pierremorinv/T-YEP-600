@@ -1,10 +1,14 @@
 import { useState, FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import { Input } from "../components/Input";
 import "../sass/main.css";
 import axios from "axios";
+import { useAuth } from "~/context/AuthContext";
 
 export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate(); // Initialize useNavigate for redirection
+
   const [loginData, setLoginData] = useState({
     login: "",
     password: "",
@@ -17,7 +21,6 @@ export default function Login() {
 
   const [generalError, setGeneralError] = useState<string | null>(null);
 
-  // Handle form submission
   const handleLogin = async (event: FormEvent) => {
     event.preventDefault();
 
@@ -51,14 +54,15 @@ export default function Login() {
           },
           {
             headers: { "Content-Type": "application/json" },
-          },
-          
+          }
         );
-        console.error(response);
 
         if (response.status === 200) {
           console.log("Login successful!");
-          // Redirect to home or another page
+          login({ isConnected: true }); // Set the user as logged in
+
+          // Redirect to the home page or the page the user was trying to access
+          navigate("/homePage", { replace: true }); // Use navigate to redirect to the home page
         } else {
           setGeneralError("Login failed. Please try again.");
         }
@@ -68,7 +72,6 @@ export default function Login() {
           if (error.response?.status === 401) {
             setGeneralError("Incorrect login or password. Please try again.");
           } else {
-            
             setGeneralError("An unexpected error occurred. Please try again.");
           }
         } else {
@@ -78,7 +81,6 @@ export default function Login() {
     }
   };
 
-  // Handle input changes
   const handleInputChange = (field: "login" | "password", value: string) => {
     setLoginData((prevState) => ({
       ...prevState,
@@ -94,8 +96,7 @@ export default function Login() {
         </div>
         <div className="form__background__text">
           <h1 className="title-xl title-xl--white">
-            Discover tailored events. Sign up for personalized recommendations
-            today!
+            Discover tailored events. Sign up for personalized recommendations today!
           </h1>
         </div>
       </div>

@@ -20,6 +20,11 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles, children }) => {
     return <Navigate to="/" />;
   }
 
+  /*if (roles && !roles.includes(user.role)) {
+    return <Navigate to="/" />;
+  }*/
+  console.log("ProtectedRoute: user found");
+  console.log("ProtectedRoute: ", user);
   return <>{children}</>;
 };
 

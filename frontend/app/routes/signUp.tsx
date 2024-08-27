@@ -45,18 +45,21 @@ export default function SignUp() {
 
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [generalError, setGeneralError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   // Validation handler
   const validateInputs = async (event: FormEvent) => {
     event.preventDefault();
+
+    if (submitting) return; // Prevent multiple submissions
+    setSubmitting(true);
 
     let newErrors: Partial<FormData> = {};
 
     // Validate each field
     if (!formData.login) newErrors.login = "Login is required";
     if (!formData.email) newErrors.email = "Email is required";
-    if (!formData.telephone)
-      newErrors.telephone = "Telephone number is required";
+    if (!formData.telephone) newErrors.telephone = "Telephone number is required";
     if (!formData.firstName) newErrors.firstName = "First name is required";
     if (!formData.lastName) newErrors.lastName = "Last name is required";
     if (!formData.password) newErrors.password = "Password is required";
@@ -75,53 +78,33 @@ export default function SignUp() {
       };
 
       try {
-        const response = await axios.post(
-          "http://localhost:3000/users/register",
-          data,
-          {
-            headers: { "Content-Type": "application/json"  },
-            
-          }
-        );
-
-        if (response.status === 200) {
-
+        const response = await fetch("http://localhost:3000/users/register", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        console.log('response', response);
+      
+        if (response.ok) {
           console.log("Registration successful!");
           // Redirect to login or home page
+        } else if (response.status === 409) {
+          console.log("User already exists.");
+          setGeneralError("User already exists. Please use different credentials.");
         } else {
           setGeneralError("Registration failed. Please try again.");
         }
       } catch (error) {
-        if (axios.isAxiosError(error)) {
-          console.error("Axios error:", error);
-          if (error.response?.status === 400) {
-            setGeneralError(
-              "Bad Request. Please check the data you've provided."
-            );
-          } else if (error.response?.status === 409) {
-            setGeneralError("This email or login is already in use.");
-          } 
-          else if (error.response?.status === 422) {
-            setGeneralError("Invalid data. Please check the information you've provided.\nThe telephone number must:\n- Be 9 digits long\n- Start with the country code (e.g., +33 for France).");
-          }
-          
-          else {
-            setGeneralError("An unexpected error occurred. Please try again.");
-          }
-          console.error("Axios error:", error.response?.data);
-        } else {
-          setGeneralError("An unexpected error occurred. Please try again.");
-          console.error("An unexpected error occurred:", error);
-        }
+        setGeneralError("User already exists. Please use different credentials.");
+
       }
     }
+
+    setSubmitting(false); // Allow submission again
   };
 
   // Handle validation changes
-  const handleValidationChange = (
-    field: keyof InputStatus,
-    isValid: boolean
-  ) => {
+  const handleValidationChange = (field: keyof InputStatus, isValid: boolean) => {
     setInputStatus((prevState) => ({
       ...prevState,
       [field]: isValid,
@@ -144,8 +127,7 @@ export default function SignUp() {
         </div>
         <div className="form__background__text">
           <h1 className="title-xl title">
-            Discover tailored events. Sign up for personalized recommendations
-            today!
+            Discover tailored events. Sign up for personalized recommendations today!
           </h1>
         </div>
       </div>
@@ -160,9 +142,7 @@ export default function SignUp() {
           label="Login"
           placeholder="Enter Your Login"
           goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("login", isValid)
-          }
+          onValidationChange={(isValid) => handleValidationChange("login", isValid)}
           onInputChange={(value) => handleInputChange("login", value)}
         />
         {errors.login && <p className="error">{errors.login}</p>}
@@ -172,9 +152,7 @@ export default function SignUp() {
           label="Email Address"
           placeholder="Enter Your Email"
           goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("email", isValid)
-          }
+          onValidationChange={(isValid) => handleValidationChange("email", isValid)}
           onInputChange={(value) => handleInputChange("email", value)}
         />
         {errors.email && <p className="error">{errors.email}</p>}
@@ -184,9 +162,7 @@ export default function SignUp() {
           label="Telephone"
           placeholder="Enter Your Telephone"
           goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("telephone", isValid)
-          }
+          onValidationChange={(isValid) => handleValidationChange("telephone", isValid)}
           onInputChange={(value) => handleInputChange("telephone", value)}
         />
         {errors.telephone && <p className="error">{errors.telephone}</p>}
@@ -196,9 +172,7 @@ export default function SignUp() {
           label="First Name"
           placeholder="Enter Your First Name"
           goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("firstName", isValid)
-          }
+          onValidationChange={(isValid) => handleValidationChange("firstName", isValid)}
           onInputChange={(value) => handleInputChange("firstName", value)}
         />
         {errors.firstName && <p className="error">{errors.firstName}</p>}
@@ -208,9 +182,7 @@ export default function SignUp() {
           label="Last Name"
           placeholder="Enter Your Last Name"
           goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("lastName", isValid)
-          }
+          onValidationChange={(isValid) => handleValidationChange("lastName", isValid)}
           onInputChange={(value) => handleInputChange("lastName", value)}
         />
         {errors.lastName && <p className="error">{errors.lastName}</p>}
@@ -220,9 +192,7 @@ export default function SignUp() {
           label="Password"
           placeholder="Enter Your Password"
           goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("password", isValid)
-          }
+          onValidationChange={(isValid) => handleValidationChange("password", isValid)}
           onInputChange={(value) => handleInputChange("password", value)}
         />
         {errors.password && <p className="error">{errors.password}</p>}
