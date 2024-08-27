@@ -12,7 +12,7 @@ import { Link } from "@remix-run/react";
 const NavigationBar = () => {
   const [active, setActive] = useState(0);
 
-  const handleSetActive = (index : number) => {
+  const handleSetActive = (index: number) => {
     setActive(index);
   };
 
@@ -43,7 +43,7 @@ const NavigationBar = () => {
                 onClick={() => handleSetActive(1)}
               >
                 <Event className="navigation__mobile__icon" />
-                <span className="navigation__mobile__text">About</span>
+                <span className="navigation__mobile__text">Events</span>
               </a>
             </li>
             <li className="navigation__mobile__item">
@@ -55,7 +55,7 @@ const NavigationBar = () => {
                 onClick={() => handleSetActive(2)}
               >
                 <Add className="navigation__mobile__icon" />
-                <span className="navigation__mobile__text">Contact</span>
+                <span className="navigation__mobile__text">About</span>
               </a>
             </li>
             <li className="navigation__mobile__item">
@@ -67,7 +67,7 @@ const NavigationBar = () => {
                 onClick={() => handleSetActive(3)}
               >
                 <Forum className="navigation__mobile__icon" />
-                <span className="navigation__mobile__text">Forum</span>
+                <span className="navigation__mobile__text">Contact</span>
               </a>
             </li>
             <li className="navigation__mobile__item">
@@ -141,34 +141,20 @@ const NavigationBar = () => {
           </ul>
         </nav>
 
-        {active === 0 ? (
-          <div className="navigation__desktop__user">
-            <a href="/login" className="navigation__desktop__link">
-              <span className="navigation__desktop__text">Login</span>
-            </a>
-            <a
-              href="/signUp"
-              className="navigation__desktop__btn btn btn--yellow"
-            >
-              <span className="navigation__desktop__text">Register</span>
-            </a>
-          </div>
-        ) : (
-          <div className="navigation__desktop__user">
-            <a href="/tickets" className="navigation__desktop__link">
-              <Ticket className="navigation__desktop__icon" />
-              <p className="navigation__desktop__text">Tickets</p>
-            </a>
-            <a href="/interested" className="navigation__desktop__link">
-              <Star className="navigation__desktop__icon" />
-              <p className="navigation__desktop__text">Interested</p>
-            </a>
-            <a href="/profile" className="navigation__desktop__link">
-              <Profile className="navigation__desktop__icon" />
-              <p className="navigation__desktop__text">Profile</p>
-            </a>
-          </div>
-        )}
+        <div className="navigation__desktop__user">
+          <a href="/tickets" className="navigation__desktop__link">
+            <Ticket className="navigation__desktop__icon" />
+            <p className="navigation__desktop__text">Tickets</p>
+          </a>
+          <a href="/interested" className="navigation__desktop__link">
+            <Star className="navigation__desktop__icon" />
+            <p className="navigation__desktop__text">Interested</p>
+          </a>
+          <a href="/profile" className="navigation__desktop__link">
+            <Profile className="navigation__desktop__icon" />
+            <p className="navigation__desktop__text">Profile</p>
+          </a>
+        </div>
       </div>
     </section>
   );

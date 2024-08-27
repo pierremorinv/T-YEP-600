@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import { EventProvider } from "./feautres/createEvent/context/event-context-provider";
+import { AuthProvider } from "./context/AuthContext";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,8 +28,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <EventProvider>
-      <Outlet />
-    </EventProvider>
+    <AuthProvider>
+      <EventProvider>
+        <Outlet />
+      </EventProvider>
+    </AuthProvider>
   );
 }

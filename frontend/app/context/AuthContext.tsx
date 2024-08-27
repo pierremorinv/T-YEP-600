@@ -7,9 +7,10 @@ interface AuthContextType {
 }
 
 interface UserType {
-  username : string,
-  password : string,
-  role:string
+  //username : string,
+  //password : string,
+  //role:string
+  isConnected: boolean;
 }
 
 interface AuthProviderProps {
@@ -42,7 +43,7 @@ export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
 
   if (context === undefined) {
-    throw new Error("sda");
+    throw new Error("Erreur d'utilisation du contexte AuthContext");
   }
 
   return context;
