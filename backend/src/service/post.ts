@@ -5,6 +5,7 @@ import { post as postTable } from "../schema";
 import { desc, eq, and, isNotNull, gte } from "drizzle-orm";
 import { Config, config } from "../config";
 import { User } from "lucia";
+import { Pagination, parsePaginatedResult } from "../utils/pagination";
 
 const postUpdate = t.Object({
   title: t.String({ minLength: 1, maxLength: 255 }),
@@ -26,7 +27,6 @@ const postDelete = t.Object({
 
 abstract class PostService {
   static async getPosts(config: Config, db: Db, user: User, cursor?: number) {
-    const paginationSize = Number(config.PAGINATION_SIZE);
     const whereClauses = [eq(postTable.studentOfficeId, user.studentOfficeId)];
     if (cursor) {
       whereClauses.push(gte(postTable.id, cursor));
@@ -42,19 +42,12 @@ abstract class PostService {
         },
       },
       where: and(...whereClauses),
-      limit: paginationSize + 1,
+      limit: config.PAGINATION_SIZE + 1,
       orderBy: [desc(postTable.createdOn)],
     });
 
-    if (posts.length === 0) {
-      return { posts: [], pagination: { hasNextPage: false } };
-    }
-    const hasNextPage = posts.length > paginationSize;
-    const pagination = {
-      hasNextPage,
-      nextCursor: hasNextPage ? posts[0].id : undefined,
-    };
-    posts = pagination.hasNextPage ? posts.slice(1) : posts;
+    let pagination: Pagination;
+    ({ data: posts, pagination } = parsePaginatedResult(config, posts));
 
     type ParsedPost = Omit<(typeof posts)[0], "votes"> & {
       votes?: number[];
