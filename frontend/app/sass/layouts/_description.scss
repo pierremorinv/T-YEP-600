@@ -123,23 +123,72 @@
           padding: 1%;
           fill: $dark-yellow;
           &__title {
-            padding: 0%;
             padding-bottom: 2%;
+            padding: 0%;
           }
           &__description {
-            padding: 0%;
+            margin-bottom: 1rem;
+            border: 1px solid white;
+            background-color: white;
+            border-radius: 2rem;
+            -webkit-border-radius: 2rem;
+            -moz-border-radius: 2rem;
+            -ms-border-radius: 2rem;
+            -o-border-radius: 2rem;
+            color: black;
+            padding-left: 1rem;
           }
           &__duration {
+            margin-bottom: 1rem;
+            border: 1px solid white;
+            background-color: white;
+            border-radius: 2rem;
+            -webkit-border-radius: 2rem;
+            -moz-border-radius: 2rem;
+            -ms-border-radius: 2rem;
+            -o-border-radius: 2rem;
+            color: black;
             padding-bottom: 2%;
+            padding-left: 1rem;
           }
           &__founder {
+            margin-bottom: 1rem;
+            border: 1px solid white;
+            background-color: white;
+            border-radius: 2rem;
+            -webkit-border-radius: 2rem;
+            -moz-border-radius: 2rem;
+            -ms-border-radius: 2rem;
+            -o-border-radius: 2rem;
+            color: black;
             padding-bottom: 5%;
+            padding-left: 1rem;
           }
           &__location {
+            margin-bottom: 1rem;
+            border: 1px solid white;
+            background-color: white;
+            border-radius: 2rem;
+            -webkit-border-radius: 2rem;
+            -moz-border-radius: 2rem;
+            -ms-border-radius: 2rem;
+            -o-border-radius: 2rem;
+            color: black;
             padding-bottom: 2%;
+            padding-left: 1rem;
           }
           &__date {
+            margin-bottom: 1rem;
+            border: 1px solid white;
+            background-color: white;
+            border-radius: 2rem;
+            -webkit-border-radius: 2rem;
+            -moz-border-radius: 2rem;
+            -ms-border-radius: 2rem;
+            -o-border-radius: 2rem;
+            color: black;
             padding-bottom: 2%;
+            padding-left: 1rem;
           }
           &__div__button {
             display: flex;
