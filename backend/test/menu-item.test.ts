@@ -47,10 +47,10 @@ describe("Elysia", () => {
 
   it("update a menu item", async () => {
     menuItems[0].price = "1";
-    let { id, studentOfficeId, ...newMenuItem } = menuItems[0];
-    const { data, error } = await api["menu-items"]({
-      id: id,
-    }).put(newMenuItem, { headers: sessionHeaders });
+    let { studentOfficeId, ...newMenuItem } = menuItems[0];
+    const { data, error } = await api["menu-items"].put(newMenuItem, {
+      headers: sessionHeaders,
+    });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });

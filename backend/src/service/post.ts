@@ -7,17 +7,22 @@ import { Config, config } from "../config";
 import { User } from "lucia";
 import { Pagination, parsePaginatedResult } from "../utils/pagination";
 
-const postUpdate = t.Object({
-  title: t.String({ minLength: 1, maxLength: 255 }),
+const postBase = t.Object({
+  title: t.String({ minLength: 1, maxLength: 64 }),
   content: t.String(isNotNull),
 });
 
-const postInsert = t.Composite([
-  postUpdate,
+const postUpdate = t.Composite([
+  postBase,
   t.Object({
-    pollOptions: t.Optional(
-      t.Array(t.String({ minLength: 1, maxLength: 255 })),
-    ),
+    id: t.Number({ minnum: 0 }),
+  }),
+]);
+
+const postInsert = t.Composite([
+  postBase,
+  t.Object({
+    pollOptions: t.Optional(t.Array(t.String({ minLength: 1, maxLength: 64 }))),
   }),
 ]);
 
@@ -85,22 +90,16 @@ abstract class PostService {
     return await db.insert(postTable).values(postItem);
   }
 
-  static async updatePost(
-    db: Db,
-    body: Static<typeof postUpdate>,
-    user: User,
-    params: { id: string },
-  ) {
+  static async updatePost(db: Db, body: Static<typeof postUpdate>, user: User) {
     const post = {
-      studentOfficeId: user!.studentOfficeId,
       updatedOn: new Date(),
-      body,
+      ...body,
     };
 
     return await db
       .update(postTable)
       .set(post)
-      .where(eq(postTable.id, Number(params.id)));
+      .where(eq(postTable.id, post.id));
   }
 
   static async deletePost(db: Db, id: number) {
@@ -130,14 +129,14 @@ export function postController() {
                 config,
                 db,
                 user!,
-                query.cursor,
+                query.cursor
               );
             },
             {
               query: t.Object({
                 cursor: t.Optional(t.Numeric({ minimum: 0 })),
               }),
-            },
+            }
           )
           .guard(
             {
@@ -154,27 +153,22 @@ export function postController() {
                   async ({ db, body, user }) => {
                     return await PostService.addPost(db, body, user!);
                   },
-                  { body: postInsert },
+                  { body: postInsert }
                 )
                 .put(
-                  "/:id",
-                  async ({ db, body, params, user }) => {
-                    return await PostService.updatePost(
-                      db,
-                      body,
-                      user!,
-                      params,
-                    );
+                  "",
+                  async ({ db, body, user }) => {
+                    return await PostService.updatePost(db, body, user!);
                   },
-                  { body: postUpdate },
+                  { body: postUpdate }
                 )
                 .delete(
                   "/:id",
-                  async ({ db, params }) => {
-                    return await PostService.deletePost(db, params.id);
+                  async ({ db, params: { id } }) => {
+                    return await PostService.deletePost(db, id);
                   },
-                  { params: postDelete },
-                ),
-          ),
+                  { params: postDelete }
+                )
+          )
     );
 }

@@ -19,7 +19,8 @@
     "drizzle-typebox": "^0.1.1",
     "elysia": "latest",
     "lucia": "^3.2.0",
-    "postgres": "^3.4.4"
+    "postgres": "^3.4.4",
+    "stripe": "^16.8.0"
   },
   "devDependencies": {
     "bun-types": "latest",

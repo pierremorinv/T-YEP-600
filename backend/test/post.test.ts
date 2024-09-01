@@ -115,7 +115,6 @@ describe("Elysia", () => {
   it("update a post", async () => {
     publications[0].title = "Allez marine";
     let {
-      id,
       studentOfficeId,
       updatedOn,
       createdOn,
@@ -123,13 +122,9 @@ describe("Elysia", () => {
       votes,
       ...newpost
     } = publications[0];
-    const { data, error } = await api
-      .posts({
-        id: id,
-      })
-      .put(newpost, {
-        headers: sessionHeaders,
-      });
+    const { data, error } = await api.posts.put(newpost, {
+      headers: sessionHeaders,
+    });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });

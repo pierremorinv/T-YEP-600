@@ -14,7 +14,7 @@ import {
 import { createId } from "@paralleldrive/cuid2";
 import { Lucia, Session } from "lucia";
 
-const login = t.String({ format: "username", minLength: 3, maxLength: 30 });
+const login = t.String({ format: "username", minLength: 4, maxLength: 32 });
 const email = t.String({ format: "email" });
 const phone = t.String({ format: "e.164" });
 const password = t.String({ minLength: 8 });

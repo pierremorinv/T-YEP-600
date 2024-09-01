@@ -7,15 +7,15 @@ export function error() {
       .error({ DataError, ForbiddenError })
       .onError(({ set, code, error }) => {
         switch (code) {
-          case "ForbiddenError":
           case "DataError":
+          case "ForbiddenError":
             set.status =
               (error.constructor as unknown as { status: number }).status ||
               400;
             return new Response(JSON.stringify(error), {
               headers: Object.assign(
                 { "content-type": "application/json" },
-                set.headers,
+                set.headers
               ),
               status: set.status,
             });

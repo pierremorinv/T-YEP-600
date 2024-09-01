@@ -9,11 +9,16 @@ const envSchema = t.Object({
   POSTGRES_PORT: t.Integer({ minimum: 1, maximum: 65535 }),
 
   PAGINATION_SIZE: t.Integer({ minimum: 2, maximum: 100 }),
+
+  STRIPE_API_KEY: t.String(),
+
+  ORDER_WEBHOOK_SECRET: t.String(),
 });
 
 export type Config = Static<typeof envSchema>;
 
 export function config() {
+  new Elysia().use(config()).config;
   return new Elysia().decorate(() => {
     const env = Value.Convert(envSchema, process.env);
     const errors = [...Value.Errors(envSchema, env)];

@@ -1,16 +1,28 @@
 import { Elysia, t } from "elysia";
+import { eq, min } from "drizzle-orm";
 import { db } from "../db";
 import { auth } from "../auth";
 import { menuItem as menuItemTable } from "../schema";
-import { eq } from "drizzle-orm";
-import { Currency } from "../types/currency";
+import { currencies } from "../types/currency";
+import { StringLiteralUnion } from "../utils/formats";
 
 const menuItemInsert = t.Object({
-  name: t.String({ minLength: 1, maxLength: 255 }),
-  currency: t.String({ format: "currency" }),
+  name: t.String({ minLength: 1, maxLength: 64 }),
+  currency: StringLiteralUnion([...currencies]),
   price: t.String({ minimum: 0 }),
   pictureUrl: t.Optional(t.Nullable(t.String({ format: "uri" }))),
 });
+
+const menuItemUpdate = t.Composite([
+  menuItemInsert,
+  t.Object({
+    id: t.Number({ minnum: 0 }),
+  }),
+]);
+
+const menuItemDelete = t.Object({
+  id: t.Numeric({min: 0}),
+})
 
 export function menuItemController() {
   return new Elysia({ prefix: "/menu-items" })
@@ -44,37 +56,31 @@ export function menuItemController() {
                 .post(
                   "",
                   async ({ db, body, user }) => {
-                    const { currency, ...rest } = body;
                     const menuItem = {
-                      currency: currency as Currency,
                       studentOfficeId: user!.studentOfficeId,
-                      ...rest,
+                      ...body,
                     };
                     return await db.insert(menuItemTable).values(menuItem);
                   },
                   { body: menuItemInsert },
                 )
                 .put(
-                  "/:id",
-                  async ({ db, body, params, user }) => {
-                    const { currency, ...rest } = body;
+                  "",
+                  async ({ db, body, user }) => {
                     const menuItem = {
-                      currency: currency as Currency,
                       studentOfficeId: user!.studentOfficeId,
-                      ...rest,
+                      ...body,
                     };
-                    return await db
-                      .update(menuItemTable)
-                      .set(menuItem)
-                      .where(eq(menuItemTable.id, Number(params.id)));
+                    return await db.update(menuItemTable).set(menuItem);
                   },
-                  { body: menuItemInsert },
+                  { body: menuItemUpdate },
                 )
-                .delete("/:id", async ({ db, params }) => {
+                .delete("/:id", async ({ db, params: { id } }) => {
                   return await db
                     .delete(menuItemTable)
-                    .where(eq(menuItemTable.id, Number(params.id)));
-                }),
-          ),
+                    .where(eq(menuItemTable.id, id));
+                },
+                { params: menuItemDelete }),
+      ),
     );
 }

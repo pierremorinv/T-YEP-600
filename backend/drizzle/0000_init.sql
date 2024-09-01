@@ -4,6 +4,12 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 --> statement-breakpoint
+DO $$ BEGIN
+ CREATE TYPE "public"."ticket_state" AS ENUM('pending', 'confirmed', 'used');
+EXCEPTION
+ WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "event" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
@@ -60,7 +66,8 @@ CREATE TABLE IF NOT EXISTS "ticket" (
 	"uid" varchar(32) PRIMARY KEY NOT NULL,
 	"user_id" integer NOT NULL,
 	"ticket_option_id" integer NOT NULL,
-	"used" boolean DEFAULT false NOT NULL
+	"state" "ticket_state" NOT NULL,
+	"payment_link_id" text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "ticket_option" (

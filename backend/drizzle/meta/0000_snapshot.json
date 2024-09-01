@@ -1,5 +1,5 @@
 {
-  "id": "1abe9ea6-01df-4fa1-8417-9d6740d92a2e",
+  "id": "6677b91f-5ff6-45fd-bf28-8e3cdf31bc0a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -378,12 +378,18 @@
           "primaryKey": false,
           "notNull": true
         },
-        "used": {
-          "name": "used",
-          "type": "boolean",
+        "state": {
+          "name": "state",
+          "type": "ticket_state",
+          "typeSchema": "public",
           "primaryKey": false,
-          "notNull": true,
-          "default": false
+          "notNull": true
+        },
+        "payment_link_id": {
+          "name": "payment_link_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
         }
       },
       "indexes": {},
@@ -664,6 +670,15 @@
       "values": [
         "EUR",
         "USD"
+      ]
+    },
+    "public.ticket_state": {
+      "name": "ticket_state",
+      "schema": "public",
+      "values": [
+        "pending",
+        "confirmed",
+        "used"
       ]
     }
   },

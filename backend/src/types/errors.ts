@@ -1,3 +1,12 @@
+export class ForbiddenError extends Error {
+  static status = 403;
+  type = "forbidden";
+
+  constructor(public message: string) {
+    super(message);
+  }
+}
+
 export abstract class DataError extends Error {
   abstract object: string;
   abstract properties: string[];
