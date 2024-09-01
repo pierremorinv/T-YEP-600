@@ -1,10 +1,16 @@
 .ticket {
   background-color: white;
   width: 100%;
-  padding: 1%;
+  padding: 2rem;
   display: flex;
+  margin-bottom: 2rem;
   justify-content: space-between;
-
+  color: black;
+  border-radius: 1rem;
+  -webkit-border-radius: 1rem;
+  -moz-border-radius: 1rem;
+  -ms-border-radius: 1rem;
+  -o-border-radius: 1rem;
   &__quantity {
     display: flex;
     justify-content: space-between;
