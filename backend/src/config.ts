@@ -2,16 +2,17 @@ import { Value } from "@sinclair/typebox/value";
 import { Elysia, Static, t } from "elysia";
 
 const envSchema = t.Object({
+  PAGINATION_SIZE: t.Integer({ minimum: 2, maximum: 100 }),
+
+  FRONTEND_URL: t.String(),
+
   POSTGRES_USER: t.String(),
   POSTGRES_PASSWORD: t.String(),
   POSTGRES_DB: t.String(),
   POSTGRES_HOST: t.String(),
   POSTGRES_PORT: t.Integer({ minimum: 1, maximum: 65535 }),
 
-  PAGINATION_SIZE: t.Integer({ minimum: 2, maximum: 100 }),
-
   STRIPE_API_KEY: t.String(),
-
   ORDER_WEBHOOK_SECRET: t.String(),
 });
 
