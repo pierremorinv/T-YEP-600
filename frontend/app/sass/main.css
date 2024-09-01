@@ -803,6 +803,13 @@ body {
   width: 2rem;
 }
 
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 5rem;
+}
+
 .shopping-cart {
   display: flex;
   flex-wrap: wrap;
@@ -854,6 +861,11 @@ body {
   justify-content: center;
   background-color: #001d3d;
   color: #ffc300;
+}
+.shopping-cart__confirmation__content__btn {
+  width: 100%;
+  display: flex;
+  justify-content: end;
 }
 @media (min-width: 75em) {
   .shopping-cart {
