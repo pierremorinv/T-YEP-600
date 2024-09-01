@@ -15,7 +15,7 @@ export function error() {
             return new Response(JSON.stringify(error), {
               headers: Object.assign(
                 { "content-type": "application/json" },
-                set.headers
+                set.headers,
               ),
               status: set.status,
             });

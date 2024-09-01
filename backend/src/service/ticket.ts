@@ -13,7 +13,7 @@ const ticketValidate = t.Object({
   eventId: t.Number({ minimum: 0 }),
 });
 
-export function menuItemController() {
+export function ticketController() {
   return new Elysia({ prefix: "/tickets" })
     .use(config())
     .use(db())

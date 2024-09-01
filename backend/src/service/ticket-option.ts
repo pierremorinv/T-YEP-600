@@ -48,7 +48,7 @@ abstract class TicketOptionService {
   static async create(
     db: Db,
     user: User,
-    ticketOption: Static<typeof ticketOptionCreate>
+    ticketOption: Static<typeof ticketOptionCreate>,
   ) {
     await checkEvent(db, ticketOption.eventId, user!.studentOfficeId);
     await db.insert(ticketOptionTable).values(ticketOption);
@@ -57,7 +57,7 @@ abstract class TicketOptionService {
   static async update(
     db: Db,
     user: User,
-    ticketOption: Static<typeof ticketOptionUpdate>
+    ticketOption: Static<typeof ticketOptionUpdate>,
   ) {
     await checkTicketOption(db, ticketOption.id, user!.studentOfficeId);
     return await db.update(ticketOptionTable).set(ticketOption);
@@ -73,7 +73,7 @@ abstract class TicketOptionService {
     db: Db,
     stripe: Stripe,
     user: User,
-    order: Static<typeof ticketOptionOrder>
+    order: Static<typeof ticketOptionOrder>,
   ) {
     const ticketOption = await db.query.ticketOption.findFirst({
       where: eq(ticketOptionTable.id, order.id),
@@ -100,7 +100,7 @@ abstract class TicketOptionService {
       await db.execute(
         sql`CALL reserve_tickets(${order.id}, ${order.quantity}, ${user!.id}, ${
           paymentLink.id
-        }) AS unit_price`
+        }) AS unit_price`,
       );
     } catch (err) {
       await stripe.paymentLinks.update(paymentLink.id, {
@@ -114,7 +114,7 @@ abstract class TicketOptionService {
 }
 
 export function ticketOptionController() {
-  return new Elysia({ prefix: "/menu-items" })
+  return new Elysia({ prefix: "/ticket-options" })
     .use(config())
     .use(db())
     .use(stripe())
@@ -148,14 +148,14 @@ export function ticketOptionController() {
             async ({ db, params: { id }, user }) => {
               await TicketOptionService.delete(db, user!, id);
             },
-            { params: ticketOptionDelete }
+            { params: ticketOptionDelete },
           )
           .post(
             "order",
             async ({ config, db, stripe, body, user }) => {
               await TicketOptionService.order(config, db, stripe, user!, body);
             },
-            { body: ticketOptionOrder }
+            { body: ticketOptionOrder },
           ),
     );
 }

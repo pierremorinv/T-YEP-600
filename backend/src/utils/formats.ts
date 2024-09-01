@@ -37,7 +37,7 @@ type IntoStringLiteralUnion<T> = {
 };
 
 export function StringLiteralUnion<T extends string[]>(
-  values: [...T]
+  values: [...T],
 ): Union<IntoStringLiteralUnion<T>> {
   const literals = values.map((value) => t.Literal(value));
   return t.Union(literals as any);

@@ -129,14 +129,14 @@ export function postController() {
                 config,
                 db,
                 user!,
-                query.cursor
+                query.cursor,
               );
             },
             {
               query: t.Object({
                 cursor: t.Optional(t.Numeric({ minimum: 0 })),
               }),
-            }
+            },
           )
           .guard(
             {
@@ -153,22 +153,22 @@ export function postController() {
                   async ({ db, body, user }) => {
                     return await PostService.addPost(db, body, user!);
                   },
-                  { body: postInsert }
+                  { body: postInsert },
                 )
                 .put(
                   "",
                   async ({ db, body, user }) => {
                     return await PostService.updatePost(db, body, user!);
                   },
-                  { body: postUpdate }
+                  { body: postUpdate },
                 )
                 .delete(
                   "/:id",
                   async ({ db, params: { id } }) => {
                     return await PostService.deletePost(db, id);
                   },
-                  { params: postDelete }
-                )
-          )
+                  { params: postDelete },
+                ),
+          ),
     );
 }

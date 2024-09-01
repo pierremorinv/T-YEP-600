@@ -32,7 +32,7 @@ export const user = pgTable("user", {
   profilePictureUrl: text("profile_picture_url"),
   role: userRole("role").notNull().default("student"),
   studentOfficeId: integer("student_office_id").references(
-    () => studentOffice.id
+    () => studentOffice.id,
   ),
 });
 
@@ -85,7 +85,7 @@ export const likedEvent = pgTable(
   },
   (table) => ({
     pk: primaryKey({ columns: [table.userId, table.eventId] }),
-  })
+  }),
 );
 
 export const ticketOption = pgTable("ticket_option", {
@@ -149,7 +149,7 @@ export const vote = pgTable(
   },
   (table) => ({
     pk: primaryKey({ columns: [table.userId, table.postId] }),
-  })
+  }),
 );
 
 export const eventRelations = relations(event, ({ many }) => ({
@@ -194,5 +194,5 @@ export const ticketOptionRelations = relations(
       references: [event.id],
     }),
     tickets: many(ticket),
-  })
+  }),
 );
