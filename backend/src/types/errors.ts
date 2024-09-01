@@ -42,12 +42,3 @@ export class MismatchDataError extends DataError {
     super(`The ${object} contains some properties whose values don't match.`);
   }
 }
-
-export class ForbiddenError extends Error {
-  static status = 403;
-  type = "forbidden";
-
-  constructor(public message: string) {
-    super(message);
-  }
-}

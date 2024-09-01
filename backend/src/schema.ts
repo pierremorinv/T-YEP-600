@@ -154,6 +154,7 @@ export const vote = pgTable(
 
 export const eventRelations = relations(event, ({ many }) => ({
   likedEvents: many(likedEvent),
+  ticketOptions: many(ticketOption),
 }));
 
 export const postRelations = relations(post, ({ many }) => ({
@@ -195,7 +196,3 @@ export const ticketOptionRelations = relations(
     tickets: many(ticket),
   })
 );
-
-export const eventRelations = relations(event, ({ many }) => ({
-  ticketOptions: many(ticketOption),
-}));
