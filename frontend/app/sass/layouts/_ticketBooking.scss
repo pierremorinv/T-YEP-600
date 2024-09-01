@@ -1,3 +1,9 @@
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 5rem;
+}
 .shopping-cart {
   display: flex;
   flex-wrap: wrap;
@@ -48,6 +54,11 @@
       justify-content: center;
       background-color: $dark-blue;
       color: $dark-yellow;
+      &__btn {
+        width: 100%;
+        display: flex;
+        justify-content: end;
+      }
     }
   }
   @include respond(tab-land) {
