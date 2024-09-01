@@ -3,10 +3,10 @@ services:
     build:
       target: dev
     command: sh -c "
-        stripe listen --events checkout.session.completed,checkout.session.expired --forward-to localhost:3000/ticket/order-webhook &
-        bun install &&
-        bun run drizzle:studio --host=0.0.0.0 &
-        bun run dev
+      stripe listen --events checkout.session.completed,checkout.session.expired --forward-to localhost:3000/tickets/order-webhook &
+      bun install &&
+      bun run drizzle:studio --host=0.0.0.0 &
+      bun run dev
       "
     ports:
       - 4983:4983

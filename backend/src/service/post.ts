@@ -6,6 +6,7 @@ import { desc, eq, and, isNotNull, gte } from "drizzle-orm";
 import { Config, config } from "../config";
 import { User } from "lucia";
 import { Pagination, parsePaginatedResult } from "../utils/pagination";
+import { adminGuard, authGuard } from "../utils/guards";
 
 const postBase = t.Object({
   title: t.String({ minLength: 1, maxLength: 64 }),
@@ -112,63 +113,41 @@ export function postController() {
     .use(db())
     .use(auth())
     .use(config())
-    .guard(
-      {
-        beforeHandle({ set, user }) {
-          if (!user) {
-            return (set.status = "Unauthorized");
-          }
+    .guard(authGuard, (app) =>
+      app.get(
+        "",
+        async ({ config, db, user, query }) => {
+          return await PostService.getPosts(config, db, user!, query.cursor);
         },
-      },
-      (app) =>
-        app
-          .get(
-            "",
-            async ({ config, db, user, query }) => {
-              return await PostService.getPosts(
-                config,
-                db,
-                user!,
-                query.cursor,
-              );
-            },
-            {
-              query: t.Object({
-                cursor: t.Optional(t.Numeric({ minimum: 0 })),
-              }),
-            },
-          )
-          .guard(
-            {
-              beforeHandle({ set, user }) {
-                if (user!.role !== "admin") {
-                  return (set.status = "Unauthorized");
-                }
-              },
-            },
-            (app) =>
-              app
-                .post(
-                  "",
-                  async ({ db, body, user }) => {
-                    return await PostService.addPost(db, body, user!);
-                  },
-                  { body: postInsert },
-                )
-                .put(
-                  "",
-                  async ({ db, body, user }) => {
-                    return await PostService.updatePost(db, body, user!);
-                  },
-                  { body: postUpdate },
-                )
-                .delete(
-                  "/:id",
-                  async ({ db, params: { id } }) => {
-                    return await PostService.deletePost(db, id);
-                  },
-                  { params: postDelete },
-                ),
-          ),
+        {
+          query: t.Object({
+            cursor: t.Optional(t.Numeric({ minimum: 0 })),
+          }),
+        },
+      ),
+    )
+    .guard(adminGuard, (app) =>
+      app
+        .post(
+          "",
+          async ({ db, body, user }) => {
+            return await PostService.addPost(db, body, user!);
+          },
+          { body: postInsert },
+        )
+        .put(
+          "",
+          async ({ db, body, user }) => {
+            return await PostService.updatePost(db, body, user!);
+          },
+          { body: postUpdate },
+        )
+        .delete(
+          "/:id",
+          async ({ db, params: { id } }) => {
+            return await PostService.deletePost(db, id);
+          },
+          { params: postDelete },
+        ),
     );
 }

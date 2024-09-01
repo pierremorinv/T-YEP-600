@@ -9,7 +9,6 @@ import {
   timestamp,
   primaryKey,
 } from "drizzle-orm/pg-core";
-import { cuid2 } from "drizzle-cuid2/postgres";
 import { currencies } from "./types/currency";
 import { ticketStates } from "./types/ticket-state";
 import { role } from "./types/role";
@@ -37,7 +36,7 @@ export const user = pgTable("user", {
 });
 
 export const session = pgTable("session", {
-  id: cuid2("id").primaryKey(),
+  id: text("id").primaryKey(),
   expiresAt: timestamp("expires_at", {
     withTimezone: true,
     precision: 3,
@@ -100,7 +99,9 @@ export const ticketOption = pgTable("ticket_option", {
 });
 
 export const ticket = pgTable("ticket", {
-  uid: cuid2("uid").primaryKey().defaultRandom(),
+  uid: text("uid")
+    .primaryKey()
+    .default(sql`idkit_cuid2_generate()`),
   userId: integer("user_id")
     .notNull()
     .references(() => user.id),
@@ -108,7 +109,7 @@ export const ticket = pgTable("ticket", {
     .notNull()
     .references(() => ticketOption.id),
   state: ticketState("state").notNull(),
-  paymentLinkId: text("payment_link_id").notNull(),
+  checkoutSessionId: text("checkout_session_id").notNull(),
 });
 
 export const menuItem = pgTable("menu_item", {

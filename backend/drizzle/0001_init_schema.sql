@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS "post" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "session" (
-	"id" varchar(32) PRIMARY KEY NOT NULL,
+	"id" text PRIMARY KEY NOT NULL,
 	"expires_at" timestamp (3) with time zone NOT NULL,
 	"user_id" integer NOT NULL
 );
@@ -69,11 +69,11 @@ CREATE TABLE IF NOT EXISTS "student_office" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "ticket" (
-	"uid" varchar(32) PRIMARY KEY NOT NULL,
+	"uid" text PRIMARY KEY DEFAULT idkit_cuid2_generate() NOT NULL,
 	"user_id" integer NOT NULL,
 	"ticket_option_id" integer NOT NULL,
 	"state" "ticket_state" NOT NULL,
-	"payment_link_id" text NOT NULL
+	"checkout_session_id" text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "ticket_option" (

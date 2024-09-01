@@ -87,9 +87,7 @@ describe("Elysia", () => {
   it("logout", async () => {
     const { data, error, headers } = await api.users.logout.post(
       {},
-      {
-        headers: sessionHeaders,
-      },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();

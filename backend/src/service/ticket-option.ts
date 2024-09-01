@@ -13,11 +13,12 @@ import {
 import { currencies } from "../types/currency";
 import { ForbiddenError, NotFoundDataError } from "../types/errors";
 import { StringLiteralUnion } from "../utils/formats";
+import { adminGuard } from "../utils/guards";
 
 const ticketOptionBase = t.Object({
   name: t.String({ minLength: 1, maxLength: 64 }),
   currency: StringLiteralUnion([...currencies]),
-  price: t.String({ minimum: 0 }),
+  price: t.String(),
   stock: t.Number({ minimum: 1 }),
 });
 
@@ -60,7 +61,10 @@ abstract class TicketOptionService {
     ticketOption: Static<typeof ticketOptionUpdate>,
   ) {
     await checkTicketOption(db, ticketOption.id, user!.studentOfficeId);
-    return await db.update(ticketOptionTable).set(ticketOption);
+    return await db
+      .update(ticketOptionTable)
+      .set(ticketOption)
+      .where(eq(ticketOptionTable.id, ticketOption.id));
   }
 
   static async delete(db: Db, user: User, id: number) {
@@ -77,7 +81,7 @@ abstract class TicketOptionService {
   ) {
     const ticketOption = await db.query.ticketOption.findFirst({
       where: eq(ticketOptionTable.id, order.id),
-      columns: { price: true, currency: true },
+      columns: { name: true, price: true, currency: true },
       with: { event: { columns: { draft: true } } },
     });
     if (!ticketOption) {
@@ -87,29 +91,38 @@ abstract class TicketOptionService {
       throw new Error("cannot purchase a ticket for a draft event");
     }
 
-    const paymentLink = await stripe.paymentLinks.create({
-      line_items: [{ price: ticketOption.price, quantity: order.quantity }],
-      currency: ticketOption.currency,
-      after_completion: {
-        type: "redirect",
-        redirect: { url: `${config.FRONTEND_URL}/ticket` },
-      },
+    const checkoutSession = await stripe.checkout.sessions.create({
+      mode: "payment",
+      payment_method_types: ["card"],
+      line_items: [
+        {
+          price_data: {
+            unit_amount: parseFloat(ticketOption.price) * 100,
+            currency: ticketOption.currency,
+            product_data: { name: ticketOption.name },
+          },
+          quantity: order.quantity,
+        },
+      ],
+      success_url: `${config.FRONTEND_URL}/ticket`,
+      cancel_url: config.FRONTEND_URL,
     });
 
     try {
       await db.execute(
-        sql`CALL reserve_tickets(${order.id}, ${order.quantity}, ${user!.id}, ${
-          paymentLink.id
-        }) AS unit_price`,
+        sql`CALL reserve_tickets(
+          ${order.id},
+          ${order.quantity},
+          ${user!.id},
+          ${checkoutSession.id}
+        )`,
       );
     } catch (err) {
-      await stripe.paymentLinks.update(paymentLink.id, {
-        active: false,
-      });
+      await stripe.checkout.sessions.expire(checkoutSession.id);
       throw new Error(`Failed to reserve tickets`);
     }
 
-    return { paymentUrl: paymentLink.url };
+    return { paymentUrl: checkoutSession.url };
   }
 }
 
@@ -119,44 +132,42 @@ export function ticketOptionController() {
     .use(db())
     .use(stripe())
     .use(auth())
-    .guard(
-      {
-        beforeHandle({ set, user }) {
-          if (!user) {
-            return (set.status = "Unauthorized");
-          }
-        },
-      },
-      (app) =>
-        app
-          .post(
-            "",
-            async ({ db, body, user }) => {
-              await TicketOptionService.create(db, user!, body);
-            },
-            { body: ticketOptionCreate },
-          )
-          .put(
-            "",
-            async ({ db, body, user }) => {
-              await TicketOptionService.update(db, user!, body);
-            },
-            { body: ticketOptionUpdate },
-          )
-          .delete(
-            "/:id",
-            async ({ db, params: { id }, user }) => {
-              await TicketOptionService.delete(db, user!, id);
-            },
-            { params: ticketOptionDelete },
-          )
-          .post(
-            "order",
-            async ({ config, db, stripe, body, user }) => {
-              await TicketOptionService.order(config, db, stripe, user!, body);
-            },
-            { body: ticketOptionOrder },
-          ),
+    .guard(adminGuard, (app) =>
+      app
+        .post(
+          "",
+          async ({ db, body, user }) => {
+            await TicketOptionService.create(db, user!, body);
+          },
+          { body: ticketOptionCreate },
+        )
+        .put(
+          "",
+          async ({ db, body, user }) => {
+            await TicketOptionService.update(db, user!, body);
+          },
+          { body: ticketOptionUpdate },
+        )
+        .delete(
+          "/:id",
+          async ({ db, params: { id }, user }) => {
+            await TicketOptionService.delete(db, user!, id);
+          },
+          { params: ticketOptionDelete },
+        )
+        .post(
+          "/order",
+          async ({ config, db, stripe, body, user }) => {
+            return await TicketOptionService.order(
+              config,
+              db,
+              stripe,
+              user!,
+              body,
+            );
+          },
+          { body: ticketOptionOrder },
+        ),
     );
 }
 

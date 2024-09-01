@@ -5,15 +5,22 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1725208772406,
-      "tag": "0000_init",
+      "when": 1725223305873,
+      "tag": "0000_init_extensions",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1725208781064,
-      "tag": "0001_reserve_tickets",
+      "when": 1725223310732,
+      "tag": "0001_init_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1725223312836,
+      "tag": "0002_reserve_tickets",
       "breakpoints": true
     }
   ]

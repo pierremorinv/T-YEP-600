@@ -1,6 +1,6 @@
 {
-  "id": "7c925360-94cb-4b2c-baf2-bd04358848d1",
-  "prevId": "4323bf7f-51fe-4766-bf30-81af6c6a159e",
+  "id": "1ff0b91b-a2f0-498f-9600-1da45e1cc156",
+  "prevId": "39ae324f-692d-433e-869a-506fe49057f8",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -69,15 +69,15 @@
         "event_student_office_id_student_office_id_fk": {
           "name": "event_student_office_id_student_office_id_fk",
           "tableFrom": "event",
+          "tableTo": "student_office",
           "columnsFrom": [
             "student_office_id"
           ],
-          "tableTo": "student_office",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -105,28 +105,28 @@
         "liked_event_user_id_user_id_fk": {
           "name": "liked_event_user_id_user_id_fk",
           "tableFrom": "liked_event",
+          "tableTo": "user",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "liked_event_event_id_event_id_fk": {
           "name": "liked_event_event_id_event_id_fk",
           "tableFrom": "liked_event",
+          "tableTo": "event",
           "columnsFrom": [
             "event_id"
           ],
-          "tableTo": "event",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -187,15 +187,15 @@
         "menu_item_student_office_id_student_office_id_fk": {
           "name": "menu_item_student_office_id_student_office_id_fk",
           "tableFrom": "menu_item",
+          "tableTo": "student_office",
           "columnsFrom": [
             "student_office_id"
           ],
-          "tableTo": "student_office",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -254,15 +254,15 @@
         "post_student_office_id_student_office_id_fk": {
           "name": "post_student_office_id_student_office_id_fk",
           "tableFrom": "post",
+          "tableTo": "student_office",
           "columnsFrom": [
             "student_office_id"
           ],
-          "tableTo": "student_office",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -274,7 +274,7 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "varchar(32)",
+          "type": "text",
           "primaryKey": true,
           "notNull": true
         },
@@ -296,15 +296,15 @@
         "session_user_id_user_id_fk": {
           "name": "session_user_id_user_id_fk",
           "tableFrom": "session",
+          "tableTo": "user",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -362,9 +362,10 @@
       "columns": {
         "uid": {
           "name": "uid",
-          "type": "varchar(32)",
+          "type": "text",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "idkit_cuid2_generate()"
         },
         "user_id": {
           "name": "user_id",
@@ -385,8 +386,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "payment_link_id": {
-          "name": "payment_link_id",
+        "checkout_session_id": {
+          "name": "checkout_session_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -397,28 +398,28 @@
         "ticket_user_id_user_id_fk": {
           "name": "ticket_user_id_user_id_fk",
           "tableFrom": "ticket",
+          "tableTo": "user",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "ticket_ticket_option_id_ticket_option_id_fk": {
           "name": "ticket_ticket_option_id_ticket_option_id_fk",
           "tableFrom": "ticket",
+          "tableTo": "ticket_option",
           "columnsFrom": [
             "ticket_option_id"
           ],
-          "tableTo": "ticket_option",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -471,15 +472,15 @@
         "ticket_option_event_id_event_id_fk": {
           "name": "ticket_option_event_id_event_id_fk",
           "tableFrom": "ticket_option",
+          "tableTo": "event",
           "columnsFrom": [
             "event_id"
           ],
-          "tableTo": "event",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -564,46 +565,46 @@
         "user_student_office_id_student_office_id_fk": {
           "name": "user_student_office_id_student_office_id_fk",
           "tableFrom": "user",
+          "tableTo": "student_office",
           "columnsFrom": [
             "student_office_id"
           ],
-          "tableTo": "student_office",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "user_login_unique": {
           "name": "user_login_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "login"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "user_email_unique": {
           "name": "user_email_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "email"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "user_school_email_unique": {
           "name": "user_school_email_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "school_email"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "user_phone_unique": {
           "name": "user_phone_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "phone"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       }
     },
@@ -635,28 +636,28 @@
         "vote_user_id_user_id_fk": {
           "name": "vote_user_id_user_id_fk",
           "tableFrom": "vote",
+          "tableTo": "user",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "user",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "vote_post_id_post_id_fk": {
           "name": "vote_post_id_post_id_fk",
           "tableFrom": "vote",
+          "tableTo": "post",
           "columnsFrom": [
             "post_id"
           ],
-          "tableTo": "post",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {

@@ -1,6 +1,5 @@
 import { t } from "elysia";
 import { FormatRegistry, TLiteral, Union } from "@sinclair/typebox";
-import { currencies } from "../types/currency";
 import cuid2 from "@paralleldrive/cuid2";
 
 export function initFormats() {

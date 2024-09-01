@@ -5,6 +5,7 @@ import { auth } from "../auth";
 import { menuItem as menuItemTable } from "../schema";
 import { currencies } from "../types/currency";
 import { StringLiteralUnion } from "../utils/formats";
+import { adminGuard, authGuard } from "../utils/guards";
 
 const menuItemInsert = t.Object({
   name: t.String({ minLength: 1, maxLength: 64 }),
@@ -28,65 +29,48 @@ export function menuItemController() {
   return new Elysia({ prefix: "/menu-items" })
     .use(db())
     .use(auth())
-    .guard(
-      {
-        beforeHandle({ set, user }) {
-          if (!user) {
-            return (set.status = "Unauthorized");
-          }
-        },
-      },
-      (app) =>
-        app
-          .get("", async ({ db, user }) => {
-            return await db.query.menuItem.findMany({
-              where: eq(menuItemTable.studentOfficeId, user!.studentOfficeId),
-            });
-          })
-          .guard(
-            {
-              beforeHandle({ set, user }) {
-                if (user!.role !== "admin") {
-                  return (set.status = "Unauthorized");
-                }
-              },
-            },
-            (app) =>
-              app
-                .post(
-                  "",
-                  async ({ db, body, user }) => {
-                    const menuItem = {
-                      studentOfficeId: user!.studentOfficeId,
-                      ...body,
-                    };
-                    return await db.insert(menuItemTable).values(menuItem);
-                  },
-                  { body: menuItemInsert },
-                )
-                .put(
-                  "",
-                  async ({ db, body, user }) => {
-                    const menuItem = {
-                      studentOfficeId: user!.studentOfficeId,
-                      ...body,
-                    };
-                    return await db
-                      .update(menuItemTable)
-                      .set(menuItem)
-                      .where(eq(menuItemTable.id, body.id));
-                  },
-                  { body: menuItemUpdate },
-                )
-                .delete(
-                  "/:id",
-                  async ({ db, params: { id } }) => {
-                    return await db
-                      .delete(menuItemTable)
-                      .where(eq(menuItemTable.id, id));
-                  },
-                  { params: menuItemDelete },
-                ),
-          ),
+    .guard(authGuard, (app) =>
+      app.get("", async ({ db, user }) => {
+        return await db.query.menuItem.findMany({
+          where: eq(menuItemTable.studentOfficeId, user!.studentOfficeId),
+        });
+      }),
+    )
+    .guard(adminGuard, (app) =>
+      app
+        .post(
+          "",
+          async ({ db, body, user }) => {
+            const menuItem = {
+              studentOfficeId: user!.studentOfficeId,
+              ...body,
+            };
+            return await db.insert(menuItemTable).values(menuItem);
+          },
+          { body: menuItemInsert },
+        )
+        .put(
+          "",
+          async ({ db, body, user }) => {
+            const menuItem = {
+              studentOfficeId: user!.studentOfficeId,
+              ...body,
+            };
+            return await db
+              .update(menuItemTable)
+              .set(menuItem)
+              .where(eq(menuItemTable.id, body.id));
+          },
+          { body: menuItemUpdate },
+        )
+        .delete(
+          "/:id",
+          async ({ db, params: { id } }) => {
+            return await db
+              .delete(menuItemTable)
+              .where(eq(menuItemTable.id, id));
+          },
+          { params: menuItemDelete },
+        ),
     );
 }

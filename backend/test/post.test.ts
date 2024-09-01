@@ -91,9 +91,7 @@ describe("Elysia", () => {
         postId: parseInt(postIds[0]),
         optionIndex: 1,
       },
-      {
-        headers: sessionHeaders,
-      },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -135,9 +133,7 @@ describe("Elysia", () => {
       {
         postId: parseInt(postIds[0]),
       },
-      {
-        headers: sessionHeaders,
-      },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -149,12 +145,7 @@ describe("Elysia", () => {
         .posts({
           id: posts[i].id,
         })
-        .delete(
-          {},
-          {
-            headers: sessionHeaders,
-          },
-        );
+        .delete({}, { headers: sessionHeaders });
       expect(error).toBeNil();
       expect(data).toBeEmpty();
       if (i === posts.length - 1) {

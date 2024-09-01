@@ -32,7 +32,6 @@ describe("Elysia", () => {
     },
   ];
   let eventLikes: any[] = [];
-  let eventsToUpdate: number[] = [];
 
   const checkEvents = (name: string) =>
     it(name, async () => {
@@ -92,9 +91,7 @@ describe("Elysia", () => {
     eventLikes.shift();
     const { data, error } = await api["like-events"].post(
       { eventId: eventLikes[0] },
-      {
-        headers: sessionHeaders,
-      },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -114,9 +111,7 @@ describe("Elysia", () => {
   it(`unlike event`, async () => {
     const { data, error } = await api["like-events"].delete(
       { eventId: eventLikes[0] },
-      {
-        headers: sessionHeaders,
-      },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -128,17 +123,11 @@ describe("Elysia", () => {
         .events({
           id: events[i].id,
         })
-        .delete(
-          {},
-          {
-            headers: sessionHeaders,
-          },
-        );
+        .delete({}, { headers: sessionHeaders });
 
       if (!events[i].draft) {
         expect(error).not.toBeNil();
         expect(error!.status).toEqual(403); // Forbidden error
-        eventsToUpdate.push(events[i].id);
       } else {
         expect(error).toBeNil();
         expect(data).toBeEmpty();
@@ -147,14 +136,20 @@ describe("Elysia", () => {
   }
 
   it(`update event`, async () => {
-    const updateData = { draft: true };
+    events[2].draft = true;
+    const {
+      id,
+      studentOfficeId,
+      likeCount,
+      userLiked,
+      ticketOptions,
+      ...rest
+    } = events[2];
     const { data, error } = await api
       .events({
-        id: eventsToUpdate[0],
+        id: events[2].id,
       })
-      .put(updateData, {
-        headers: sessionHeaders,
-      });
+      .put(rest, { headers: sessionHeaders });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });
@@ -162,14 +157,9 @@ describe("Elysia", () => {
   it(`delete event`, async () => {
     const { data, error } = await api
       .events({
-        id: eventsToUpdate[0],
+        id: events[2].id,
       })
-      .delete(
-        {},
-        {
-          headers: sessionHeaders,
-        },
-      );
+      .delete({}, { headers: sessionHeaders });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
     events = [];
