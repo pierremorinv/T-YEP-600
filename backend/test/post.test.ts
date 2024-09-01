@@ -11,9 +11,7 @@ const [sessionHeaders, cleanDb] = await newStudentOfficeWithUserSession();
 describe("Elysia", () => {
   afterAll(cleanDb);
 
-  let postIds: any[] = [];
-
-  let publications: any[] = [
+  let posts: any[] = [
     {
       title: "allez le Z",
       content: "appel au français, pour le Z",
@@ -29,12 +27,13 @@ describe("Elysia", () => {
       content: "NON",
     },
   ];
+  let postIds: any[] = [];
 
   const checkPosts = (name: string) =>
     it(name, async () => {
       let hasNextPage = true;
       let queryParams: any = {};
-      const posts = [];
+      const postList = [];
 
       while (hasNextPage) {
         const { data, error } = await api.posts.get({
@@ -46,19 +45,19 @@ describe("Elysia", () => {
         expect(data!.posts).not.toBeNil();
         const expectedLength = Math.min(
           app.decorator.config.PAGINATION_SIZE,
-          publications.length - posts.length,
+          posts.length - postList.length,
         );
         expect(data!.posts).toHaveLength(expectedLength);
         for (let i = 0; i > data!.posts.length; i++) {
           expect(data!.posts[i]).toEqual(
-            expect.objectContaining(publications[i + publications.length]),
+            expect.objectContaining(posts[i + posts.length]),
           );
         }
-        posts.push(...data!.posts);
+        postList.push(...data!.posts);
 
         expect(data!.pagination).not.toBeNil();
         expect(data!.pagination.hasNextPage).toEqual(
-          posts.length < publications.length,
+          postList.length < posts.length,
         );
         hasNextPage = data!.pagination.hasNextPage;
         queryParams = {
@@ -67,12 +66,12 @@ describe("Elysia", () => {
               ? data!.pagination.nextCursor
               : undefined,
         };
-        postIds = postIds.concat(posts.map((post) => post.id));
+        postIds = postIds.concat(postList.map((post) => post.id));
       }
-      publications = posts;
+      posts = postList;
     });
 
-  for (const post of publications) {
+  for (const post of posts) {
     it("create posts", async () => {
       const { data, error } = await api.posts.post(post, {
         headers: sessionHeaders,
@@ -113,7 +112,7 @@ describe("Elysia", () => {
   });
 
   it("update a post", async () => {
-    publications[0].title = "Allez marine";
+    posts[0].title = "Allez marine";
     let {
       studentOfficeId,
       updatedOn,
@@ -121,7 +120,7 @@ describe("Elysia", () => {
       pollOptions,
       votes,
       ...newpost
-    } = publications[0];
+    } = posts[0];
     const { data, error } = await api.posts.put(newpost, {
       headers: sessionHeaders,
     });
@@ -144,11 +143,11 @@ describe("Elysia", () => {
     expect(data).toBeEmpty();
   });
 
-  for (let i = 0; i < publications.length; i++) {
+  for (let i = 0; i < posts.length; i++) {
     it("delete a post", async () => {
       const { data, error } = await api
         .posts({
-          id: publications[i].id,
+          id: posts[i].id,
         })
         .delete(
           {},
@@ -158,8 +157,8 @@ describe("Elysia", () => {
         );
       expect(error).toBeNil();
       expect(data).toBeEmpty();
-      if (i === publications.length - 1) {
-        publications = [];
+      if (i === posts.length - 1) {
+        posts = [];
       }
     });
   }
