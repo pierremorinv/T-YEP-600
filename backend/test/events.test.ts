@@ -1,24 +1,17 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import { app } from "../src/index";
-import { linkStudentOffice, newUserSession } from "./auth-utils";
-import { event } from "../src/schema";
+import { newStudentOfficeWithUserSession } from "./auth-utils";
 
 app.decorator.config.PAGINATION_SIZE = 2;
 
 const api = treaty(app);
-const [sessionHeaders, removeUser] = await newUserSession();
-const removeStudentOffice = await linkStudentOffice(sessionHeaders);
+const [sessionHeaders, cleanDb] = await newStudentOfficeWithUserSession();
 
 describe("Elysia", () => {
-  afterAll(removeUser);
-  afterAll(removeStudentOffice);
+  afterAll(cleanDb);
 
-  let eventsToUpdate: number[] = [];
-
-  let eventslikes: any[] = [];
-
-  let listevents: any[] = [
+  let events: any[] = [
     {
       name: "event1",
       pictureUrl: "https://www.google.com",
@@ -38,12 +31,13 @@ describe("Elysia", () => {
       draft: false,
     },
   ];
+  let eventLikes: any[] = [];
 
-  const checkPosts = (name: string) =>
+  const checkEvents = (name: string) =>
     it(name, async () => {
       let hasNextPage = true;
       let queryParams: any = {};
-      const events = [];
+      const eventList = [];
 
       while (hasNextPage) {
         const { data, error } = await api.events.get({
@@ -55,19 +49,19 @@ describe("Elysia", () => {
         expect(data!.events).not.toBeNil();
         const expectedLength = Math.min(
           app.decorator.config.PAGINATION_SIZE,
-          listevents.length - events.length,
+          events.length - eventList.length,
         );
         expect(data!.events).toHaveLength(expectedLength);
         for (let i = 0; i > data!.events.length; i++) {
           expect(data!.events[i]).toEqual(
-            expect.objectContaining(listevents[i + listevents.length]),
+            expect.objectContaining(events[i + events.length]),
           );
         }
-        events.push(...data!.events);
+        eventList.push(...data!.events);
 
         expect(data!.pagination).not.toBeNil();
         expect(data!.pagination.hasNextPage).toEqual(
-          events.length < listevents.length,
+          eventList.length < events.length,
         );
         hasNextPage = data!.pagination.hasNextPage;
         queryParams = {
@@ -76,12 +70,12 @@ describe("Elysia", () => {
               ? data!.pagination.nextCursor
               : undefined,
         };
-        eventslikes = eventslikes.concat(events.map((event) => event.id));
+        eventLikes = eventLikes.concat(eventList.map((event) => event.id));
       }
-      listevents = events;
+      events = eventList;
     });
 
-  for (const event of listevents) {
+  for (const event of events) {
     it("create events", async () => {
       const { data, error } = await api.events.post(event, {
         headers: sessionHeaders,
@@ -90,16 +84,14 @@ describe("Elysia", () => {
       expect(data).toBeEmpty();
     });
   }
-  checkPosts("get events");
+  checkEvents("get events");
 
   it(`like event`, async () => {
-    eventslikes.shift();
-    eventslikes.shift();
+    eventLikes.shift();
+    eventLikes.shift();
     const { data, error } = await api["like-events"].post(
-      { eventId: eventslikes[0] },
-      {
-        headers: sessionHeaders,
-      },
+      { eventId: eventLikes[0] },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
@@ -118,32 +110,24 @@ describe("Elysia", () => {
 
   it(`unlike event`, async () => {
     const { data, error } = await api["like-events"].delete(
-      { eventId: eventslikes[0] },
-      {
-        headers: sessionHeaders,
-      },
+      { eventId: eventLikes[0] },
+      { headers: sessionHeaders },
     );
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });
 
-  for (let i = 0; i < listevents.length; i++) {
+  for (let i = 0; i < events.length; i++) {
     it("delete an event", async () => {
       const { data, error } = await api
         .events({
-          id: listevents[i].id,
+          id: events[i].id,
         })
-        .delete(
-          {},
-          {
-            headers: sessionHeaders,
-          },
-        );
+        .delete({}, { headers: sessionHeaders });
 
-      if (!listevents[i].draft) {
+      if (!events[i].draft) {
         expect(error).not.toBeNil();
         expect(error!.status).toEqual(403); // Forbidden error
-        eventsToUpdate.push(listevents[i].id);
       } else {
         expect(error).toBeNil();
         expect(data).toBeEmpty();
@@ -152,14 +136,20 @@ describe("Elysia", () => {
   }
 
   it(`update event`, async () => {
-    const updateData = { draft: true };
+    events[2].draft = true;
+    const {
+      id,
+      studentOfficeId,
+      likeCount,
+      userLiked,
+      ticketOptions,
+      ...rest
+    } = events[2];
     const { data, error } = await api
       .events({
-        id: eventsToUpdate[0],
+        id: events[2].id,
       })
-      .put(updateData, {
-        headers: sessionHeaders,
-      });
+      .put(rest, { headers: sessionHeaders });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
   });
@@ -167,18 +157,13 @@ describe("Elysia", () => {
   it(`delete event`, async () => {
     const { data, error } = await api
       .events({
-        id: eventsToUpdate[0],
+        id: events[2].id,
       })
-      .delete(
-        {},
-        {
-          headers: sessionHeaders,
-        },
-      );
+      .delete({}, { headers: sessionHeaders });
     expect(error).toBeNil();
     expect(data).toBeEmpty();
-    listevents = [];
+    events = [];
   });
 
-  checkPosts("get events");
+  checkEvents("get events");
 });

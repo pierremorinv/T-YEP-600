@@ -9,11 +9,13 @@ import {
   timestamp,
   primaryKey,
 } from "drizzle-orm/pg-core";
-import { cuid2 } from "drizzle-cuid2/postgres";
 import { currencies } from "./types/currency";
+import { ticketStates } from "./types/ticket-state";
 import { role } from "./types/role";
 
 export const currency = pgEnum("currency", currencies);
+
+export const ticketState = pgEnum("ticket_state", ticketStates);
 
 export const userRole = pgEnum("user_role", role);
 
@@ -34,7 +36,7 @@ export const user = pgTable("user", {
 });
 
 export const session = pgTable("session", {
-  id: cuid2("id").primaryKey(),
+  id: text("id").primaryKey(),
   expiresAt: timestamp("expires_at", {
     withTimezone: true,
     precision: 3,
@@ -97,14 +99,17 @@ export const ticketOption = pgTable("ticket_option", {
 });
 
 export const ticket = pgTable("ticket", {
-  uid: cuid2("uid").primaryKey().defaultRandom(),
+  uid: text("uid")
+    .primaryKey()
+    .default(sql`idkit_cuid2_generate()`),
   userId: integer("user_id")
     .notNull()
     .references(() => user.id),
   ticketOptionId: integer("ticket_option_id")
     .notNull()
     .references(() => ticketOption.id),
-  used: boolean("used").notNull().default(false),
+  state: ticketState("state").notNull(),
+  checkoutSessionId: text("checkout_session_id").notNull(),
 });
 
 export const menuItem = pgTable("menu_item", {
@@ -150,6 +155,7 @@ export const vote = pgTable(
 
 export const eventRelations = relations(event, ({ many }) => ({
   likedEvents: many(likedEvent),
+  ticketOptions: many(ticketOption),
 }));
 
 export const postRelations = relations(post, ({ many }) => ({
@@ -168,8 +174,26 @@ export const likedEventRelations = relations(likedEvent, ({ one }) => ({
 }));
 
 export const voteRelations = relations(vote, ({ one }) => ({
-  posts: one(post, {
+  post: one(post, {
     fields: [vote.postId],
     references: [post.id],
   }),
 }));
+
+export const ticketRelations = relations(ticket, ({ one }) => ({
+  ticketOption: one(ticketOption, {
+    fields: [ticket.ticketOptionId],
+    references: [ticketOption.id],
+  }),
+}));
+
+export const ticketOptionRelations = relations(
+  ticketOption,
+  ({ one, many }) => ({
+    event: one(event, {
+      fields: [ticketOption.eventId],
+      references: [event.id],
+    }),
+    tickets: many(ticket),
+  }),
+);

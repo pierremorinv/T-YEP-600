@@ -13,8 +13,9 @@ import {
 } from "../types/errors";
 import { createId } from "@paralleldrive/cuid2";
 import { Lucia, Session } from "lucia";
+import { authGuard } from "../utils/guards";
 
-const login = t.String({ format: "username", minLength: 3, maxLength: 30 });
+const login = t.String({ format: "username", minLength: 4, maxLength: 32 });
 const email = t.String({ format: "email" });
 const phone = t.String({ format: "e.164" });
 const password = t.String({ minLength: 8 });
@@ -250,42 +251,34 @@ export function userController() {
       },
       { body: userCredentials },
     )
-    .guard(
-      {
-        beforeHandle({ set, session }) {
-          if (!session) {
-            return (set.status = "Unauthorized");
-          }
-        },
-      },
-      (app) =>
-        app
-          .post("/logout", async ({ set, auth, session }) => {
-            await UserService.logout(auth, session!);
-            set.headers["Set-Cookie"] = auth
-              .createBlankSessionCookie()
-              .serialize();
-          })
-          .get("", async ({ db, user }) => {
-            return UserService.get(db, user!.id);
-          })
-          .put(
-            "",
-            async ({ body, db, user }) => {
-              const updatedUser = { id: user!.id, ...body };
-              await UserService.update(db, updatedUser);
-            },
-            { body: userUpdate },
-          )
-          .put(
-            "/password",
-            async ({ body, db, user }) => {
-              await UserService.updatePassword(db, user!.id, body.password);
-            },
-            { body: passwordUpdate },
-          )
-          .delete("", async ({ db, user }) => {
-            await UserService.delete(db, user!.id);
-          }),
+    .guard(authGuard, (app) =>
+      app
+        .post("/logout", async ({ set, auth, session }) => {
+          await UserService.logout(auth, session!);
+          set.headers["Set-Cookie"] = auth
+            .createBlankSessionCookie()
+            .serialize();
+        })
+        .get("", async ({ db, user }) => {
+          return UserService.get(db, user!.id);
+        })
+        .put(
+          "",
+          async ({ body, db, user }) => {
+            const updatedUser = { id: user!.id, ...body };
+            await UserService.update(db, updatedUser);
+          },
+          { body: userUpdate },
+        )
+        .put(
+          "/password",
+          async ({ body, db, user }) => {
+            await UserService.updatePassword(db, user!.id, body.password);
+          },
+          { body: passwordUpdate },
+        )
+        .delete("", async ({ db, user }) => {
+          await UserService.delete(db, user!.id);
+        }),
     );
 }

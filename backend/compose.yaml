@@ -9,13 +9,16 @@ services:
     ports:
       - 3000:3000
     environment:
+      PAGINATION_SIZE: ${PAGINATION_SIZE}
+      FRONTEND_URL: ${FRONTEND_URL}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_HOST: db
       POSTGRES_PORT: ${POSTGRES_PORT}
+      ORDER_WEBHOOK_SECRET: ${ORDER_WEBHOOK_SECRET}
   db:
-    image: postgres:16.0-alpine
+    image: ghcr.io/vadosware/pg_idkit:0.2.3-pg16.2-alpine3.18-amd64
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -26,4 +29,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  postgres:    
+  postgres:

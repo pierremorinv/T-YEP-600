@@ -7,8 +7,8 @@ export function error() {
       .error({ DataError, ForbiddenError })
       .onError(({ set, code, error }) => {
         switch (code) {
-          case "ForbiddenError":
           case "DataError":
+          case "ForbiddenError":
             set.status =
               (error.constructor as unknown as { status: number }).status ||
               400;

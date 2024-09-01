@@ -9,6 +9,8 @@ import { voteController } from "./service/vote";
 import { error } from "./error";
 import { eventController } from "./service/event";
 import { likeEventController } from "./service/like-events";
+import { ticketOptionController } from "./service/ticket-option";
+import { ticketController } from "./service/ticket";
 
 initFormats();
 
@@ -22,9 +24,9 @@ export const app = new Elysia()
   .use(menuItemController())
   .use(postController())
   .use(voteController())
-  .get("/", () => "Hello World")
+  .use(ticketOptionController())
+  .use(ticketController())
+  .get("/ping", () => "pong")
   .listen(3000);
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,
-);
+console.log(`DMA is running at ${app.server?.hostname}:${app.server?.port}`);

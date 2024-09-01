@@ -1,3 +1,12 @@
+export class ForbiddenError extends Error {
+  static status = 403;
+  type = "forbidden";
+
+  constructor(public message: string) {
+    super(message);
+  }
+}
+
 export abstract class DataError extends Error {
   abstract object: string;
   abstract properties: string[];
@@ -31,14 +40,5 @@ export class MismatchDataError extends DataError {
 
   constructor(public object: string, public properties: string[]) {
     super(`The ${object} contains some properties whose values don't match.`);
-  }
-}
-
-export class ForbiddenError extends Error {
-  static status = 403;
-  type = "forbidden";
-
-  constructor(public message: string) {
-    super(message);
   }
 }

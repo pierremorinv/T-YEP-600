@@ -4,6 +4,18 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 --> statement-breakpoint
+DO $$ BEGIN
+ CREATE TYPE "public"."ticket_state" AS ENUM('pending', 'confirmed', 'used');
+EXCEPTION
+ WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
+DO $$ BEGIN
+ CREATE TYPE "public"."user_role" AS ENUM('admin', 'student');
+EXCEPTION
+ WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "event" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
@@ -42,7 +54,7 @@ CREATE TABLE IF NOT EXISTS "post" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "session" (
-	"id" varchar(32) PRIMARY KEY NOT NULL,
+	"id" text PRIMARY KEY NOT NULL,
 	"expires_at" timestamp (3) with time zone NOT NULL,
 	"user_id" integer NOT NULL
 );
@@ -57,10 +69,11 @@ CREATE TABLE IF NOT EXISTS "student_office" (
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "ticket" (
-	"uid" varchar(32) PRIMARY KEY NOT NULL,
+	"uid" text PRIMARY KEY DEFAULT idkit_cuid2_generate() NOT NULL,
 	"user_id" integer NOT NULL,
 	"ticket_option_id" integer NOT NULL,
-	"used" boolean DEFAULT false NOT NULL
+	"state" "ticket_state" NOT NULL,
+	"checkout_session_id" text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "ticket_option" (
@@ -78,10 +91,11 @@ CREATE TABLE IF NOT EXISTS "user" (
 	"email" text NOT NULL,
 	"school_email" text,
 	"password_hash" text NOT NULL,
-	"full_name" text NOT NULL,
-	"phone" text NOT NULL,
+	"full_name" text,
+	"phone" text,
 	"verified" boolean DEFAULT false NOT NULL,
 	"profile_picture_url" text,
+	"role" "user_role" DEFAULT 'student' NOT NULL,
 	"student_office_id" integer,
 	CONSTRAINT "user_login_unique" UNIQUE("login"),
 	CONSTRAINT "user_email_unique" UNIQUE("email"),

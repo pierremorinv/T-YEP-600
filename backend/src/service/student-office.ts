@@ -6,6 +6,7 @@ import {
   user as userTable,
 } from "../schema";
 import { eq } from "drizzle-orm";
+import { adminGuard, authGuard } from "../utils/guards";
 
 const studentOffice = t.Object({
   schoolName: t.String({ minLength: 3 }),
@@ -85,46 +86,29 @@ export function studentOfficeController() {
         query: studentOfficeGet,
       },
     )
-    .guard(
-      {
-        beforeHandle({ set, user }) {
-          if (!user) {
-            return (set.status = "Unauthorized");
-          }
+    .guard(authGuard, (app) =>
+      app.post(
+        "",
+        async ({ body, db }) => {
+          await StudentOfficeService.postStudentOffice({ body, db });
         },
-      },
-      (app) =>
-        app
-          .post(
-            "",
-            async ({ body, db }) => {
-              await StudentOfficeService.postStudentOffice({ body, db });
-            },
-            {
-              body: studentOfficeAndUserCreate,
-            },
-          )
-          .guard(
-            {
-              beforeHandle({ set, user }) {
-                if (user!.role !== "admin") {
-                  return (set.status = "Unauthorized");
-                }
-              },
-            },
-            (app) =>
-              app.put(
-                "",
-                async ({ body, db, user }) => {
-                  await db
-                    .update(studentOfficeTable)
-                    .set(body)
-                    .where(eq(studentOfficeTable.id, user!.studentOfficeId));
-                },
-                {
-                  body: studentOffice,
-                },
-              ),
-          ),
+        {
+          body: studentOfficeAndUserCreate,
+        },
+      ),
+    )
+    .guard(adminGuard, (app) =>
+      app.put(
+        "",
+        async ({ body, db, user }) => {
+          await db
+            .update(studentOfficeTable)
+            .set(body)
+            .where(eq(studentOfficeTable.id, user!.studentOfficeId));
+        },
+        {
+          body: studentOffice,
+        },
+      ),
     );
 }
