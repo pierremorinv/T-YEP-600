@@ -1,6 +1,6 @@
 {
-  "id": "285a85a4-1478-4891-93bf-cbf1045042f6",
-  "prevId": "6677b91f-5ff6-45fd-bf28-8e3cdf31bc0a",
+  "id": "7c925360-94cb-4b2c-baf2-bd04358848d1",
+  "prevId": "4323bf7f-51fe-4766-bf30-81af6c6a159e",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -523,13 +523,13 @@
           "name": "full_name",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "phone": {
           "name": "phone",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "verified": {
           "name": "verified",
@@ -543,6 +543,14 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "role": {
+          "name": "role",
+          "type": "user_role",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'student'"
         },
         "student_office_id": {
           "name": "student_office_id",
@@ -679,6 +687,14 @@
         "pending",
         "confirmed",
         "used"
+      ]
+    },
+    "public.user_role": {
+      "name": "user_role",
+      "schema": "public",
+      "values": [
+        "admin",
+        "student"
       ]
     }
   },

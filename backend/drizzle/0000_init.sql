@@ -10,6 +10,12 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 --> statement-breakpoint
+DO $$ BEGIN
+ CREATE TYPE "public"."user_role" AS ENUM('admin', 'student');
+EXCEPTION
+ WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "event" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
@@ -85,10 +91,11 @@ CREATE TABLE IF NOT EXISTS "user" (
 	"email" text NOT NULL,
 	"school_email" text,
 	"password_hash" text NOT NULL,
-	"full_name" text NOT NULL,
-	"phone" text NOT NULL,
+	"full_name" text,
+	"phone" text,
 	"verified" boolean DEFAULT false NOT NULL,
 	"profile_picture_url" text,
+	"role" "user_role" DEFAULT 'student' NOT NULL,
 	"student_office_id" integer,
 	CONSTRAINT "user_login_unique" UNIQUE("login"),
 	CONSTRAINT "user_email_unique" UNIQUE("email"),

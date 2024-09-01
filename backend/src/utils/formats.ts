@@ -1,4 +1,5 @@
-import { FormatRegistry, TLiteral, TUnion, Type } from "@sinclair/typebox";
+import { t } from "elysia";
+import { FormatRegistry, TLiteral, Union } from "@sinclair/typebox";
 import { currencies } from "../types/currency";
 import cuid2 from "@paralleldrive/cuid2";
 
@@ -36,10 +37,8 @@ type IntoStringLiteralUnion<T> = {
 };
 
 export function StringLiteralUnion<T extends string[]>(
-  values: [...T],
-): TUnion<IntoStringLiteralUnion<T>> {
-  return {
-    enum: [...values],
-    type: "string",
-  } as any;
+  values: [...T]
+): Union<IntoStringLiteralUnion<T>> {
+  const literals = values.map((value) => t.Literal(value));
+  return t.Union(literals as any);
 }

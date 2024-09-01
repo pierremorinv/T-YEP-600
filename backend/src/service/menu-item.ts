@@ -21,8 +21,8 @@ const menuItemUpdate = t.Composite([
 ]);
 
 const menuItemDelete = t.Object({
-  id: t.Numeric({min: 0}),
-})
+  id: t.Numeric({ min: 0 }),
+});
 
 export function menuItemController() {
   return new Elysia({ prefix: "/menu-items" })
@@ -71,16 +71,22 @@ export function menuItemController() {
                       studentOfficeId: user!.studentOfficeId,
                       ...body,
                     };
-                    return await db.update(menuItemTable).set(menuItem);
+                    return await db
+                      .update(menuItemTable)
+                      .set(menuItem)
+                      .where(eq(menuItemTable.id, body.id));
                   },
                   { body: menuItemUpdate },
                 )
-                .delete("/:id", async ({ db, params: { id } }) => {
-                  return await db
-                    .delete(menuItemTable)
-                    .where(eq(menuItemTable.id, id));
-                },
-                { params: menuItemDelete }),
-      ),
+                .delete(
+                  "/:id",
+                  async ({ db, params: { id } }) => {
+                    return await db
+                      .delete(menuItemTable)
+                      .where(eq(menuItemTable.id, id));
+                  },
+                  { params: menuItemDelete },
+                ),
+          ),
     );
 }
