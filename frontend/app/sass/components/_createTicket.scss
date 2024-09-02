@@ -1,0 +1,27 @@
+.create-ticket__container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__content {
+    width: 50%;
+    padding: 2rem;
+    background-color: $dark-blue;
+    border: 1px solid $dark-blue;
+    border-radius: 2rem;
+    -webkit-border-radius: 2rem;
+    -moz-border-radius: 2rem;
+    -ms-border-radius: 2rem;
+    -o-border-radius: 2rem;
+    &__title {
+      color: $dark-yellow;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+    &__button {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+  }
+}

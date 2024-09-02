@@ -2011,4 +2011,31 @@ pre::-webkit-scrollbar-thumb {
   margin-left: 1rem;
 }
 
+.create-ticket__container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.create-ticket__container__content {
+  width: 50%;
+  padding: 2rem;
+  background-color: #001d3d;
+  border: 1px solid #001d3d;
+  border-radius: 2rem;
+  -webkit-border-radius: 2rem;
+  -moz-border-radius: 2rem;
+  -ms-border-radius: 2rem;
+  -o-border-radius: 2rem;
+}
+.create-ticket__container__content__title {
+  color: #ffc300;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+.create-ticket__container__content__button {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
 /*# sourceMappingURL=main.css.map */
