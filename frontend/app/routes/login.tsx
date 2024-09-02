@@ -48,13 +48,17 @@ export default function Login() {
       try {
         const response = await axios.post(
           "http://localhost:3000/users/login",
+          
           {
             login: data.login,
             password: data.password,
           },
           {
             headers: { "Content-Type": "application/json" },
-          }
+            //withCredentials: true,
+            
+          },
+          
         );
 
         if (response.status === 200) {

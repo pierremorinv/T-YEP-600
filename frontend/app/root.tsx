@@ -7,6 +7,17 @@ import {
 } from "@remix-run/react";
 import { EventProvider } from "./feautres/createEvent/context/event-context-provider";
 import { AuthProvider } from "./context/AuthContext";
+import axios from "axios";
+
+axios.interceptors.request.use(
+  function(config) {
+    config.withCredentials = true;
+    return config;
+  },  function(error) {
+    console.log(error);
+  }
+);
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,6 +38,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+
+ 
+
   return (
     <AuthProvider>
       <EventProvider>
