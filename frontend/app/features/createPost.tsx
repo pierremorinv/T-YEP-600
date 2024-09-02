@@ -77,15 +77,18 @@ export default function CreatePost(): JSX.Element {
       return;
     }
 
-    const postData: Post = {
-      title: inputValue,
-      content: content,
-      pollOptions: isPoolEnabled ? [option1, option2] : null,
-    };
-
     if (isPoolEnabled && (!option1.trim() || !option2.trim())) {
       alert("Veuillez entrer des options de sondage valides.");
       return;
+    }
+
+    const postData: Post = {
+      title: inputValue,
+      content: content,
+    };
+
+    if (isPoolEnabled) {
+      postData.pollOptions = [option1, option2];
     }
 
     console.log("Données du post :", postData);
@@ -133,7 +136,7 @@ export default function CreatePost(): JSX.Element {
       <div className="pool">
         <div className="pool__title">
           <h3>
-            Voulez-vous créer un sondage ?{" "}
+            Do you want to create a poll ?{" "}
             <input
               type="checkbox"
               checked={isPoolEnabled}
