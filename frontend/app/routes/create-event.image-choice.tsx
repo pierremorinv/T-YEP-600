@@ -3,8 +3,8 @@ import ImageChoiceComponent from "~/feautres/createEvent/components/ImageChoiceC
 
 export default function ImageChoice() {
   return (
-    <ProtectedRoute>
+    
       <ImageChoiceComponent />
-    </ProtectedRoute>
+    
   );
 }

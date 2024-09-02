@@ -19,7 +19,7 @@ export const EventReview = () => {
           <ArrowaBack className="event-steps__header__icon" />
         </Link>
         <h3 className="event-steps__header__title title-m ">
-          2 OF 4 : Event Review
+          3 OF 3 : Event Review
         </h3>
       </div>
       <div className="event-review__body margin-top-large">
