@@ -93,12 +93,21 @@ abstract class EventService {
     };
   }
 
-  static async addEvent(db: Db, body: Static<typeof eventInsert>, user: User) {
+  static async addEvent(
+    db: Db,
+    body: Static<typeof eventInsert>,
+    user: User,
+  ): Promise<number> {
     const event = {
       studentOfficeId: user.studentOfficeId,
       ...body,
     };
-    return await db.insert(eventTable).values(event);
+    const res = await db
+      .insert(eventTable)
+      .values(event)
+      .returning({ id: eventTable.id });
+
+    return res[0].id;
   }
 
   static async deleteEvent(db: Db, id: number, user: User) {
@@ -177,7 +186,8 @@ export function eventController() {
         .post(
           "",
           async ({ db, body, user }) => {
-            return await EventService.addEvent(db, body, user!);
+            const id = await EventService.addEvent(db, body, user!);
+            return { id };
           },
           { body: eventInsert },
         )

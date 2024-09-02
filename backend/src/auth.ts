@@ -4,17 +4,19 @@ import { db } from "./db";
 import { session, user } from "./schema";
 import Elysia from "elysia";
 import { Role } from "./types/role";
+import { config } from "./config";
 
 export function auth() {
   return (app: Elysia) => {
     const plugin = new Elysia({ name: "auth" })
+      .use(config())
       .use(db())
-      .decorate(({ db }) => {
+      .decorate(({ config, db }) => {
         const adapter = new DrizzlePostgreSQLAdapter(db, session, user);
         const auth = new Lucia(adapter, {
           sessionCookie: {
             attributes: {
-              secure: !app.server?.development,
+              secure: config.FRONTEND_URL.startsWith("https"),
             },
           },
           getUserAttributes: (attributes) => ({
