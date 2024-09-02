@@ -28,7 +28,7 @@ function LogContentPlugin({ onSend }: { onSend: (content: string) => void }) {
   const getContent = () => {
     editor.update(() => {
       const root = $getRoot();
-      const content = root.getTextContent();
+      const content = JSON.stringify(root.exportJSON());
       onSend(content);
     });
   };

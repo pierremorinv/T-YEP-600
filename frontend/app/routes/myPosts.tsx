@@ -28,7 +28,7 @@ export default function MyPosts() {
           {posts.map((post) => (
             <div className="myPosts__container__content" key={post.title}>
               <h2>{post.title}</h2>
-              <p>{post.content}</p>
+              <div dangerouslySetInnerHTML={{ __html: post.content }} />
               {post.pollOptions && post.pollOptions.length > 0 && (
                 <ul>
                   {post.pollOptions.map((option: string, index: number) => (
