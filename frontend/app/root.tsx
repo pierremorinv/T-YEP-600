@@ -11,6 +11,7 @@ import axios from "axios";
 
 axios.interceptors.request.use(
   function(config) {
+    console.log("axios interceptors");
     config.withCredentials = true;
     return config;
   },  function(error) {

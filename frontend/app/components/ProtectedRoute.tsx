@@ -12,13 +12,13 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles, children }) => {
   const { user } = useAuth();
   const location = useLocation();
 
-  if (!user) {
+  /*if (!user) {
     return <Navigate to="/login" state={{ from: location }} />;
-  }
+  }*/
 
-  if (roles && !roles.includes(user.role)) {
+  /*if (roles && !roles.includes(user.role)) {
     return <Navigate to="/" />;
-  }
+  }*
 
   /*if (roles && !roles.includes(user.role)) {
     return <Navigate to="/" />;

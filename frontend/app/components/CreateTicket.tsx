@@ -4,7 +4,11 @@ import axios from "axios";
 import Ticket from "../interfaces/ticket";
 import { Button } from "./button";
 
-const CreateTicket = () => {
+interface propsCreateTicket {
+  id: string | undefined;
+}
+
+const CreateTicket: React.FC<propsCreateTicket> = ({ id }) => {
   const [name, setName] = useState("");
   const [isNameValid, setIsNameValid] = useState(false);
   const [nameError, setNameError] = useState("");
@@ -35,7 +39,6 @@ const CreateTicket = () => {
     console.log("Currency:", currency);
     console.log("Price:", price);
     console.log("Stock:", stock);
-    console.log("Event ID:", eventId);
 
     if (
       !isNameValid ||
@@ -50,10 +53,10 @@ const CreateTicket = () => {
 
     const ticket: Ticket = {
       name,
-      currency: currency || "",
+      currency: currency as Ticket["currency"],
       price,
       stock: Number(stock),
-      eventId: Number(eventId),
+      eventId: Number(id),
     };
 
     console.log("Ticket object:", ticket);
@@ -63,9 +66,7 @@ const CreateTicket = () => {
         "http://localhost:3000/ticket-options",
         ticket,
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
         }
       );
       console.log("Response data:", response.data);
@@ -187,14 +188,7 @@ const CreateTicket = () => {
             onInputChange={(value) => handleStockChange(value)}
           />
           {stockError && <p className="error">{stockError}</p>}
-          <Input
-            mode="number"
-            label="Event ID"
-            placeholder="Enter event ID"
-            value={eventId.toString()}
-            onValidationChange={setIsEventIdValid}
-            onInputChange={(value) => handleEventIdChange(value)}
-          />
+
           {eventIdError && <p className="error">{eventIdError}</p>}
           <div className="create-ticket__container__content__button">
             <Button text="Create Ticket" className="btn-primary" />
