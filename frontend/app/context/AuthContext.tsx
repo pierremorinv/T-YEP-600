@@ -1,15 +1,20 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import axios from "axios";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from "react";
 
 interface AuthContextType {
   user: UserType | null;
-  login: (userData: UserType) => void;
+  login: (userData: UserType | null) => void;
   logout: () => void;
 }
 
 interface UserType {
-  //username : string,
-  //password : string,
-  //role:string
+  role: string;
   isConnected: boolean;
 }
 
@@ -22,10 +27,16 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<UserType | null>(null);
 
-  const login = (userData: UserType) => {
+  const login = (userData: UserType | null) => {
     // Implémenter la logique de connexion ici (par exemple, appel API)
     setUser(userData);
   };
+
+  
+
+  useEffect(() => {
+    console.log("User: ", user);
+  }, [user]);
 
   const logout = () => {
     // Implémenter la logique de déconnexion ici

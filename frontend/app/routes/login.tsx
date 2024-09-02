@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import { Input } from "../components/Input";
 import "../sass/main.css";
@@ -48,7 +48,7 @@ export default function Login() {
       try {
         const response = await axios.post(
           "http://localhost:3000/users/login",
-          
+
           {
             login: data.login,
             password: data.password,
@@ -56,14 +56,12 @@ export default function Login() {
           {
             headers: { "Content-Type": "application/json" },
             //withCredentials: true,
-            
-          },
-          
+          }
         );
 
         if (response.status === 200) {
           console.log("Login successful!");
-          login({ isConnected: true }); // Set the user as logged in
+          login({ isConnected: true, role: "" }); // Set the user as logged in
 
           // Redirect to the home page or the page the user was trying to access
           navigate("/homePage", { replace: true }); // Use navigate to redirect to the home page
@@ -100,7 +98,8 @@ export default function Login() {
         </div>
         <div className="form__background__text">
           <h1 className="title-xl title-xl--white">
-            Discover tailored events. Sign up for personalized recommendations today!
+            Discover tailored events. Sign up for personalized recommendations
+            today!
           </h1>
         </div>
       </div>

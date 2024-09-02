@@ -1,10 +1,13 @@
 import { createContext, useContext, useState } from "react";
 import Clock from "@material-symbols/svg-400/outlined/schedule.svg?react";
 import LocationIcon from "@material-symbols/svg-400/outlined/location_on.svg?react";
+import { useNavigate } from "react-router-dom";
 
 //Card component
 interface CardProps {
   children: React.ReactNode;
+  role: string | undefined;
+  id: number;
 }
 
 const Card: React.FC<CardProps> & {
@@ -15,8 +18,24 @@ const Card: React.FC<CardProps> & {
     Time: React.FC<CardTimeProps>;
     Location: React.FC<CardLocationProps>;
   };
-} = ({ children }) => {
-  return <div className="card">{children}</div>;
+} = ({ children, role, id }) => {
+  const navigate = useNavigate(); // Initialize useNavigate for redirection
+
+  return (
+    <div
+      className="card"
+      onClick={(e) => {
+        if (role === "admin") {
+          console.log("You are an admin");
+          navigate("/create-ticket/" + id);
+        } else {
+          console.log("You are not an admin");
+        }
+      }}
+    >
+      {children}
+    </div>
+  );
 };
 
 //CardHeader component
@@ -72,11 +91,7 @@ interface CardImageProps {
 }
 
 const Image: React.FC<CardImageProps> = ({ src, alt }) => {
-  return (
-   
-      <img src={src} alt={alt} className="card__image" />
-    
-  );
+  return <img src={src} alt={alt} className="card__image" />;
 };
 
 Card.Image = Image;

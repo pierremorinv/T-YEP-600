@@ -1,10 +1,14 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Card } from "~/components/card";
+import { useAuth } from "~/context/AuthContext";
 import Event from "~/interfaces/event";
 
 export default function EventsComponent() {
   const [events, setEvents] = useState<any[]>([]);
+
+
+  const {user} = useAuth();
 
   console.log(typeof events);
 
@@ -21,7 +25,7 @@ export default function EventsComponent() {
       <h3 className="events__title title-l">Explore Events</h3>
       <div className="events__container margin-top-large">
         {events.map((event) => (
-          <Card key={event.name}>
+          <Card key={event.name} role={user?.role} id = {event.id} >
             <Card.Image src={event.pictureUrl} alt={event.name} />
             <Card.Content>
               <Card.Content.Date>{event.startDate}</Card.Content.Date>
