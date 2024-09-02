@@ -5,7 +5,7 @@ React.useLayoutEffect = React.useEffect;
 
 // Props interface
 interface InputProps {
-  mode: "text" | "email" | "telephone" | "password";
+  mode: "text" | "email" | "telephone" | "password" | "number";
   label: string;
   placeholder?: string;
   className?: string;
@@ -38,6 +38,7 @@ export const Input = ({
       telephone: /^\+?(\d.*){3,}$/,
       text: /^.*$/,
       password: /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/,
+      number: /^\d+$/,
     };
     return validationRegex[mode].test(value);
   };
@@ -59,6 +60,8 @@ export const Input = ({
       ? "email"
       : mode === "telephone"
       ? "tel"
+      : mode === "number"
+      ? "number"
       : "text";
 
   // Error and success messages
@@ -67,6 +70,7 @@ export const Input = ({
     telephone: "Please enter a valid telephone number.",
     text: "Please enter a valid value.",
     password: "Please enter a valid password.",
+    number: "Please enter a valid number.",
   };
 
   const successMessage = {
@@ -74,6 +78,7 @@ export const Input = ({
     telephone: "Great! Your telephone number is valid.",
     text: "Great! Your value is valid.",
     password: "Great! Your password is valid.",
+    number: "Great! Your number is valid.",
   };
 
   return (
