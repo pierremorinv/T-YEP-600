@@ -17,7 +17,7 @@ export default function ImageChoiceComponent() {
         {/* arrow back */}
         <ArrowaBack className="event-steps__header__icon" />
         <h3 className="event-steps__header__title title-m ">
-          1 OF 4 : Choose an Image
+          1 OF 3 : Choose an Image
         </h3>
       </div>
       <div className="image-choice__body margin-top-large ">
