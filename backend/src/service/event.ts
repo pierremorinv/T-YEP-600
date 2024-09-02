@@ -5,7 +5,7 @@ import {
   event as eventTable,
   ticketOption as ticketOptionTable,
 } from "../schema";
-import { eq, and, gte, desc, sql } from "drizzle-orm";
+import { eq, and, gte, desc } from "drizzle-orm";
 import { ForbiddenError, NotFoundDataError } from "../types/errors";
 import { User } from "lucia";
 import { config, Config } from "../config";
@@ -25,6 +25,9 @@ const eventInsert = t.Object({
 abstract class EventService {
   static async getEvents(config: Config, db: Db, user: User, cursor?: number) {
     const whereClauses = [eq(eventTable.studentOfficeId, user.studentOfficeId)];
+    if (user.role === "student") {
+      whereClauses.push(eq(eventTable.draft, false));
+    }
     if (cursor) {
       whereClauses.push(gte(eventTable.id, cursor));
     }
