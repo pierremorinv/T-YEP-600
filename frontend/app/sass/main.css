@@ -2038,4 +2038,27 @@ pre::-webkit-scrollbar-thumb {
   margin-top: 2rem;
 }
 
+.myPosts__container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  background-color: #001d3d;
+  margin-top: 20px;
+}
+.myPosts__container__content {
+  border: 1px solid black;
+  margin-top: 20px;
+  padding: 2rem;
+  border-radius: 2rem;
+  -webkit-border-radius: 2rem;
+  -moz-border-radius: 2rem;
+  -ms-border-radius: 2rem;
+  -o-border-radius: 2rem;
+  background-color: white;
+  color: black;
+}
+.myPosts__title {
+  text-align: center;
+}
+
 /*# sourceMappingURL=main.css.map */

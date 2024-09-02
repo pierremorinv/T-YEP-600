@@ -1,0 +1,24 @@
+.myPosts {
+  &__container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    background-color: $dark-blue;
+    margin-top: 20px;
+    &__content {
+      border: 1px solid black;
+      margin-top: 20px;
+      padding: 2rem;
+      border-radius: 2rem;
+      -webkit-border-radius: 2rem;
+      -moz-border-radius: 2rem;
+      -ms-border-radius: 2rem;
+      -o-border-radius: 2rem;
+      background-color: white;
+      color: black;
+    }
+  }
+  &__title {
+    text-align: center;
+  }
+}
