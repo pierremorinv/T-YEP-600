@@ -8,9 +8,6 @@ import axios from "axios";
 interface InputStatus {
   login: boolean | null;
   email: boolean | null;
-  telephone: boolean | null;
-  firstName: boolean | null;
-  lastName: boolean | null;
   password: boolean | null;
   schoolName: boolean | null;
   domain: boolean | null;
@@ -20,9 +17,6 @@ interface InputStatus {
 interface FormData {
   login: string;
   email: string;
-  telephone: string;
-  firstName: string;
-  lastName: string;
   password: string;
   schoolName: string;
   domain: string;
@@ -32,9 +26,6 @@ export default function SignUpBde() {
   const [inputStatus, setInputStatus] = useState<InputStatus>({
     login: null,
     email: null,
-    telephone: null,
-    firstName: null,
-    lastName: null,
     password: null,
     schoolName: null,
     domain: null,
@@ -43,9 +34,6 @@ export default function SignUpBde() {
   const [formData, setFormData] = useState<FormData>({
     login: "",
     email: "",
-    telephone: "",
-    firstName: "",
-    lastName: "",
     password: "",
     schoolName: "",
     domain: "",
@@ -67,10 +55,6 @@ export default function SignUpBde() {
     // Validate each field
     if (!formData.login) newErrors.login = "Login is required";
     if (!formData.email) newErrors.email = "Email is required";
-    if (!formData.telephone)
-      newErrors.telephone = "Telephone number is required";
-    if (!formData.firstName) newErrors.firstName = "First name is required";
-    if (!formData.lastName) newErrors.lastName = "Last name is required";
     if (!formData.password) newErrors.password = "Password is required";
     if (!formData.schoolName) newErrors.schoolName = "School name is required";
     if (!formData.domain) newErrors.domain = "Domain is required";
@@ -81,31 +65,31 @@ export default function SignUpBde() {
 
     if (allValid) {
       const data = {
-        login: formData.login,
-        email: formData.email,
-        fullName: `${formData.firstName} ${formData.lastName}`,
-        phone: formData.telephone,
-        password: formData.password,
-        schoolName: formData.schoolName,
-        domain: formData.domain,
+        studentOffice: {
+          schoolName: formData.schoolName,
+          domain: formData.domain,
+        },
+        user: {
+          login: formData.login,
+          email: formData.email,
+          password: formData.password,
+        },
       };
 
       try {
-        const response = await fetch(
-          "http://localhost:3000/users/student-offices",
+        const response = await axios.post(
+          "http://localhost:3000/student-offices",
+          data,
           {
-            method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data),
+            withCredentials: true,
           }
         );
-        console.log("response", response);
 
-        if (response.ok) {
+        if (response.status === 200) {
           console.log("Registration successful!");
           // Redirect to login or home page
         } else if (response.status === 409) {
-          console.log("User already exists.");
           setGeneralError(
             "User already exists. Please use different credentials."
           );
@@ -113,9 +97,7 @@ export default function SignUpBde() {
           setGeneralError("Registration failed. Please try again.");
         }
       } catch (error) {
-        setGeneralError(
-          "User already exists. Please use different credentials."
-        );
+        setGeneralError("Registration failed. Please try again.");
       }
     }
 
@@ -185,40 +167,16 @@ export default function SignUpBde() {
         {errors.email && <p className="error">{errors.email}</p>}
 
         <Input
-          mode="telephone"
-          label="Telephone"
-          placeholder="Enter Your Telephone"
+          mode="password"
+          label="Password"
+          placeholder="Enter Your Password"
           goal="signup"
           onValidationChange={(isValid) =>
-            handleValidationChange("telephone", isValid)
+            handleValidationChange("password", isValid)
           }
-          onInputChange={(value) => handleInputChange("telephone", value)}
+          onInputChange={(value) => handleInputChange("password", value)}
         />
-        {errors.telephone && <p className="error">{errors.telephone}</p>}
-
-        <Input
-          mode="text"
-          label="First Name"
-          placeholder="Enter Your First Name"
-          goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("firstName", isValid)
-          }
-          onInputChange={(value) => handleInputChange("firstName", value)}
-        />
-        {errors.firstName && <p className="error">{errors.firstName}</p>}
-
-        <Input
-          mode="text"
-          label="Last Name"
-          placeholder="Enter Your Last Name"
-          goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("lastName", isValid)
-          }
-          onInputChange={(value) => handleInputChange("lastName", value)}
-        />
-        {errors.lastName && <p className="error">{errors.lastName}</p>}
+        {errors.password && <p className="error">{errors.password}</p>}
 
         <Input
           mode="text"
@@ -230,6 +188,7 @@ export default function SignUpBde() {
           }
           onInputChange={(value) => handleInputChange("schoolName", value)}
         />
+        {errors.schoolName && <p className="error">{errors.schoolName}</p>}
 
         <Input
           mode="text"
@@ -241,18 +200,6 @@ export default function SignUpBde() {
           }
           onInputChange={(value) => handleInputChange("domain", value)}
         />
-
-        <Input
-          mode="password"
-          label="Password"
-          placeholder="Enter Your Password"
-          goal="signup"
-          onValidationChange={(isValid) =>
-            handleValidationChange("password", isValid)
-          }
-          onInputChange={(value) => handleInputChange("password", value)}
-        />
-        {errors.password && <p className="error">{errors.password}</p>}
 
         <div className="form__form__link">
           <Link className="form__form_link__text" to="/Login">
