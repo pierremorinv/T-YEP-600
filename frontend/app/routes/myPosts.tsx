@@ -27,14 +27,24 @@ export default function MyPosts() {
         <div className="myPosts__container">
           {posts.map((post) => (
             <div className="myPosts__container__content" key={post.title}>
-              <h2>{post.title}</h2>
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              <h2 className="title__post">Title</h2>
+              <div className="myPosts__container__content__title">
+                <h2>{post.title}</h2>
+              </div>
+              <h2 className="title__post">Content</h2>
+              <div className="myPosts__container__content__description">
+                <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              </div>
+
               {post.pollOptions && post.pollOptions.length > 0 && (
-                <ul>
-                  {post.pollOptions.map((option: string, index: number) => (
-                    <li key={index}>{option}</li>
-                  ))}
-                </ul>
+                <div>
+                  <h2 className="title__post">Poll Options</h2>
+                  <ul className="myPosts__container__content__pool">
+                    {post.pollOptions.map((option: string, index: number) => (
+                      <li key={index}>{option}</li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
           ))}
