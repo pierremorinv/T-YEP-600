@@ -1,44 +1,22 @@
+import { useState } from "react";
+import axios from "axios";
 import {
   InitialConfigType,
   LexicalComposer,
 } from "@lexical/react/LexicalComposer";
-import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
-import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
+import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
 import { TabIndentationPlugin } from "@lexical/react/LexicalTabIndentationPlugin";
 import { ClearEditorPlugin } from "@lexical/react/LexicalClearEditorPlugin";
-import ToolbarPlugin from "../plugins/ToolBarPlugin";
-import TreeViewPlugin from "../plugins/TreeViewPlugin";
-import ThemePlugin from "../plugins/ThemePlugin";
-import { $getRoot } from "lexical";
-import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { Input } from "../components/Input";
-import { useState } from "react";
-import axios from "axios";
 import Post from "../interfaces/post";
-
-function onError(error: Error): void {
-  console.error(error);
-}
-
-function LogContentPlugin({ onSend }: { onSend: (content: string) => void }) {
-  const [editor] = useLexicalComposerContext();
-
-  const getContent = () => {
-    editor.update(() => {
-      const root = $getRoot();
-      const content = JSON.stringify(root.exportJSON());
-      onSend(content);
-    });
-  };
-
-  return (
-    <button onClick={getContent} className="btn">
-      Envoyer
-    </button>
-  );
-}
+import ThemePlugin from "../plugins/ThemePlugin";
+import { Input } from "../components/Input";
+import ToolbarPlugin from "../plugins/ToolBarPlugin";
+import MyOnChangePlugin from "../plugins/MyOnChangePlugin";
+import TreeViewPlugin from "../plugins/TreeViewPlugin";
+import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
+import { $getRoot } from "lexical";
 
 export default function CreatePost(): JSX.Element {
   const [inputValue, setInputValue] = useState("");
@@ -46,7 +24,7 @@ export default function CreatePost(): JSX.Element {
   const [isPoolEnabled, setIsPoolEnabled] = useState(false);
   const [option1, setOption1] = useState("");
   const [option2, setOption2] = useState("");
-  const [, setEditorContent] = useState("");
+  const [editorContent, setEditorContent] = useState("");
 
   const handleValidationChange = (isValid: boolean) => {
     setIsValid(isValid);
@@ -64,15 +42,15 @@ export default function CreatePost(): JSX.Element {
     setOption2(value);
   };
 
-  const handleSend = (content: string) => {
-    setEditorContent(content);
+  const handleSend = () => {
+    console.log("Editor Content on Send:", editorContent); // Log the editor content on send
 
     if (!isValid) {
       alert("Veuillez entrer un titre valide.");
       return;
     }
 
-    if (!content.trim()) {
+    if (!editorContent.trim()) {
       alert("Veuillez entrer un contenu valide.");
       return;
     }
@@ -84,14 +62,15 @@ export default function CreatePost(): JSX.Element {
 
     const postData: Post = {
       title: inputValue,
-      content: content,
+      content: editorContent, // Send the raw string content
     };
 
     if (isPoolEnabled) {
       postData.pollOptions = [option1, option2];
     }
 
-    console.log("Données du post :", postData);
+    console.log("Données du post avant envoi :", postData); // Log the post data before sending
+
     axios
       .post("http://localhost:3000/posts", postData, {
         headers: { "Content-Type": "application/json" },
@@ -117,7 +96,9 @@ export default function CreatePost(): JSX.Element {
 
   const initialConfig: InitialConfigType = {
     namespace: "createPost",
-    onError,
+    onError: (error: Error) => {
+      console.error("Lexical Editor Error:", error);
+    },
     nodes: [],
     theme: ThemePlugin,
   };
@@ -180,8 +161,19 @@ export default function CreatePost(): JSX.Element {
             <TabIndentationPlugin />
             <ClearEditorPlugin />
             <TreeViewPlugin />
+            <MyOnChangePlugin
+              onChange={(editorState) => {
+                editorState.read(() => {
+                  const textContent = $getRoot().getTextContent();
+                  console.log("Text Content:", textContent); // Log the text content
+                  setEditorContent(textContent);
+                });
+              }}
+            />
             <div className="editor__btn">
-              <LogContentPlugin onSend={handleSend} />{" "}
+              <button onClick={handleSend} className="btn">
+                Send
+              </button>
             </div>
           </div>
         </LexicalComposer>
